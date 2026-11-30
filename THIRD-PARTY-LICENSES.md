@@ -701,7 +701,7 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | compression | 1.8.2 (pin added 2026-11-18, PR #52; GHSA-vc2v-76pw-4v95) | MIT | Jonathan Ong, Douglas Christopher Wilson (LICENSE: (c) 2014) |
 | source-map-js | 1.2.2 (pin added 2026-11-18, PR #52; GHSA-68fv-2mgg-jv7q) | BSD-3-Clause | Mozilla Foundation and contributors (LICENSE: (c) 2009-2011); fork by Valentin Semirulnik |
 | @azure/identity | 4.14.1 (pin added 2026-11-18, PR #52; pulls @azure/msal-node ^7.1.0, installed 7.2.1, MIT, Copyright (c) 2020 Microsoft -- a 5 -> 7 major for msal-node, GHSA-xcx6-jx8p-x3h5) | MIT | Microsoft Corporation |
-| isomorphic-git | 1.38.7 (descriptor-scoped pin isomorphic-git@npm:^1.23.0, added 2026-11-18, PR #52; GHSA-9qw7-j9xw-fv9c) | MIT | the isomorphic-git authors (LICENSE.md: 2017-2023) |
+| isomorphic-git | 1.38.8 (descriptor-scoped pin isomorphic-git@npm:^1.23.0, added 2026-11-18, PR #52; updated 2026-11-30 for live alert #309 / GHSA-pvh8-4vwp-j58p; earlier GHSA-9qw7-j9xw-fv9c history retained) | MIT | the isomorphic-git authors (LICENSE.md: 2017-2023) |
 | @backstage/plugin-techdocs-node | 1.15.6 (descriptor-scoped pins for ^1.14.4 and ^1.15.2, added 2026-11-18, PR #52; seven high advisories; stays on the 1.x major) | Apache-2.0 | The Backstage Authors |
 | zod | 4.6.7 (descriptor-scoped pins for ^4.0.0 and ^3.25.76 OR ^4.0.0 (the yarn descriptor joins the two ranges with a double pipe, written as OR here so the table renders), added 2026-11-18, PR #52; GHSA-mrhx-c7xc-m3w5; zod 3.25.76 no longer in yarn.lock) | MIT | Colin McDonnell (LICENSE: (c) 2025) |
 | @backstage/catalog-model (descriptor-scoped) | 1.10.2 for ^1.9.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | Apache-2.0 | The Backstage Authors |

@@ -17,14 +17,16 @@
 > to trust the snapshot without re-deriving it. Freshness of this file is
 > enforced by scripts/check-handoff-fidelity.sh.
 
-**Last updated:** 2026-11-30 (ET; see 0y)
-**Reason for handoff:** local-only, uncommitted Backstage dependency and
-provenance remediation (cert r16). All 22 live medium-alert paths and low
-alerts #250/#252 are locally remediated; low #200 also cleared naturally
-through the Kubernetes backend update. The full local audit has zero
-medium-or-higher security findings, leaving only unrelated lows #294/#8
-and 25 deprecation-only rows. PR #41 was replaced, not reused. No remote
-mutation. Details in 0y.
+**Last updated:** 2026-11-30 (ET; see 0z)
+**Reason for handoff:** local-only, uncommitted PR #54 alert #309 publication
+candidate (cert r17). The existing descriptor-scoped isomorphic-git resolution
+is 1.38.8; the candidate audit has no target-advisory or moderate/high/critical
+security rows. The authorized handoff, root-record, visibility, and provenance
+work is complete locally. Remote alert closure is not claimed and no remote
+mutation occurred. Details and final command evidence are in 0z.
+**Previous reason (2026-11-30, 0y):** cert r16 completed all 22 live
+medium-alert paths and low alerts #250/#252 locally; low #200 also cleared
+naturally. Only unrelated lows #294/#8 and 25 deprecation-only rows remained.
 **Previous reason (2026-11-30, 0x):** cert r15 partial remediation: 13 of
 22 live medium alerts and two low fast-uri alerts cleared locally; nine
 medium alerts remained in conflicting PR #41's scope.
@@ -36,6 +38,77 @@ change (cert r13); merged as 6a06f65.
 (user-directed): ~/Projects fake-home artifacts merged into real home or
 deleted; keychain Local Items store repatriated; orphaned ssh-agent
 killed. Details in 0u.
+
+---
+
+## 0z. 2026-11-30 addendum (America/New_York) -- completed local PR #54 alert #309 candidate
+
+Local-only dependency, documentation, handoff and attribution follow-up on the
+PR #54-head working-copy baseline. No commit, push, PR edit, merge, alert
+dismissal, settings change, workspace-root program-record change or telemetry
+mutation occurred. Remote alert #309 remains open until separately authorized
+publication, merge and Dependabot rescan.
+
+- BASE: `git rev-parse HEAD` ->
+  `d6a7e04dbd1df0340937dfaf5806dc67b21fcebc`. `git diff --cached
+  --name-only` -> empty. All changes described here are local and uncommitted.
+- DEPENDENCY CANDIDATE: from the clone, `cmp -s backstage/package.json
+  ../../tmp/alert309-verification.4cMizm/backstage/package.json` and the same
+  comparison for `backstage/yarn.lock` -> both rc 0. `shasum -a 256
+  backstage/package.json backstage/yarn.lock` -> respectively
+  `024e507ef80446d33f28f6038754b8620d467067271d4c9ec28186ecf860c4f8`
+  and `ad6dcd2432d65188b6194aefe575d4eaa0f4ff520015a3c7b8a184483e2b6144`.
+  `python artifacts/update-developer-portal-attribution-r17.py` assertions ->
+  `isomorphic-git@npm:^1.23.0` resolves to 1.38.8, exactly one target 1.38.8
+  lock entry, zero target 1.38.7 entries, and manifest evidence remains
+  `backstage/package.json:139`.
+- AUDIT / INDEPENDENT CHECKS: saved candidate audit evidence -> two unrelated
+  low security rows (#294 fast-xml-parser and #8 elliptic), zero
+  moderate/high/critical security rows, 25 deprecation-only rows, and zero
+  isomorphic-git/GHSA-pvh8-4vwp-j58p rows. The coordinating agent supplied
+  passing immutable-install and `yarn tsc --noEmit` results on the isolated
+  candidate; broad suites were not rerun for this documentation follow-up.
+- PROVENANCE TRIPLE: `python artifacts/inspect-alert309-package.py` -> archive
+  package version 1.38.8, license MIT, copyright `Copyright 2017-2023 the
+  'isomorphic-git' authors`. `python
+  artifacts/update-developer-portal-attribution-r17.py` -> group counts
+  `{1:15, 2:16, 3:5, 4:22, 5:152, 6:9, 7:1, 8:2}`, total 222; 71 resolution
+  rows, 104 keys and 80 package names; every resolution evidence reference
+  revalidated. Only group 5 row 135 changed for the new pin and advisory;
+  groups 1-4 and 6-8 were not re-measured. Certificate
+  `PRC-developer-portal-2026-11-30-r17` supersedes r16 and attests to the PR
+  #54-head working copy, not a new main measurement. Post-write SHA-256:
+  `THIRD-PARTY-LICENSES.md`
+  `6de479c5d241fc06af7673ee9e3719f9185b09046c33224a52ecf0b141f4e6ee`;
+  `provenance/PROVENANCE.md`
+  `cee0b2b17a7725a08f85a321451222f583a35b59914b52b79254c0b988addf7b`.
+  The clone's installed isomorphic-git 1.38.7 copy was not used as patched
+  package metadata.
+- SCOPE / WHITESPACE: `git status --short` -> exactly 12 incremental paths:
+  `.gitignore`, `CHANGELOG.md`, `DESIGN.md`, `REQUIREMENTS.md`,
+  `SESSION_HANDOFF.md`, `TECHNICAL.md`, `THIRD-PARTY-LICENSES.md`, `TODO.md`,
+  `backstage/package.json`, `backstage/yarn.lock`,
+  `provenance/PROVENANCE-RECOGNITION-CERTIFICATE.md`, and
+  `provenance/PROVENANCE.md`. `git diff --check` -> rc 0, no output. `git
+  diff --cached --name-only` -> empty; HEAD remains the base above.
+- ROOT RECORDS: `for f in AGENTS.md REQUIREMENTS.md DESIGN.md TECHNICAL.md
+  CHANGELOG.md TODO.md; do test -s "$f" && ! git check-ignore --quiet "$f" ||
+  exit 1; done` -> rc 0; all six are nonempty and not ignored. The only
+  `.gitignore` edit is the repository-local `!REQUIREMENTS.md` negation; the
+  owner's global ignore file was not changed.
+- HANDOFF FIDELITY: `scripts/check-handoff-fidelity.sh --offline` -> rc 0;
+  freshness PASS for 2026-11-30, remote-sync SKIP, 0 extra worktrees and 0
+  stash entries, all offline lanes green. Output:
+  `artifacts/developer-portal-pr54-handoff-fidelity-r17.log`.
+- REMAINING WORK: remote alert #309 remains open pending authorized publication,
+  merge and rescan. Lows #294/#8 and 25 deprecation-only rows remain. The
+  pre-existing Jest `clearMocksOnScope` mismatch, 36 app lint errors and two
+  backend lint errors remain separate gates. No new Backstage production boot
+  or e2e run was performed; those runtime results are UNVERIFIED.
+- PUBLICATION SCOPE: the original PR #54 head contains seven files. This local
+  follow-up has 12 incremental paths; six overlap the original PR and six are
+  new to it, producing an expected total PR scope of 13 files if separately
+  authorized for publication. No additional repository file is authorized.
 
 ---
 
