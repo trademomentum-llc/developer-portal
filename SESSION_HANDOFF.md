@@ -17,18 +17,210 @@
 > to trust the snapshot without re-deriving it. Freshness of this file is
 > enforced by scripts/check-handoff-fidelity.sh.
 
-**Last updated:** 2026-11-18 (ET; see 0w)
-**Reason for handoff:** PR #53 CI and provenance change: CodeQL advanced
-setup (`.github/workflows/codeql.yml`) on fork branch
-trademomentumllc:ci/codeql-advanced-setup, the Lane D smoke contract
-inverted to require it, and the provenance triple regenerated (cert r14).
-The branch is not merged. Details in 0w.
+**Last updated:** 2026-11-30 (ET; see 0y)
+**Reason for handoff:** local-only, uncommitted Backstage dependency and
+provenance remediation (cert r16). All 22 live medium-alert paths and low
+alerts #250/#252 are locally remediated; low #200 also cleared naturally
+through the Kubernetes backend update. The full local audit has zero
+medium-or-higher security findings, leaving only unrelated lows #294/#8
+and 25 deprecation-only rows. PR #41 was replaced, not reused. No remote
+mutation. Details in 0y.
+**Previous reason (2026-11-30, 0x):** cert r15 partial remediation: 13 of
+22 live medium alerts and two low fast-uri alerts cleared locally; nine
+medium alerts remained in conflicting PR #41's scope.
+**Previous reason (2026-11-18, 0w):** PR #53 CI and provenance change:
+CodeQL advanced setup and cert r14; branch not merged at that snapshot.
 **Previous reason (2026-11-18, 0v):** PR #52 dependency and provenance
 change (cert r13); merged as 6a06f65.
 **Previous reason (2026-08-29):** Sandbox-home cleanup executed
 (user-directed): ~/Projects fake-home artifacts merged into real home or
 deleted; keychain Local Items store repatriated; orphaned ssh-agent
 killed. Details in 0u.
+
+---
+
+## 0y. 2026-11-30 addendum (America/New_York) -- completed local medium-alert remediation
+
+Local-only dependency remediation on the r15 working-tree baseline; no
+commit, push, PR edit, merge, alert dismissal or other remote mutation.
+Node v24.22.1 and the vendored Yarn 4.18.0 release were used. Every result
+below is measured from this working tree or the named saved evidence.
+
+- BASE: `git rev-parse HEAD` remains
+  `b0157181af9a33fdc5e95f9e92133a505f9ff80e`. All dependency and
+  attribution changes are local and uncommitted.
+- SAVED GITHUB BASELINE: `gh api
+  repos/trademomentum-llc/developer-portal/dependabot/alerts?state=open`
+  saved as `artifacts/developer-portal-dependabot-live.json` -> 27 open
+  alerts in `backstage/yarn.lock`: 22 medium and 5 low. Saved PR #41
+  evidence remains OPEN, `mergeable=CONFLICTING`,
+  `mergeStateStatus=DIRTY`. No remote closure or rescan is claimed.
+- FINAL DEPENDENCY CHANGES: direct backend dependencies are auth-node
+  ^0.6.15, kubernetes-backend ^0.21.10, proxy-backend ^0.6.18,
+  search-backend ^2.1.6 and techdocs-backend ^2.2.4. Descriptor-scoped
+  resolutions hold those descriptors at 0.6.15, 0.21.10, 0.6.18, 2.1.6
+  and 2.2.4 respectively; auth-node ^0.6.14 also resolves to 0.6.15.
+  fast-copy@npm:^3.0.2 resolves to 3.1.0 through json-schema-library
+  9.3.5. The pre-existing auth-node ^0.7.3 -> 0.7.5 pin remains. Final
+  `backstage/package.json` has 104 resolution keys over 80 package names.
+  These additions preserve all 13 r15 medium fixes and its compatibility
+  pins; the rejected global minimatch 11 override was not restored.
+- ALERT DISPOSITION: `node artifacts/build-developer-portal-evidence.cjs`
+  regenerated `artifacts/developer-portal-alert-mapping.json` with
+  assertions -> 22/22 live medium alerts locally remediated and
+  uncommitted; lows #250/#252/#200 locally remediated; only #294 and #8
+  deferred; zero PR41-pending alerts. Every local target was checked
+  outside its vulnerable range, present in `yarn.lock`, and absent from
+  the final security audit. PR #41's nine medium alerts and low #200 were
+  rebuilt with minimal descriptor-scoped changes on the current baseline,
+  not by reusing that conflicting/deleted-head PR.
+- AUDIT: final `node .yarn/releases/yarn-4.18.0.cjs npm audit --all
+  --recursive --json`, saved as
+  `artifacts/developer-portal-yarn-audit-complete-final.json` -> rc 1
+  because findings remain. Programmatic JSONL assertions measured exactly
+  2 low security rows, 0 moderate/high/critical security rows and 25
+  deprecation-only rows. The two lows are elliptic 6.6.1
+  (GHSA-848j-6mx2-7j84, live #8) and fast-xml-parser 5.7.0
+  (GHSA-474x-hrwr-fgx4, live #294). Final `node
+  .yarn/releases/yarn-4.18.0.cjs npm audit --all --recursive --severity
+  moderate --no-deprecations` -> rc 0, `No audit suggestions`; log:
+  `artifacts/developer-portal-yarn-audit-moderate-complete-final.log`.
+- INSTALL / TYPECHECK / BUILD: final `node
+  .yarn/releases/yarn-4.18.0.cjs install --immutable` -> rc 0 with the
+  existing YN0060/YN0002 peer warnings; `node
+  .yarn/releases/yarn-4.18.0.cjs tsc` -> rc 0; `node
+  .yarn/releases/yarn-4.18.0.cjs build:all` -> rc 0. Logs:
+  `artifacts/developer-portal-install-complete-final.log`,
+  `developer-portal-tsc-complete-final.log` and
+  `developer-portal-build-all-complete-final.log`.
+- TESTS / LINT: focused `CI=1 node .yarn/releases/yarn-4.18.0.cjs test
+  packages/app/src/modules/openchoreo-cards/namespace-predictor.test.ts
+  --runInBand` -> rc 0, 5/5 passed. Focused App test -> rc 1 before
+  running any test with the same pre-existing
+  `TypeError: this._moduleMocker.clearMocksOnScope is not a function`.
+  Logs use the `developer-portal-test-*-complete-final.log` names.
+  `node .yarn/releases/yarn-4.18.0.cjs lint:all` -> rc 1 with the same 36
+  app errors and 2 backend errors; no source files were changed. Log:
+  `artifacts/developer-portal-lint-all-complete-final.log`. Prettier checks
+  for both modified package manifests -> rc 0.
+- PROVENANCE TRIPLE: group 5 of `provenance/PROVENANCE.md` -> 152 entries;
+  total 222; separate resolution rows 71; resolution keys 104; unique
+  resolution package names 80. Direct backend rows for auth-node,
+  kubernetes-backend, proxy-backend, search-backend and techdocs-backend
+  were updated, fast-copy 3.1.0 was added, and every resolution evidence
+  line was re-derived. Fast-copy installed metadata/LICENSE -> MIT,
+  Copyright (c) 2018 Tony Quetano. Certificate reissued as
+  `PRC-developer-portal-2026-11-30-r16`, superseding r15. Fresh
+  `shasum -a 256` values recorded in r16: THIRD-PARTY-LICENSES.md
+  `0b743b85adc1d2a23707360f9427094a87b82ebbdae05c0cd0a48b1ab817fb99`;
+  provenance/PROVENANCE.md
+  `80d586dfb027b969a595df16cbacdfcb4f8e1d6d66f46007f6070359a74aa5f2`.
+  Both r15 and r16 are local and uncommitted; neither entered git history.
+  Groups 1-4 and 6-8 were not re-measured.
+- HANDOFF FIDELITY: `scripts/check-handoff-fidelity.sh --offline` -> rc 0;
+  freshness PASS for 2026-11-30, remote-sync SKIP, 0 extra worktrees and
+  0 stash entries, all offline lanes green. Output:
+  `artifacts/developer-portal-handoff-fidelity-complete-final.log`.
+- REMAINING WORK: separately disposition unrelated lows #294 and #8; do
+  not broaden this completed medium-plus pass into other lows. Fix the
+  pre-existing Jest module-mocker mismatch and 38 lint errors if a fully
+  green repository check is required. A future accepted remote change and
+  Dependabot rescan are required before any remote alert can be called
+  resolved; all 27 saved remote alerts remain open at this snapshot.
+- UNCOMMITTED: dependency and required handoff/provenance records remain
+  intentionally uncommitted. No Backstage production boot or e2e run was
+  performed; runtime behavior beyond successful typecheck/build is
+  UNVERIFIED.
+
+---
+
+## 0x. 2026-11-30 addendum (America/New_York) -- local uncommitted Backstage dependency remediation
+
+Local-only dependency remediation in a fresh clone; no commit, push, PR
+edit, merge, alert dismissal or other remote mutation. Node v24.22.1 and
+the vendored Yarn 4.18.0 release were used. Every result below is measured
+from this working tree or the named saved API/audit evidence.
+
+- BASE: `git rev-parse HEAD` ->
+  `b0157181af9a33fdc5e95f9e92133a505f9ff80e`; `git status --short`
+  before attribution regeneration showed only `backstage/package.json`
+  and `backstage/yarn.lock` modified.
+- LIVE GITHUB BASELINE: `gh api
+  repos/trademomentum-llc/developer-portal/dependabot/alerts?state=open`
+  saved as `artifacts/developer-portal-dependabot-live.json` -> 27 open
+  alerts in `backstage/yarn.lock`: 22 medium and 5 low. `gh pr view 41`
+  evidence saved as `artifacts/developer-portal-pr41.json` -> OPEN,
+  `mergeable=CONFLICTING`, `mergeStateStatus=DIRTY`; its file list and
+  diff were also saved. No subsequent remote closure is claimed.
+- DEPENDENCY CHANGES: final `backstage/package.json` resolutions contain
+  97 keys over 75 package names. Changed targets include i18next 26.3.4,
+  fast-uri 4.2.3, basic-ftp 6.2.4, qs 6.16.1, webpack-dev-middleware
+  7.4.6, ip-address 10.7.4, colord 2.9.4, pbkdf2 3.1.7, postcss-selector-parser
+  6.1.5/7.1.6, auth-node ^0.7.3 -> 0.7.5, glob 10.x/13.x descriptors ->
+  13.0.7, and descriptor-scoped minimatch 3.1.5/5.1.9/11.0.1 plus
+  brace-expansion 2.1.7/5.0.12. Legacy glob 7.x/8.x descriptors remain.
+  A global minimatch 11 override was rejected after it broke npm-packlist;
+  the final scoped form passed the app/backend packlist steps in
+  `build:all`.
+- ALERT DISPOSITION: the generated, assertion-checked
+  `artifacts/developer-portal-alert-mapping.json` maps all 27 live alerts.
+  Local lockfile fixes clear 13/22 medium alerts (#308, #296, #295, #289,
+  #274, #273, #261, #260, #184, #183, #253, #251, #227) and low fast-uri
+  alerts #252/#250. PR #41's proposed but unmerged diff covers the other
+  9/22 medium alerts (#230, #228, #203, #218, #205, #204, #202, #201,
+  #269) and low #200. Low #294 (fast-xml-parser) and #8 (elliptic) were
+  outside this medium-plus pass and remain. PR #41 does not cover #227.
+- AUDIT: baseline `node .yarn/releases/yarn-4.18.0.cjs npm audit --all
+  --recursive --json` -> 31 security rows (25 moderate, 5 low, 1 high)
+  plus 25 deprecation-only rows. Final same command, saved as
+  `artifacts/developer-portal-yarn-audit-final.json` -> rc 1 because
+  findings remain: exactly 9 moderate security rows (all PR #41 scope),
+  3 low security rows (#200, #294, #8), and 25 deprecation rows. Final
+  `node .yarn/releases/yarn-4.18.0.cjs npm audit --all --recursive
+  --severity high --no-deprecations` -> rc 0, `No audit suggestions`.
+  The four audit-only findings absent from live Dependabot (colord
+  GHSA-2wm5-q62r-hmrv, glob GHSA-3g3m-2fjr-6pw4, pbkdf2
+  GHSA-477h-4r7f-fvrx and high webpack-dev-middleware
+  GHSA-g84c-rxfj-3j2c) are absent from the final audit.
+- INSTALL / TYPECHECK / BUILD: final `node
+  .yarn/releases/yarn-4.18.0.cjs install --immutable` -> rc 0 with the
+  existing YN0060/YN0002 peer warnings; `node
+  .yarn/releases/yarn-4.18.0.cjs tsc` -> rc 0; `node
+  .yarn/releases/yarn-4.18.0.cjs build:all` -> rc 0. Logs are saved as
+  `artifacts/developer-portal-install-final.log`,
+  `developer-portal-tsc-final.log` and
+  `developer-portal-build-all-final.log`.
+- TESTS: `CI=1 node .yarn/releases/yarn-4.18.0.cjs test` -> rc 1.
+  `namespace-predictor.test.ts` passed 5/5; `App.test.tsx` failed before
+  running with `TypeError: this._moduleMocker.clearMocksOnScope is not a
+  function`. The same pre-existing failure and base reproduction are
+  recorded in 0v. Log: `artifacts/developer-portal-test.log`.
+- LINT: `node .yarn/releases/yarn-4.18.0.cjs lint:all` -> rc 1, with 36
+  existing app errors and 2 existing backend errors (nested ternaries,
+  undeclared imports and related rules). No source files were changed.
+  Log: `artifacts/developer-portal-lint-all.log`. `node
+  .yarn/releases/yarn-4.18.0.cjs prettier --check package.json` -> rc 0.
+- PROVENANCE TRIPLE: group 5 of `provenance/PROVENANCE.md` -> 151 rows
+  (was 146), total 221 (was 216), with 70 resolution rows, 97 resolution
+  keys and 75 package names. `THIRD-PARTY-LICENSES.md` was regenerated for
+  the same pins. Certificate reissued as
+  `PRC-developer-portal-2026-11-30-r15`, superseding r14. `shasum -a 256
+  THIRD-PARTY-LICENSES.md provenance/PROVENANCE.md` -> digests recorded in
+  the r15 Integrity block. Groups 1-4 and 6-8 were not re-measured.
+- HANDOFF FIDELITY: `scripts/check-handoff-fidelity.sh --offline` -> rc 0;
+  freshness PASS for 2026-11-30, remote-sync SKIP, 0 extra worktrees and
+  0 stash entries, all offline lanes green. Output is saved as
+  `artifacts/developer-portal-handoff-fidelity.log`.
+- REMAINING WORK: reconcile and revalidate the conflicting PR #41 scope
+  (9 medium plus low #200); separately disposition low #294 and #8. Fix
+  the pre-existing Jest module-mocker mismatch and the 38 lint errors if
+  a fully green repository check is required. A future accepted remote
+  change and Dependabot rescan are required before any remote alert can
+  be called resolved; all 27 remote alerts remain open at this snapshot.
+- UNCOMMITTED: dependency and required handoff/provenance records are
+  intentionally left uncommitted in this fresh local clone. No Backstage
+  production boot or e2e run was performed; runtime behavior beyond the
+  successful typecheck/build is UNVERIFIED.
 
 ---
 
