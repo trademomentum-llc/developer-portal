@@ -599,28 +599,28 @@ Runtime dependencies of the Backstage backend.
 | @backstage/plugin-auth-backend | ^0.29.2 (0.29.2) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-auth-backend-module-github-provider | ^0.5.1 (0.5.1) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-auth-backend-module-guest-provider | ^0.2.17 (0.2.17) | Apache-2.0 | The Backstage Authors |
-| @backstage/plugin-auth-node | ^0.6.14 (0.6.14) | Apache-2.0 | The Backstage Authors |
-| @backstage/plugin-catalog-backend | ^3.9.2 (3.9.2; was ^3.5.0 until 2026-11-18, PR #52; plus descriptor-scoped resolution pin @npm:^3.5.0 -> 3.9.2 at backstage/package.json:125) | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-auth-node | direct ^0.6.15 (0.6.15); resolutions ^0.6.14/^0.6.15 -> 0.6.15 and ^0.7.3 -> 0.7.5; other descriptors resolve to 0.7.7 and 0.7.8 | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-catalog-backend | ^3.9.2 (3.9.2; was ^3.5.0 until 2026-11-18, PR #52; plus descriptor-scoped resolution pin @npm:^3.5.0 -> 3.9.2 at backstage/package.json:148) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-catalog-backend-module-gitea | ^0.1.10 (0.1.10) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-catalog-backend-module-logs | ^0.1.20 (0.1.20) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-catalog-backend-module-scaffolder-entity-model | ^0.2.18 (0.2.18) | Apache-2.0 | The Backstage Authors |
-| @backstage/plugin-kubernetes-backend | ^0.21.2 (0.21.2) | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-kubernetes-backend | direct ^0.21.10 (0.21.10); resolution ^0.21.10 -> 0.21.10 | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-notifications-backend | ^0.6.3 (0.6.3) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-permission-backend | ^0.7.10 (0.7.10) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-permission-backend-module-allow-all-policy (REMOVED 2026-08-18) | was ^0.2.17 (0.2.17) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-permission-common | ^0.9.7 (0.9.7) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-permission-node | ^0.10.11 (0.10.11) | Apache-2.0 | The Backstage Authors |
-| @backstage/plugin-proxy-backend | ^0.6.11 (0.6.11) | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-proxy-backend | direct ^0.6.18 (0.6.18); resolution ^0.6.18 -> 0.6.18 | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-scaffolder-backend | ^4.2.0 (4.2.1) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-scaffolder-backend-module-github | REMOVED 2026-08-19 (was ^0.9.7, installed 0.9.7; dead dependency -- declared but never registered since June; replaced by the Gitea module below; gone from package.json and yarn.lock) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-scaffolder-backend-module-notifications | ^0.1.20 (0.1.20) | Apache-2.0 | The Backstage Authors |
-| @backstage/plugin-search-backend | ^2.1.0 (2.1.0) | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-search-backend | direct ^2.1.6 (2.1.6); resolution ^2.1.6 -> 2.1.6 | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-search-backend-module-catalog | ^0.3.13 (0.3.13) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-search-backend-module-pg | ^0.5.53 (0.5.53) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-search-backend-module-techdocs | ^0.4.12 (0.4.12) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-search-backend-node | ^1.4.2 (1.4.2) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-signals-backend | ^0.3.13 (0.3.13) | Apache-2.0 | The Backstage Authors |
-| @backstage/plugin-techdocs-backend | ^2.2.2 (2.2.2) | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-techdocs-backend | direct ^2.2.4 (2.2.4); resolution ^2.2.4 -> 2.2.4 | Apache-2.0 | The Backstage Authors |
 | better-sqlite3 | ^12.0.0 (12.8.0) | MIT (bundles SQLite, public domain) | Joshua Wise |
 | pg (node-postgres) | ^8.11.3 (8.20.0) | MIT | Brian Carlson |
 | @backstage/plugin-catalog-common | ^1.1.8 (1.1.8) | Apache-2.0 | The Backstage Authors |
@@ -643,7 +643,8 @@ transitive-only dependencies); `react-router`, `react-router-dom`, and
 table above. Copyright holders are taken from the installed tarball
 LICENSE headers (verified 2026-08-18; rows for pins added or first
 listed on 2026-11-18, PR #52, were taken from the installed package.json
-`license` field and LICENSE header on that date).
+`license` field and LICENSE header on that date; rows added or updated on
+2026-11-30 were re-measured from the final installed tree on that date).
 
 | Package | Pin (installed) | License | Copyright |
 |---|---|---|---|
@@ -659,21 +660,21 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | shell-quote | 1.12.0 | MIT | James Halliday |
 | websocket-driver | 0.7.5 | Apache-2.0 | James Coglan |
 | form-data | 4.0.6 | MIT | Felix Geisendoerfer and contributors |
-| minimatch | 9.0.9 (single installed copy and single pin at package.json:89; the dead descriptor-scoped pins were removed in the 2026-08-18 remediation) | ISC | Isaac Z. Schlueter |
+| minimatch | 3.1.5 for legacy 3.x descriptors; 5.1.9 for 5.x descriptors; 11.0.1 for ^9.0.4/^10.2.1/^10.2.2 (descriptor-scoped compatibility pins updated 2026-11-30) | ISC | Isaac Z. Schlueter |
 | immutable | 4.3.9 | MIT | Lee Byron and contributors |
 | tar | 7.5.22 | BlueOak-1.0.0 | Isaac Z. Schlueter |
 | linkify-it | 5.0.2 (re-pinned from 6.1.0 on 2026-08-20; markdown-it 14.2.0 types require the ^5.0.1 line for yarn build:all) | MIT | Vitaly Puzrin (2015) |
 | fast-xml-builder | 1.3.0 | MIT | Natural Intelligence (2026); author Amit Gupta |
-| brace-expansion | 2.1.7 | MIT | Julian Gruber; TypeScript port Isaac Z. Schlueter |
-| fast-uri | 4.1.5 | BSD-3-Clause | Vincent Le Goff |
+| brace-expansion | 2.1.7 for ^1.1.7/^2.0.1; 5.0.12 for ^5.0.12 (descriptor-scoped) | MIT | Julian Gruber; TypeScript port Isaac Z. Schlueter |
+| fast-uri | 4.2.3 | BSD-3-Clause | Vincent Le Goff |
 | postcss | 8.5.25 | MIT | Andrey Sitnik |
-| basic-ftp | 6.2.1 | MIT | Patrick Juchli |
+| basic-ftp | 6.2.4 | MIT | Patrick Juchli |
 | js-cookie | 3.0.8 | MIT | Klaus Hartl |
 | multer | 2.5.0 | MIT | Hage Yaapa, Jaret Pfluger, et al. |
 | http-proxy-middleware | 2.0.10 | MIT | Steven Chim |
 | dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) | Mario Heiderich, Cure53 |
 | follow-redirects | 1.16.3 | MIT | Ruben Verborgh and contributors |
-| qs | 6.16.0 | BSD-3-Clause | Jordan Harband |
+| qs | 6.16.1 | BSD-3-Clause | Jordan Harband |
 | uuid | 11.1.1 | MIT | Robert Kieffer and other contributors (2010-2020) |
 | svgo | 3.3.5 | MIT | Kir Belevich and contributors |
 | koa | 2.16.4 | MIT | Koa contributors ((c) 2019) |
@@ -685,7 +686,7 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | fast-xml-parser | 5.7.0 | MIT | Amit Gupta (NaturalIntelligence) |
 | markdown-it | 14.3.3 | MIT | Vitaly Puzrin, Alex Kocharin ((c) 2014) |
 | launch-editor | 2.14.2 | MIT | Evan You |
-| ip-address | 10.5.1 | MIT | Beau Gunderson |
+| ip-address | 10.7.4 | MIT | Beau Gunderson |
 | nanoid | 3.3.18 (pin added 2026-08-18) | MIT | Andrey Sitnik |
 | file-type | 21.3.2 (pin added 2026-08-18; ESM-only, and the only dependent never imports it) | MIT | Sindre Sorhus |
 | typescript-json-schema | 0.68.0 (pin added 2026-08-18; drops vm2, eliminating it from the tree) | BSD-3-Clause | Yousef El-Dardiry and Dominik Moritz |
@@ -700,7 +701,7 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | compression | 1.8.2 (pin added 2026-11-18, PR #52; GHSA-vc2v-76pw-4v95) | MIT | Jonathan Ong, Douglas Christopher Wilson (LICENSE: (c) 2014) |
 | source-map-js | 1.2.2 (pin added 2026-11-18, PR #52; GHSA-68fv-2mgg-jv7q) | BSD-3-Clause | Mozilla Foundation and contributors (LICENSE: (c) 2009-2011); fork by Valentin Semirulnik |
 | @azure/identity | 4.14.1 (pin added 2026-11-18, PR #52; pulls @azure/msal-node ^7.1.0, installed 7.2.1, MIT, Copyright (c) 2020 Microsoft -- a 5 -> 7 major for msal-node, GHSA-xcx6-jx8p-x3h5) | MIT | Microsoft Corporation |
-| isomorphic-git | 1.38.7 (descriptor-scoped pin isomorphic-git@npm:^1.23.0, added 2026-11-18, PR #52; GHSA-9qw7-j9xw-fv9c) | MIT | the isomorphic-git authors (LICENSE.md: 2017-2023) |
+| isomorphic-git | 1.38.8 (descriptor-scoped pin isomorphic-git@npm:^1.23.0, added 2026-11-18, PR #52; updated 2026-11-30 for live alert #309 / GHSA-pvh8-4vwp-j58p; earlier GHSA-9qw7-j9xw-fv9c history retained) | MIT | the isomorphic-git authors (LICENSE.md: 2017-2023) |
 | @backstage/plugin-techdocs-node | 1.15.6 (descriptor-scoped pins for ^1.14.4 and ^1.15.2, added 2026-11-18, PR #52; seven high advisories; stays on the 1.x major) | Apache-2.0 | The Backstage Authors |
 | zod | 4.6.7 (descriptor-scoped pins for ^4.0.0 and ^3.25.76 OR ^4.0.0 (the yarn descriptor joins the two ranges with a double pipe, written as OR here so the table renders), added 2026-11-18, PR #52; GHSA-mrhx-c7xc-m3w5; zod 3.25.76 no longer in yarn.lock) | MIT | Colin McDonnell (LICENSE: (c) 2025) |
 | @backstage/catalog-model (descriptor-scoped) | 1.10.2 for ^1.9.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | Apache-2.0 | The Backstage Authors |
@@ -710,8 +711,14 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | browserslist | 4.28.7 (pin present in backstage/package.json before 2026-11-18; first listed in this regeneration) | MIT | Andrey Sitnik and other contributors (LICENSE: 2014) |
 | baseline-browser-mapping | 2.11.0 (pin present before 2026-11-18; first listed in this regeneration) | Apache-2.0 | web-platform-dx contributors (Apache-2.0 LICENSE.txt; no author field) |
 | mysql2 | 3.23.1 (pin present before 2026-11-18; first listed in this regeneration) | MIT | Andrey Sidorov and contributors (License: 2016) |
-| postcss-selector-parser | 6.1.3 for ^6.0.4/^6.0.5/^6.0.9 and 7.1.3 for ^7.0.0 (descriptor-scoped pins present before 2026-11-18; first listed in this regeneration) | MIT | Ben Briggs and contributors (LICENSE-MIT) |
+| postcss-selector-parser | 6.1.5 for ^6.0.4/^6.0.5/^6.0.9 and 7.1.6 for ^7.0.0 (descriptor-scoped pins updated 2026-11-30) | MIT | Ben Briggs and contributors (LICENSE-MIT) |
 | handlebars | 4.7.10 (pin added by #39, 93bf9da, 2026-11-07; first listed in this regeneration) | MIT | Yehuda Katz (LICENSE: 2011-2019) |
+| i18next | 26.3.4 (pin added 2026-11-30) | MIT | i18next (LICENSE: 2011-present) |
+| webpack-dev-middleware | 7.4.6 (pin added 2026-11-30) | MIT | JS Foundation and other contributors |
+| colord | 2.9.4 (pin added 2026-11-30) | MIT | Vlad Shilov (LICENSE: 2020) |
+| pbkdf2 | 3.1.7 (pin added 2026-11-30) | MIT | Daniel Cousens (LICENSE: 2014) |
+| glob | 13.0.7 for seven 10.x/13.x descriptors (pins added 2026-11-30; legacy 7.x/8.x descriptors unchanged) | BlueOak-1.0.0 | glob contributors; package author Isaac Z. Schlueter |
+| fast-copy | 3.1.0 for ^3.0.2 (descriptor-scoped pin added 2026-11-30) | MIT | Tony Quetano (LICENSE: 2018) |
 
 Runtime-fetched third-party artifacts adjacent to this scope (not in yarn):
 Playwright downloads browser binaries at `yarn test:e2e` time (per the

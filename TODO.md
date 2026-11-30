@@ -6,6 +6,38 @@
 
 ---
 
+## 2026-11-30 PR #54 alert #309 follow-up -- LOCAL CANDIDATE COMPLETE, UNPUBLISHED
+
+Dependabot alert #309 (GHSA-pvh8-4vwp-j58p) is a newly observed high advisory
+for `isomorphic-git < 1.38.8`. The reviewed PR #54 head still resolves `1.38.7`.
+The local candidate raises the existing descriptor-scoped resolution to
+`1.38.8` and regenerates the corresponding lockfile entry.
+
+| Item | Status | Evidence or next action |
+|---|---|---|
+| Two-file dependency candidate | LOCAL, UNCOMMITTED | `backstage/package.json` and `backstage/yarn.lock` match the validated candidate; one lock entry at `1.38.8`, no target `1.38.7` entry |
+| Candidate security audit | PASS FOR #309 | No target-advisory or moderate/high/critical security rows; two unrelated low security rows and 25 deprecation-only rows remain |
+| Independent candidate checks | SUPPLIED PASS | Coordinating agent reported immutable install and `yarn tsc --noEmit` passes; not rerun in this follow-up |
+| Root project records | LOCAL, UNCOMMITTED | `REQUIREMENTS.md`, `DESIGN.md`, and `TECHNICAL.md` added; `CHANGELOG.md` and this file updated; repository-local `.gitignore` negation exposes `REQUIREMENTS.md` |
+| Exact scope and whitespace | PASS | `git status --short` exposes exactly the authorized 12 incremental paths; `git diff --check` exits 0; staging is empty and HEAD remains `d6a7e04dbd1df0340937dfaf5806dc67b21fcebc` |
+| Six root records | PASS | `AGENTS.md`, `REQUIREMENTS.md`, `DESIGN.md`, `TECHNICAL.md`, `CHANGELOG.md`, and `TODO.md` are nonempty and not ignored |
+| Handoff addendum | COMPLETE LOCALLY | `SESSION_HANDOFF.md` addendum 0z records command-level evidence; `scripts/check-handoff-fidelity.sh --offline` passes all lanes |
+| Provenance triple | COMPLETE LOCALLY | Attribution and license records regenerated for group 5 row 135; certificate r17 supersedes r16 with fresh digests and unchanged totals of 222 components and 152 group 5 entries |
+| Remote disposition | OPEN | No commit, push, PR update, merge, alert mutation, or settings change; alert #309 needs authorized publication, merge, and Dependabot rescan |
+
+Residual gates remain explicit: low alerts #294 and #8, 25 deprecation-only
+rows, the pre-existing Jest `clearMocksOnScope` failure, 36 app lint errors,
+two backend lint errors, and unverified new production-boot/end-to-end
+behavior. Do not convert the targeted #309 result into a claim that the whole
+repository is green.
+
+The authorized local 12-path scope is complete. Six paths overlap the original
+seven-file PR #54 scope and six are new to it, so the expected total PR scope is
+13 files. Publication remains a separate action; no additional repository path,
+commit, push, or remote mutation is authorized here.
+
+---
+
 ## 2026-08-24 Gap register -- VERIFIED OPEN ITEMS (user directive: close gates before advancing)
 
 User ruling 2026-08-24: completion was conveyed while gates stood open
