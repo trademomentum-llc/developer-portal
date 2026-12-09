@@ -35,3 +35,6 @@ backstage/.cache/
 # Claude Code local session state (intentionally local-only; also keeps the
 # verify-guard clean-tree push gate usable)
 .claude/
+
+# Required root project record; override the owner's global ignore rule.
+!REQUIREMENTS.md
