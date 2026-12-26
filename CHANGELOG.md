@@ -23,8 +23,10 @@ All notable changes to this repository are tracked here.
   UUID 11 named-export interop, and the catalog root route. Registered the local
   hello-m2 seed entity and removed outdated test CORS interception; all four
   Playwright tests pass on the host without Docker.
+- Upgraded `hello-m2` to `golang.org/x/net` 0.64.0, clearing GO-2026-7051,
+  GO-2026-6617, and GO-2026-6612. All ten Go module roots pass `govulncheck`.
 - Re-issued the attribution package as certificate
-  `PRC-developer-portal-2026-12-25-r20`, covering 236 components, 166 group 5
+  `PRC-developer-portal-2026-12-25-r21`, covering 236 components, 166 group 5
   entries, 82 resolution rows, 124 resolution keys, and 91 package names.
 - Prepared a local, uncommitted PR #54 follow-up for Dependabot alert #309
   (GHSA-pvh8-4vwp-j58p): raised the existing descriptor-scoped

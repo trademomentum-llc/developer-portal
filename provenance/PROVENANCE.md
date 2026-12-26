@@ -99,6 +99,10 @@ and usage.
   inventory has 82 rows, 124 keys, and 91 package names. Every resolution
   evidence reference was re-derived from the final manifest. Groups 1-4 and
   6-8 were not re-measured.
+- Regeneration of 2026-12-25 (certificate r21, Go security follow-up): group 4
+  only. Rows 17-19 update golang.org/x/net to 0.64.0, x/sys to 0.50.0, and
+  x/text to 0.44.0 for GO-2026-7051, GO-2026-6617, and GO-2026-6612. Group and
+  component totals are unchanged. Groups 1-3 and 5-8 were not re-measured.
 
 ## Authoritative dependency closure
 
@@ -226,9 +230,9 @@ per-repo from the module cache at the exact pinned versions (2026-08-18).
 | 14 | github.com/go-logr/stdr (indirect) | v1.2.2 | https://github.com/go-logr/stdr | Apache-2.0 | go-logr contributors | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:16 |
 | 15 | github.com/google/uuid (indirect) | v1.6.0 | https://github.com/google/uuid | BSD-3-Clause | Google Inc. (2009, 2014) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:17 |
 | 16 | github.com/grpc-ecosystem/grpc-gateway/v2 (indirect) | v2.29.0 | https://github.com/grpc-ecosystem/grpc-gateway | BSD-3-Clause | Gengo, Inc. (2015) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:18 |
-| 17 | golang.org/x/net (indirect) | v0.56.0 | https://pkg.go.dev/golang.org/x/net | BSD-3-Clause (per-repo LICENSE at the pinned version; PATENTS file present) | The Go Authors (per-repo LICENSE first line: Copyright 2009 The Go Authors.) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:23 |
-| 18 | golang.org/x/sys (indirect) | v0.46.0 | https://pkg.go.dev/golang.org/x/sys | BSD-3-Clause (per-repo LICENSE at the pinned version; PATENTS file present) | The Go Authors (per-repo LICENSE first line: Copyright 2009 The Go Authors.) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:24 |
-| 19 | golang.org/x/text (indirect) | v0.39.0 | https://pkg.go.dev/golang.org/x/text | BSD-3-Clause (per-repo LICENSE at the pinned version; PATENTS file present) | The Go Authors (per-repo LICENSE first line: Copyright 2009 The Go Authors.) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:25 |
+| 17 | golang.org/x/net (indirect) | v0.64.0 | https://pkg.go.dev/golang.org/x/net | BSD-3-Clause (per-repo LICENSE at the pinned version; PATENTS file present) | The Go Authors (per-repo LICENSE first line: Copyright 2009 The Go Authors.) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:23 |
+| 18 | golang.org/x/sys (indirect) | v0.50.0 | https://pkg.go.dev/golang.org/x/sys | BSD-3-Clause (per-repo LICENSE at the pinned version; PATENTS file present) | The Go Authors (per-repo LICENSE first line: Copyright 2009 The Go Authors.) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:24 |
+| 19 | golang.org/x/text (indirect) | v0.44.0 | https://pkg.go.dev/golang.org/x/text | BSD-3-Clause (per-repo LICENSE at the pinned version; PATENTS file present) | The Go Authors (per-repo LICENSE first line: Copyright 2009 The Go Authors.) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:25 |
 | 20 | google.golang.org/genproto (googleapis/api + googleapis/rpc, indirect) | v0.0.0-20260526163538-3dc84a4a5aaa | https://github.com/googleapis/go-genproto | Apache-2.0 | Google LLC | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:26-27 |
 | 21 | google.golang.org/grpc (indirect) | v1.83.0 | https://github.com/grpc/grpc-go | Apache-2.0 | gRPC authors / Google LLC (CNCF) | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:28 |
 | 22 | google.golang.org/protobuf (indirect) | v1.36.11 | https://github.com/protocolbuffers/protobuf-go | BSD-3-Clause | The Go Authors (2018) / Google LLC | build dependency (hello-m2, indirect) | seed-repos/hello-m2/go.mod:29 |

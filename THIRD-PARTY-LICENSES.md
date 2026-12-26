@@ -494,9 +494,9 @@ verified per-repo from the module cache at the exact pinned versions
 | github.com/go-logr/stdr (indirect) | v1.2.2 | Apache-2.0 | go-logr contributors |
 | github.com/google/uuid (indirect) | v1.6.0 | BSD-3-Clause | Google Inc. (2009, 2014) |
 | github.com/grpc-ecosystem/grpc-gateway/v2 (indirect) | v2.29.0 | BSD-3-Clause | Gengo, Inc. (2015) |
-| golang.org/x/net (indirect) | v0.56.0 | BSD-3-Clause | The Go Authors ("Copyright 2009 The Go Authors.", per-repo LICENSE at the pinned version; PATENTS file present) |
-| golang.org/x/sys (indirect) | v0.46.0 | BSD-3-Clause | The Go Authors ("Copyright 2009 The Go Authors.", per-repo LICENSE at the pinned version; PATENTS file present) |
-| golang.org/x/text (indirect) | v0.39.0 | BSD-3-Clause | The Go Authors ("Copyright 2009 The Go Authors.", per-repo LICENSE at the pinned version; PATENTS file present) |
+| golang.org/x/net (indirect) | v0.64.0 | BSD-3-Clause | The Go Authors ("Copyright 2009 The Go Authors.", per-repo LICENSE at the pinned version; PATENTS file present) |
+| golang.org/x/sys (indirect) | v0.50.0 | BSD-3-Clause | The Go Authors ("Copyright 2009 The Go Authors.", per-repo LICENSE at the pinned version; PATENTS file present) |
+| golang.org/x/text (indirect) | v0.44.0 | BSD-3-Clause | The Go Authors ("Copyright 2009 The Go Authors.", per-repo LICENSE at the pinned version; PATENTS file present) |
 | google.golang.org/genproto (googleapis/api + googleapis/rpc, indirect) | v0.0.0-20260526163538-3dc84a4a5aaa | Apache-2.0 | Google LLC |
 | google.golang.org/grpc (indirect) | v1.83.0 | Apache-2.0 | gRPC authors / Google LLC (CNCF) |
 | google.golang.org/protobuf (indirect) | v1.36.11 | BSD-3-Clause | The Go Authors (2018) / Google LLC |

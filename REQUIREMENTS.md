@@ -39,7 +39,7 @@ The measured GitHub baseline is commit
 | REQ-SEC-004 | Preserve build compatibility. | Descriptor-scoped pins remain where required, and `node-schedule` carries a minimal Yarn patch for cron-parser 5's supported API. |
 | REQ-SEC-005 | Verify the final tree. | Immutable install, `yarn tsc`, `yarn build:all`, high-and-above audit, and a real cron scheduling/cancellation smoke test pass. |
 | REQ-SEC-006 | Pass the publication quality gates. | Full lint, both Jest suites with all six tests, all four Playwright tests, typecheck, and the full build pass. The Jest environment is aligned at 30.4.1 and the 38 pre-existing lint errors are remediated without behavior changes. |
-| REQ-SEC-007 | Regenerate attribution. | Group 5 of the listing and license inventory reflects every new or changed dependency, and certificate r20 binds fresh SHA-256 digests. |
+| REQ-SEC-007 | Regenerate attribution. | Groups 4 and 5 of the listing and license inventory reflect every new or changed dependency, and certificate r21 binds fresh SHA-256 digests. |
 | REQ-SEC-008 | Publish the verified candidate. | Use a signed commit and ordinary non-force push to the configured remotes, read back the remote refs, and measure Dependabot after its rescan. |
 
 ## 4. Documentation acceptance requirements

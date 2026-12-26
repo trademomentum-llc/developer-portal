@@ -4,7 +4,7 @@
 > state. For "what to do next" see TODO.md. For "where we stopped and what
 > changed mid-session" see SESSION_HANDOFF.md.
 
-**Snapshot date:** 2026-12-25 (the Backstage dependency candidate clears 61 of 62 measured GitHub Dependabot alert ranges; only the unpatched low `elliptic` 6.6.1 advisory remains. Immutable install, full lint, both Jest suites with all six tests, all four Playwright tests, typecheck, full build, high-and-above audit, and cron scheduling smoke pass. No cluster state was measured or changed. Publication is authorized; see `SESSION_HANDOFF.md` and `TODO.md` for current evidence and remote status.)
+**Snapshot date:** 2026-12-25 (the Backstage dependency candidate clears 61 of 62 measured GitHub Dependabot alert ranges; only the unpatched low `elliptic` 6.6.1 advisory remains. Immutable install, full lint, both Jest suites with all six tests, all four Playwright tests, typecheck, full build, high-and-above audit, cron scheduling smoke, and all ten Go `govulncheck` roots pass. No cluster state was measured or changed. Publication is authorized; see `SESSION_HANDOFF.md` and `TODO.md` for current evidence and remote status.)
 
 ---
 

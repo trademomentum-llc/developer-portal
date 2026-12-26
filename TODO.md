@@ -23,7 +23,8 @@ remote mutation.
 | Browser end-to-end | PASS | All four Playwright tests pass on host dev servers after the i18next, material-table, and catalog-root compatibility fixes; no Docker used |
 | Native policy and security checks | PASS | Native OPA 6/6, Semgrep zero findings, current-tree Gitleaks clean, all nine Go test modules and all nine govulncheck roots pass |
 | Root and security records | LOCAL, UNCOMMITTED | `REQUIREMENTS.md`, `DESIGN.md`, `TECHNICAL.md`, `SECURITY.md`, `CHANGELOG.md`, `PROJECT_SUMMARY.md`, this file, and `SESSION_HANDOFF.md` updated for the measured candidate |
-| Provenance triple | LOCAL, UNCOMMITTED | Group 5 grows to 166 entries and 82 resolution rows; totals are 236 components, 124 resolution keys, and 91 package names; certificate r20 binds fresh digests |
+| Go dependency remediation | PASS | `golang.org/x/net` 0.64.0 clears GO-2026-7051, GO-2026-6617, and GO-2026-6612; all ten Go module roots pass `govulncheck` |
+| Provenance triple | LOCAL, UNCOMMITTED | Group 5 grows to 166 entries and 82 resolution rows; totals are 236 components, 124 resolution keys, and 91 package names; certificate r21 binds fresh digests |
 | Remote disposition | OPEN | No commit, push, PR update, merge, alert mutation, or settings change; publication and Dependabot rescan require separate authorization |
 
 Residual gates: low `elliptic` GHSA-848j-6mx2-7j84 and unverified

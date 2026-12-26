@@ -120,12 +120,18 @@ redirect. The existing local hello-m2 seed entity makes the catalog assertions
 self-contained, and removing outdated port-3100 CORS interception restores
 guest authentication. No Docker daemon or container image is used.
 
+The publication guard additionally identified GO-2026-7051, GO-2026-6617, and
+GO-2026-6612 in `hello-m2`'s `golang.org/x/net` 0.59.0. Upgrading to 0.64.0
+clears all three advisories. The associated x/sys and x/text versions are
+0.50.0 and 0.44.0. `go test` passes and all ten Go module roots, including the
+seed application, report `No vulnerabilities found` from `govulncheck`.
+
 ## 5. Attribution and records
 
 Group 5 license and copyright fields for new and upgraded packages are read
 from the installed package metadata and LICENSE files under Node 24. Groups
 1-4 and 6-8 are not re-measured. Certificate
-`PRC-developer-portal-2026-12-25-r20` supersedes the local r19 candidate and
+`PRC-developer-portal-2026-12-25-r21` supersedes the local r20 candidate and
 binds the final `THIRD-PARTY-LICENSES.md` and `provenance/PROVENANCE.md` bytes
 with fresh SHA-256 digests.
 

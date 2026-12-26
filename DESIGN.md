@@ -84,6 +84,10 @@ Dependency implementation is limited to:
 - `backstage/package.json`
 - `backstage/yarn.lock`
 - `backstage/.yarn/patches/node-schedule-npm-2.1.1-cron-parser-5.patch`
+- `backstage/.yarn/patches/@backstage-plugin-app-npm-0.4.2-33390d16e5.patch`
+- `backstage/.yarn/patches/@material-table-core-npm-3.2.5-5a76f950c0.patch`
+- `seed-repos/hello-m2/go.mod` and `seed-repos/hello-m2/go.sum` for the Go
+  security upgrade required by the publication guard
 
 Publication-gate repairs add exact direct declarations for Backstage APIs
 already used by the app and backend, align the Jest DOM environment at 30.4.1,

@@ -1,9 +1,9 @@
 # Provenance Recognition Certificate
 
-**Certificate ID:** PRC-developer-portal-2026-12-25-r20
+**Certificate ID:** PRC-developer-portal-2026-12-25-r21
 
-**Supersedes:** PRC-developer-portal-2026-12-25-r19 (local and uncommitted).
-This r20 regeneration adds the runtime compatibility follow-up to the same
+**Supersedes:** PRC-developer-portal-2026-12-25-r20 (local and uncommitted).
+This r21 regeneration adds the Go security follow-up to the same
 candidate. Group 5 grows from 152 to 166 entries and the component total from
 222 to 236. The resolution inventory grows from 71 rows, 104 keys, and 80
 package names to 82 rows, 124 keys, and 91 package names. Groups 1-4 and 6-8
@@ -61,7 +61,7 @@ recorded separately from the accepted elliptic advisory.
 cert-manager and Argo Workflows are confirmed live as
 sibling-openchoreo-managed components (v1.19.4 and v3.6.2, both
 Apache-2.0) but remain outside this repo's component scope and are not
-listed as components. Their live state was not re-measured for r20.
+listed as components. Their live state was not re-measured for r21.
 
 ## Recognition statement
 
@@ -91,7 +91,7 @@ is `provenance/PROVENANCE.md`; this table is a summary, not a duplicate.
 | 1. Platform and Infrastructure | 15 | MPL-2.0, Apache-2.0, MIT, BSD-2-Clause (deployed k3s server v1.32.9+k3s1; k3d host binary v5.9.0) | github.com/opentofu/opentofu; github.com/openchoreo/openchoreo; github.com/kubernetes/kubernetes |
 | 2. Helm Charts and Container Images | 16 | Apache-2.0, MIT, BSD-3-Clause, PostgreSQL (Cilium userspace Apache-2.0 with eBPF objects dual GPL-2.0-only OR BSD-2-Clause); deployed versions firmed 2026-08-18: Gitea chart gitea-12.5.0 / app 1.25.4, Gatekeeper v3.17.1 (matches pin), Envoy gateway v1.3.1 with envoy distroless-v1.33.0, act_runner 0.3.1 with dind 29.4.0-dind | github.com/fluxcd/flux2; gitea.com/gitea/helm-chart; github.com/SigNoz/signoz; github.com/envoyproxy/gateway |
 | 3. IaC Providers | 5 | MPL-2.0 | github.com/hashicorp/terraform-provider-kubernetes; github.com/alekc/terraform-provider-kubectl |
-| 4. Go Tooling and Modules | 22 | BSD-3-Clause, Apache-2.0, MIT, LGPL-2.1, MIT AND Apache-2.0 (x/net v0.56.0, x/sys v0.46.0, x/text v0.39.0 as of 2026-08-18; govulncheck firmed to v1.7.0, host-installed via go install) | go.dev; github.com/go-yaml/yaml; github.com/open-telemetry/opentelemetry-go |
+| 4. Go Tooling and Modules | 22 | BSD-3-Clause, Apache-2.0, MIT, LGPL-2.1, MIT AND Apache-2.0 (x/net v0.64.0, x/sys v0.50.0, x/text v0.44.0 as of 2026-08-18; govulncheck firmed to v1.7.0, host-installed via go install) | go.dev; github.com/go-yaml/yaml; github.com/open-telemetry/opentelemetry-go |
 | 5. Backstage and Node.js | 166 | Apache-2.0, MIT, BSD-2-Clause, BSD-3-Clause, ISC, BlueOak-1.0.0, (MPL-2.0 OR Apache-2.0), (BSD-3-Clause OR GPL-2.0) (node-forge); 82 resolution override rows (124 resolution keys over 91 packages; 2026-12-25 patched pins and one project patch for node-schedule 2.1.1 / cron-parser 5.10.1); vendored Yarn 4.18.0 with npmMinimalAgeGate "7d"; exact direct declarations for core-app-api 1.19.6, plugin-catalog-react 2.1.1, backend-plugin-api 1.8.0 and Jest DOM environment 30.4.1; focused project patches for Backstage i18next 26 and material-table UUID 11 compatibility; plugin-permission-backend-module-allow-all-policy marked REMOVED (de1ac07, 2026-08-18) | github.com/backstage/backstage; github.com/facebook/react; github.com/yarnpkg/berry |
 | 6. CI/CD Actions and Images | 9 | MIT, MPL-2.0, BSD-3-Clause, GPL-2.0-only, Apache-2.0, MPL-2.0 AND MIT, MIT AND BSD-2-Clause AND GPL-2.0-or-later, Zlib; actions SHA-pinned 2026-08-18 (checkout v4.4.0, setup-go v5.6.0, setup-opentofu v1.0.8) and 2026-11-18 (checkout v7.0.1 3d3c42e5, codeql-action v4.39.3 33d7b85d, both in .github/workflows/codeql.yml); codeql-action restored from REMOVED to active 2026-11-18 (CodeQL advanced setup, PR #53); Trivy 0.74.0 and OSV-Scanner v2.5.1 digest-pinned (registry-manifest verified); base images floating-tag snapshots | github.com/actions/checkout; github.com/github/codeql-action; hub.docker.com/_/golang; hub.docker.com/_/alpine; hub.docker.com/_/node |
 | 7. Schemas and Specifications | 1 | Apache-2.0 (vendored schema byte-identical to score-spec/spec commit 3ecb17d430c2bbf46d2dfc161fabc7d432d6d1f5) | github.com/score-spec/spec |
@@ -100,12 +100,12 @@ is `provenance/PROVENANCE.md`; this table is a summary, not a duplicate.
 ## Integrity
 
 SHA-256 digests computed with `shasum -a 256` after the final content of
-both files was written (2026-12-25, r20):
+both files was written (2026-12-25, r21):
 
 - `THIRD-PARTY-LICENSES.md`:
-  `6b96a092505880bf1f97c2fcf19a118234a454c2c5a9fd3efa3394e0b5b81e24`
+  `37bad91d2a5c02a725a4cec27dfacb4d1b0d466a6e5dd97f2cf34213f7a5b2ae`
 - `provenance/PROVENANCE.md`:
-  `6eccc3779ab59828d9fdde991ccabee7427fd9429d4a6ea26be248b395276084`
+  `667c49ae9f57943c0f85ff82b1363eb7eadc766bbbb7d6d01407126816c888f5`
 
 Any change to either file invalidates the corresponding digest and
 requires this certificate to be regenerated. Verify with:
@@ -127,13 +127,13 @@ and compare against the values above.
   and LICENSE files supplied the version, resolution, license, and
   copyright evidence. All 82 group 5 resolution rows and the three direct-dependency rows were
   mechanically validated, including their manifest evidence references. The
-  r20 dependency and documentation changes are uncommitted and have not been
+  r21 dependency and documentation changes are uncommitted and have not been
   pushed.
 - **Nature of the credential:** This certificate is project-issued
   (self-attested). It contains no external cryptographic signatures and
   no third-party endorsements. Its evidentiary value rests on the
   repository's git history, the per-entry repo evidence paths in
-  `provenance/PROVENANCE.md`, and the integrity digests above. Until r20
+  `provenance/PROVENANCE.md`, and the integrity digests above. Until r21
   is committed, its evidence is the local working tree rather than a git
   commit.
 

@@ -73,6 +73,11 @@ as upgrade debt, not as security emergencies.
 
 Accepted residual risks, recorded with evidence and review dates:
 
+- REMEDIATED 2026-12-25: Go advisories GO-2026-7051, GO-2026-6617, and
+  GO-2026-6612 in `hello-m2` are resolved by upgrading `golang.org/x/net` from
+  0.59.0 to 0.64.0. `govulncheck` is clean in all ten Go module roots, including
+  the seed application. This was required by the publication guard before any
+  remote write.
 - REMEDIATED 2026-12-25: 61 of the 62 open GitHub Dependabot alerts measured
   in `backstage/yarn.lock` are outside their vulnerable ranges in the local
   candidate. This includes all critical, high, and medium findings, the two

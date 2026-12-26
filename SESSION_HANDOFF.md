@@ -38,11 +38,16 @@ production Backstage boot occurred; host browser end-to-end tests ran and passed
 - PROVENANCE TRIPLE: mechanical validation -> 82 resolution rows, 124
   resolution keys, 91 package names, every resolution evidence reference PASS.
   Group 5 now has 166 entries and the total is 236. Certificate
-  `PRC-developer-portal-2026-12-25-r20` supersedes r17. Post-write SHA-256:
+  `PRC-developer-portal-2026-12-25-r21` supersedes r17. Post-write SHA-256:
   `THIRD-PARTY-LICENSES.md`
-  `6b96a092505880bf1f97c2fcf19a118234a454c2c5a9fd3efa3394e0b5b81e24`;
+  `37bad91d2a5c02a725a4cec27dfacb4d1b0d466a6e5dd97f2cf34213f7a5b2ae`;
   `provenance/PROVENANCE.md`
-  `6eccc3779ab59828d9fdde991ccabee7427fd9429d4a6ea26be248b395276084`.
+  `667c49ae9f57943c0f85ff82b1363eb7eadc766bbbb7d6d01407126816c888f5`.
+- GO PUBLICATION GATE: the explicit push guard identified GO-2026-7051,
+  GO-2026-6617, and GO-2026-6612 in `hello-m2`'s `golang.org/x/net` 0.59.0.
+  Upgrading to 0.64.0 clears all three advisories. `go test` passes and all ten
+  Go module roots, including the seed application, report `No vulnerabilities
+  found` from `govulncheck`.
 - FINAL CHECKS: `git diff --check` -> exit 0; Prettier check for
   `backstage/package.json` -> PASS; `scripts/check-handoff-fidelity.sh
   --offline` -> freshness PASS, remote-sync SKIP by explicit offline mode,
@@ -77,7 +82,7 @@ production Backstage boot occurred; host browser end-to-end tests ran and passed
 
 **Last updated:** 2026-12-25 (ET; see the addendum above)
 **Reason for handoff:** local-only, uncommitted Backstage dependency candidate
-(cert r20). Sixty-one of 62 measured GitHub Dependabot alert ranges are
+(cert r21). Sixty-one of 62 measured GitHub Dependabot alert ranges are
 remediated locally; only the unpatched low `elliptic` 6.6.1 advisory remains.
 Immutable install, full lint, both Jest suites with all six tests, all four
 Playwright tests, typecheck, full build, high-and-above audit, and cron smoke
