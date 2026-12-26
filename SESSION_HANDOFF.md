@@ -48,6 +48,12 @@ production Backstage boot occurred; host browser end-to-end tests ran and passed
   Upgrading to 0.64.0 clears all three advisories. `go test` passes and all ten
   Go module roots, including the seed application, report `No vulnerabilities
   found` from `govulncheck`.
+- PUBLICATION GUARD / REMOTES: the action resolver now uses forge commit APIs
+  for 40-character action SHAs instead of branch/tag-only lookup. Positive and
+  negative regression tests pass. GitHub is the primary source and only
+  publication target; the worktree's `origin` is
+  `https://github.com/trademomentum-llc/developer-portal.git` and Gitea is not
+  a publication target.
 - FINAL CHECKS: `git diff --check` -> exit 0; Prettier check for
   `backstage/package.json` -> PASS; `scripts/check-handoff-fidelity.sh
   --offline` -> freshness PASS, remote-sync SKIP by explicit offline mode,

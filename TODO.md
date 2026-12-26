@@ -24,6 +24,7 @@ remote mutation.
 | Native policy and security checks | PASS | Native OPA 6/6, Semgrep zero findings, current-tree Gitleaks clean, all nine Go test modules and all nine govulncheck roots pass |
 | Root and security records | LOCAL, UNCOMMITTED | `REQUIREMENTS.md`, `DESIGN.md`, `TECHNICAL.md`, `SECURITY.md`, `CHANGELOG.md`, `PROJECT_SUMMARY.md`, this file, and `SESSION_HANDOFF.md` updated for the measured candidate |
 | Go dependency remediation | PASS | `golang.org/x/net` 0.64.0 clears GO-2026-7051, GO-2026-6617, and GO-2026-6612; all ten Go module roots pass `govulncheck` |
+| Publication guard SHA resolution | PASS | Commit-SHA action pins resolve through forge commit APIs; positive and negative regression tests pass |
 | Provenance triple | LOCAL, UNCOMMITTED | Group 5 grows to 166 entries and 82 resolution rows; totals are 236 components, 124 resolution keys, and 91 package names; certificate r21 binds fresh digests |
 | Remote disposition | OPEN | No commit, push, PR update, merge, alert mutation, or settings change; publication and Dependabot rescan require separate authorization |
 

@@ -126,6 +126,11 @@ clears all three advisories. The associated x/sys and x/text versions are
 0.50.0 and 0.44.0. `go test` passes and all ten Go module roots, including the
 seed application, report `No vulnerabilities found` from `govulncheck`.
 
+The publication guard's action resolver now handles 40-character commit SHAs
+through each forge's commit API instead of looking them up as branches or tags.
+Regression tests cover both a valid checkout pin and a missing SHA. This keeps
+SHA-pinned workflows verifiable without downgrading them to mutable tags.
+
 ## 5. Attribution and records
 
 Group 5 license and copyright fields for new and upgraded packages are read

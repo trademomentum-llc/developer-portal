@@ -1,8 +1,6 @@
 # FR-10 (SEC-PLANE-WAVE0 spec section 10): scanner posture as config-as-code.
-# Mirror-scope honesty note: the Gitea remotes are the source of truth and
-# GitHub is the mirror (workflows/sync-from-gitea.yml); dependabot takes
-# effect GitHub-side only, and PRs raised on the mirror must flow back through
-# the sync discipline -- an accepted asymmetry recorded in the spec.
+# GitHub is the primary source and default remote. Dependabot takes effect on
+# the same repository that receives security fixes.
 version: 2
 updates:
   - package-ecosystem: npm

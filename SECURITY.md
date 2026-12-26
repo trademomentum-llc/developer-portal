@@ -160,12 +160,11 @@ predictable world-writable paths such as fixed names under `/tmp`.
 
 | Role | Location |
 |------|----------|
-| Primary source | Gitea (`gitea.com/trademomentum.net/developer-portal` and local org mirror) |
-| GitHub mirror | `github.com/trademomentum-llc/developer-portal` (Vercel Git + Dependabot/CodeQL) |
+| Primary source and default remote | `github.com/trademomentum-llc/developer-portal` (Vercel Git + Dependabot/CodeQL) |
 | Vercel project | `trademomentumllcs-projects/developer-portal` (`devplatform.link`) |
 
-Security fixes MUST land on the Gitea source of truth and propagate to GitHub
-(via mirror sync) so automated GitHub scanning reflects the fixed tree.
+Security fixes land on GitHub so the default remote and automated scanning
+reflect the fixed tree. Gitea is not a publication target.
 
 ## Related governance
 

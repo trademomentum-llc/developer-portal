@@ -35,9 +35,9 @@ The design follows these constraints:
 ### 3.1 Baseline and isolation
 
 The owner's checkout contains unrelated work and is 29 commits behind the
-GitHub mirror. The candidate therefore uses a detached worktree at GitHub
-`main` commit `eb9ce1101bd81a5bb3e0b2cce74b30b1962a673b`. No file in the
-owner's dirty checkout is edited.
+GitHub primary repository. The candidate therefore uses a detached worktree at
+GitHub `main` commit `eb9ce1101bd81a5bb3e0b2cce74b30b1962a673b`. No file in
+the owner's dirty checkout is edited.
 
 The live baseline has 62 open Dependabot alerts, all in
 `backstage/yarn.lock`. A baseline Yarn audit independently reports 62
