@@ -27,9 +27,10 @@ All notable changes to this repository are tracked here.
   GO-2026-6617, and GO-2026-6612. All ten Go module roots pass `govulncheck`.
 - Fixed the publication guard to resolve 40-character action commit SHAs via
   each forge's commit API, with positive and negative regression coverage.
-  GitHub is now the primary source and only publication target.
+  Moved self-CI into native GitHub Actions and removed the retired Gitea
+  workflow. GitHub is now the primary source and only publication target.
 - Re-issued the attribution package as certificate
-  `PRC-developer-portal-2026-12-25-r21`, covering 236 components, 166 group 5
+  `PRC-developer-portal-2026-12-25-r22`, covering 236 components, 166 group 5
   entries, 82 resolution rows, 124 resolution keys, and 91 package names.
 - Prepared a local, uncommitted PR #54 follow-up for Dependabot alert #309
   (GHSA-pvh8-4vwp-j58p): raised the existing descriptor-scoped

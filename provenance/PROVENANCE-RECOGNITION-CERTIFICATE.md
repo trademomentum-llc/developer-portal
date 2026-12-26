@@ -1,9 +1,9 @@
 # Provenance Recognition Certificate
 
-**Certificate ID:** PRC-developer-portal-2026-12-25-r21
+**Certificate ID:** PRC-developer-portal-2026-12-25-r22
 
-**Supersedes:** PRC-developer-portal-2026-12-25-r20 (local and uncommitted).
-This r21 regeneration adds the Go security follow-up to the same
+**Supersedes:** PRC-developer-portal-2026-12-25-r21 (local and uncommitted).
+This r22 regeneration adds the native GitHub self-CI migration to the same
 candidate. Group 5 grows from 152 to 166 entries and the component total from
 222 to 236. The resolution inventory grows from 71 rows, 104 keys, and 80
 package names to 82 rows, 124 keys, and 91 package names. Groups 1-4 and 6-8
@@ -61,7 +61,7 @@ recorded separately from the accepted elliptic advisory.
 cert-manager and Argo Workflows are confirmed live as
 sibling-openchoreo-managed components (v1.19.4 and v3.6.2, both
 Apache-2.0) but remain outside this repo's component scope and are not
-listed as components. Their live state was not re-measured for r21.
+listed as components. Their live state was not re-measured for r22.
 
 ## Recognition statement
 
@@ -100,12 +100,12 @@ is `provenance/PROVENANCE.md`; this table is a summary, not a duplicate.
 ## Integrity
 
 SHA-256 digests computed with `shasum -a 256` after the final content of
-both files was written (2026-12-25, r21):
+both files was written (2026-12-25, r22):
 
 - `THIRD-PARTY-LICENSES.md`:
   `37bad91d2a5c02a725a4cec27dfacb4d1b0d466a6e5dd97f2cf34213f7a5b2ae`
 - `provenance/PROVENANCE.md`:
-  `667c49ae9f57943c0f85ff82b1363eb7eadc766bbbb7d6d01407126816c888f5`
+  `0241e25e8af8a4fdd6b83a3cf4931d272446d12e1ae8bdb7193dfc4a1114db5e`
 
 Any change to either file invalidates the corresponding digest and
 requires this certificate to be regenerated. Verify with:
@@ -127,13 +127,13 @@ and compare against the values above.
   and LICENSE files supplied the version, resolution, license, and
   copyright evidence. All 82 group 5 resolution rows and the three direct-dependency rows were
   mechanically validated, including their manifest evidence references. The
-  r21 dependency and documentation changes are uncommitted and have not been
+  r22 dependency and documentation changes are uncommitted and have not been
   pushed.
 - **Nature of the credential:** This certificate is project-issued
   (self-attested). It contains no external cryptographic signatures and
   no third-party endorsements. Its evidentiary value rests on the
   repository's git history, the per-entry repo evidence paths in
-  `provenance/PROVENANCE.md`, and the integrity digests above. Until r21
+  `provenance/PROVENANCE.md`, and the integrity digests above. Until r22
   is committed, its evidence is the local working tree rather than a git
   commit.
 
