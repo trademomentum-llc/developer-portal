@@ -65,6 +65,9 @@ func (s *stubClient) HeadRepo(_ context.Context, _, _ string) (int, error) { ret
 func (s *stubClient) HeadRef(_ context.Context, _, _, _ string) (int, error) {
 	return 200, nil
 }
+func (s *stubClient) HeadCommit(_ context.Context, _, _, _ string) (int, error) {
+	return 200, nil
+}
 
 func TestCheckRunnerAvailability_AllSatisfied_GiteaSelfHosted(t *testing.T) {
 	t.Setenv("HOME", t.TempDir())

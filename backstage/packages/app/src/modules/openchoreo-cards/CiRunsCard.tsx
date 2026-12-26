@@ -157,48 +157,62 @@ export const CiRunsCard = () => {
           <Typography variant="body2">
             <strong>Recent CI runs (Gitea Actions):</strong>
           </Typography>
-          {runsState === 'absent' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              No CI runs recorded for this component
-            </Typography>
-          ) : runsState === 'error' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              <span style={{ color: 'orange' }}>
-                CI runs: not wired (gitea-actions proxy unavailable:{' '}
-                {runsError})
-              </span>
-            </Typography>
-          ) : runs === null ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              loading...
-            </Typography>
-          ) : (
-            <>
-              <Typography variant="body2" style={{ marginTop: 4 }}>
-                showing {runs.length} of {totalCount} run
-                {totalCount === 1 ? '' : 's'}
-              </Typography>
-              {runs.map(run => (
-                <Box key={run.id ?? run.run_number} mt={1}>
-                  <Typography variant="body2">
-                    <Link
-                      to={`${actionsUrl}/runs/${run.run_number ?? run.id}`}
-                    >
-                      #{run.run_number ?? run.id}
-                    </Link>{' '}
-                    <strong>{runOutcome(run)}</strong> ({run.status ?? 'unknown'}
-                    ) <code>{(run.head_sha ?? '').slice(0, 7) || 'unknown'}</code>{' '}
-                    {run.event ?? 'unknown'}
-                    {run.head_branch ? ` on ${run.head_branch}` : ''}
-                  </Typography>
-                  <Typography variant="caption" style={{ opacity: 0.8 }}>
-                    started {run.started_at ?? 'unknown'} | completed{' '}
-                    {run.completed_at ?? 'n/a'}
-                  </Typography>
-                </Box>
-              ))}
-            </>
-          )}
+          {(() => {
+            if (runsState === 'absent') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  No CI runs recorded for this component
+                </Typography>
+              );
+            }
+            if (runsState === 'error') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  <span style={{ color: 'orange' }}>
+                    CI runs: not wired (gitea-actions proxy unavailable:{' '}
+                    {runsError})
+                  </span>
+                </Typography>
+              );
+            }
+            if (runs === null) {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  loading...
+                </Typography>
+              );
+            }
+            return (
+              <>
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  showing {runs.length} of {totalCount} run
+                  {totalCount === 1 ? '' : 's'}
+                </Typography>
+                {runs.map(run => (
+                  <Box key={run.id ?? run.run_number} mt={1}>
+                    <Typography variant="body2">
+                      <Link
+                        to={`${actionsUrl}/runs/${run.run_number ?? run.id}`}
+                      >
+                        #{run.run_number ?? run.id}
+                      </Link>{' '}
+                      <strong>{runOutcome(run)}</strong> (
+                      {run.status ?? 'unknown'}){' '}
+                      <code>
+                        {(run.head_sha ?? '').slice(0, 7) || 'unknown'}
+                      </code>{' '}
+                      {run.event ?? 'unknown'}
+                      {run.head_branch ? ` on ${run.head_branch}` : ''}
+                    </Typography>
+                    <Typography variant="caption" style={{ opacity: 0.8 }}>
+                      started {run.started_at ?? 'unknown'} | completed{' '}
+                      {run.completed_at ?? 'n/a'}
+                    </Typography>
+                  </Box>
+                ))}
+              </>
+            );
+          })()}
         </Box>
 
         <Box mt={2}>
@@ -242,8 +256,8 @@ export const CiRunsCard = () => {
           /actions/runs) through the authenticated gitea-actions proxy. Each
           entry links to the run in the Gitea UI; the run list reflects the
           repo's full CI history, most recent first. The dispatch action POSTs
-          workflow_dispatch through the same proxy (backend-attached token);
-          in production this surface is behind the Wave-0 RBAC policy.
+          workflow_dispatch through the same proxy (backend-attached token); in
+          production this surface is behind the Wave-0 RBAC policy.
         </Typography>
       </Box>
     </InfoCard>

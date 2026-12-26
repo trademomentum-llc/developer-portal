@@ -67,36 +67,45 @@ export const AlertsCard = () => {
   return (
     <InfoCard title="Alerts (SigNoz pull)" variant="gridItem">
       <Box>
-        {rulesError ? (
-          <Typography variant="body2" style={{ color: 'orange' }}>
-            Alert rules not wired through the portal proxy ({rulesError}).
-            Open SigNoz directly when the 3301 port-forward is up.
-          </Typography>
-        ) : rules === null ? (
-          <Typography variant="body2">loading...</Typography>
-        ) : rules.length === 0 ? (
-          <Typography variant="body2" style={{ opacity: 0.8 }}>
-            No alert rules defined in SigNoz. Rules are codified in-repo and
-            seeded by install-m3.sh (OQ-02); none matched this instance yet.
-          </Typography>
-        ) : (
-          <>
-            <Typography variant="body2" gutterBottom>
-              {firing.length > 0
-                ? `${firing.length} of ${rules.length} rules firing`
-                : `${rules.length} rules defined, none firing`}
-            </Typography>
-            <Box component="ul" style={{ margin: 0, paddingLeft: 18 }}>
-              {rules.map(r => (
-                <li key={r.id || r.name}>
-                  <Typography variant="caption">
-                    {r.name} — {r.state}
-                  </Typography>
-                </li>
-              ))}
-            </Box>
-          </>
-        )}
+        {(() => {
+          if (rulesError) {
+            return (
+              <Typography variant="body2" style={{ color: 'orange' }}>
+                Alert rules not wired through the portal proxy ({rulesError}).
+                Open SigNoz directly when the 3301 port-forward is up.
+              </Typography>
+            );
+          }
+          if (rules === null) {
+            return <Typography variant="body2">loading...</Typography>;
+          }
+          if (rules.length === 0) {
+            return (
+              <Typography variant="body2" style={{ opacity: 0.8 }}>
+                No alert rules defined in SigNoz. Rules are codified in-repo and
+                seeded by install-m3.sh (OQ-02); none matched this instance yet.
+              </Typography>
+            );
+          }
+          return (
+            <>
+              <Typography variant="body2" gutterBottom>
+                {firing.length > 0
+                  ? `${firing.length} of ${rules.length} rules firing`
+                  : `${rules.length} rules defined, none firing`}
+              </Typography>
+              <Box component="ul" style={{ margin: 0, paddingLeft: 18 }}>
+                {rules.map(r => (
+                  <li key={r.id || r.name}>
+                    <Typography variant="caption">
+                      {r.name} — {r.state}
+                    </Typography>
+                  </li>
+                ))}
+              </Box>
+            </>
+          );
+        })()}
 
         <Box mt={1}>
           <Link to={`${signozBase}/alerts`}>Manage alerts in SigNoz</Link>

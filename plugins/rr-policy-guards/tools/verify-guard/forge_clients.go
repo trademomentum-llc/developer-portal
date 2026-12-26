@@ -29,6 +29,7 @@ type ForgeClient interface {
 	ListOrgRunners(ctx context.Context, org string) ([]Runner, error)
 	HeadRepo(ctx context.Context, owner, repo string) (int, error)
 	HeadRef(ctx context.Context, owner, repo, ref string) (int, error)
+	HeadCommit(ctx context.Context, owner, repo, sha string) (int, error)
 }
 
 // NewForgeClient returns the appropriate client for the detected forge.
@@ -143,6 +144,10 @@ func (c *githubClient) HeadRepo(ctx context.Context, owner, repo string) (int, e
 	return doHead(ctx, c.client, fmt.Sprintf("%s/repos/%s/%s", c.base, owner, repo), c.auth)
 }
 
+func (c *githubClient) HeadCommit(ctx context.Context, owner, repo, sha string) (int, error) {
+	return doHead(ctx, c.client, fmt.Sprintf("%s/repos/%s/%s/git/commits/%s", c.base, owner, repo, sha), c.auth)
+}
+
 func (c *githubClient) HeadRef(ctx context.Context, owner, repo, ref string) (int, error) {
 	// Try as branch first, then tag.
 	tries := []string{
@@ -238,6 +243,10 @@ func (c *giteaClient) ListOrgRunners(ctx context.Context, org string) ([]Runner,
 
 func (c *giteaClient) HeadRepo(ctx context.Context, owner, repo string) (int, error) {
 	return doHead(ctx, c.client, fmt.Sprintf("%s/api/v1/repos/%s/%s", c.base, owner, repo), c.auth)
+}
+
+func (c *giteaClient) HeadCommit(ctx context.Context, owner, repo, sha string) (int, error) {
+	return doHead(ctx, c.client, fmt.Sprintf("%s/api/v1/repos/%s/%s/git/commits/%s", c.base, owner, repo, sha), c.auth)
 }
 
 func (c *giteaClient) HeadRef(ctx context.Context, owner, repo, ref string) (int, error) {
