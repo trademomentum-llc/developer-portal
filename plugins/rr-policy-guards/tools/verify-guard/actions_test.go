@@ -49,10 +49,11 @@ func TestParseUses(t *testing.T) {
 
 // fakeClient implements ForgeClient with scriptable HEAD responses.
 type fakeClient struct {
-	forge Forge
-	creds bool
-	repos map[string]int // "owner/repo" -> status
-	refs  map[string]int // "owner/repo/ref" -> status
+	forge   Forge
+	creds   bool
+	repos   map[string]int // "owner/repo" -> status
+	refs    map[string]int // "owner/repo/ref" -> status
+	commits map[string]int // "owner/repo/sha" -> status
 }
 
 func (f *fakeClient) Forge() Forge         { return f.forge }
@@ -72,6 +73,12 @@ func (f *fakeClient) HeadRepo(ctx context.Context, o, r string) (int, error) {
 }
 func (f *fakeClient) HeadRef(ctx context.Context, o, r, ref string) (int, error) {
 	if status, ok := f.refs[o+"/"+r+"/"+ref]; ok {
+		return status, nil
+	}
+	return 404, nil
+}
+func (f *fakeClient) HeadCommit(ctx context.Context, o, r, sha string) (int, error) {
+	if status, ok := f.commits[o+"/"+r+"/"+sha]; ok {
 		return status, nil
 	}
 	return 404, nil
@@ -101,6 +108,59 @@ func TestResolveAllActions_Positive(t *testing.T) {
 	}
 	if len(results) != 1 || !results[0].RepoExists || !results[0].RefExists {
 		t.Errorf("unexpected results: %+v", results)
+	}
+}
+
+func TestResolveAllActions_CommitSHA(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("RR_VERIFY_GUARD_SKIP_ACTIONS", "")
+	const sha = "3d3c42e5aac5ba805825da76410c181273ba90b1"
+	wf := Workflow{
+		Path:          "/repo/.github/workflows/ci.yml",
+		Source:        ".github/workflows/",
+		InferredForge: ForgeGitHub,
+		Uses:          []string{"actions/checkout@" + sha},
+	}
+	client := &fakeClient{
+		forge: ForgeGitHub, creds: true,
+		repos:   map[string]int{"actions/checkout": 200},
+		commits: map[string]int{"actions/checkout/" + sha: 200},
+	}
+	results, fail, _, err := ResolveAllActions(context.Background(), map[Forge]ForgeClient{ForgeGitHub: client}, []Workflow{wf})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fail != nil {
+		t.Fatalf("expected commit SHA to resolve, got %+v", fail)
+	}
+	if len(results) != 1 || !results[0].RepoExists || !results[0].RefExists {
+		t.Errorf("unexpected results: %+v", results)
+	}
+}
+
+func TestResolveAllActions_CommitSHANotFound(t *testing.T) {
+	t.Setenv("HOME", t.TempDir())
+	t.Setenv("RR_VERIFY_GUARD_SKIP_ACTIONS", "")
+	const sha = "0000000000000000000000000000000000000000"
+	wf := Workflow{
+		Path:          "/repo/.github/workflows/ci.yml",
+		Source:        ".github/workflows/",
+		InferredForge: ForgeGitHub,
+		Uses:          []string{"actions/checkout@" + sha},
+	}
+	client := &fakeClient{
+		forge: ForgeGitHub, creds: true,
+		repos: map[string]int{"actions/checkout": 200},
+	}
+	_, fail, _, err := ResolveAllActions(context.Background(), map[Forge]ForgeClient{ForgeGitHub: client}, []Workflow{wf})
+	if err != nil {
+		t.Fatalf("non-resolution should not be a hard error, got %v", err)
+	}
+	if fail == nil {
+		t.Fatal("expected failure for missing commit SHA")
+	}
+	if fail.RepoExists != true || fail.RefExists != false {
+		t.Errorf("expected RepoExists=true, RefExists=false; got %+v", fail)
 	}
 }
 

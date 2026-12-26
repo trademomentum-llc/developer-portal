@@ -132,51 +132,69 @@ export const TestResultsCard = () => {
           <Typography variant="body2">
             <strong>Latest smoke results (CI artifact):</strong>
           </Typography>
-          {artifactState === 'absent' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              No test artifact yet -- CI has not committed smoke results for
-              this component (FR-34 wiring lands with the pipeline step)
-            </Typography>
-          ) : artifactState === 'error' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              <span style={{ color: 'orange' }}>
-                Test results: not wired (gitea-actions proxy unavailable:{' '}
-                {artifactError})
-              </span>
-            </Typography>
-          ) : results === null ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              loading...
-            </Typography>
-          ) : (
-            <>
-              {results.map(r => (
-                <Typography
-                  variant="body2"
-                  key={r.suite ?? 'unknown'}
-                  style={{ marginTop: 4 }}
-                >
-                  <code>{r.suite ?? 'unknown'}</code>:{' '}
-                  <strong>{suiteOutcome(r)}</strong>
+          {(() => {
+            if (artifactState === 'absent') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  No test artifact yet -- CI has not committed smoke results for
+                  this component (FR-34 wiring lands with the pipeline step)
                 </Typography>
-              ))}
-              <Typography variant="caption" style={{ marginTop: 4, opacity: 0.8 }}>
-                run at {artifactMeta?.ts ?? 'unknown'} | git_sha{' '}
-                <code>{(artifactMeta?.gitSha ?? '').slice(0, 7) || 'unknown'}</code>
-              </Typography>
-            </>
-          )}
+              );
+            }
+            if (artifactState === 'error') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  <span style={{ color: 'orange' }}>
+                    Test results: not wired (gitea-actions proxy unavailable:{' '}
+                    {artifactError})
+                  </span>
+                </Typography>
+              );
+            }
+            if (results === null) {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  loading...
+                </Typography>
+              );
+            }
+            return (
+              <>
+                {results.map(r => (
+                  <Typography
+                    variant="body2"
+                    key={r.suite ?? 'unknown'}
+                    style={{ marginTop: 4 }}
+                  >
+                    <code>{r.suite ?? 'unknown'}</code>:{' '}
+                    <strong>{suiteOutcome(r)}</strong>
+                  </Typography>
+                ))}
+                <Typography
+                  variant="caption"
+                  style={{ marginTop: 4, opacity: 0.8 }}
+                >
+                  run at {artifactMeta?.ts ?? 'unknown'} | git_sha{' '}
+                  <code>
+                    {(artifactMeta?.gitSha ?? '').slice(0, 7) || 'unknown'}
+                  </code>
+                </Typography>
+              </>
+            );
+          })()}
         </Box>
 
         <Box mt={2} display="flex" flexDirection="column" gridGap={4}>
-          <Link to={artifactRawUrl}>Latest test artifact (platform-config)</Link>
+          <Link to={artifactRawUrl}>
+            Latest test artifact (platform-config)
+          </Link>
         </Box>
 
         <Typography variant="caption" style={{ marginTop: 8, opacity: 0.7 }}>
-          Smoke suites emit machine-readable records (SMOKE_JSON_OUT, FR-34);
-          CI commits them to platform-config under test-artifacts/{component}
-          /{env}/latest.jsonl. The card reads that artifact through the
-          authenticated gitea-actions proxy.
+          Smoke suites emit machine-readable records (SMOKE_JSON_OUT, FR-34); CI
+          commits them to platform-config under test-artifacts/{component}/{env}
+          /latest.jsonl. The card reads that artifact through the authenticated
+          gitea-actions proxy.
         </Typography>
       </Box>
     </InfoCard>

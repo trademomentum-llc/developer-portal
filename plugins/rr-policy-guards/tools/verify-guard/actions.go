@@ -11,6 +11,7 @@ package main
 
 import (
 	"context"
+	"encoding/hex"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -119,6 +120,14 @@ func ResolveAllActions(ctx context.Context, clientByForge map[Forge]ForgeClient,
 	return results, nil, degraded, nil
 }
 
+func isFullCommitSHA(ref string) bool {
+	if len(ref) != 40 {
+		return false
+	}
+	_, err := hex.DecodeString(ref)
+	return err == nil
+}
+
 // resolveOne checks a single ActionRef against its forge, with caching.
 func resolveOne(ctx context.Context, client ForgeClient, ref ActionRef) (ResolutionResult, error) {
 	cacheKey := fmt.Sprintf("%s-%s-%s-%s", ref.Forge, ref.Owner, ref.Repo, ref.Ref)
@@ -141,7 +150,12 @@ func resolveOne(ctx context.Context, client ForgeClient, ref ActionRef) (Resolut
 		}{false, false})
 		return ResolutionResult{Ref: ref, RepoExists: false, RefExists: false}, nil
 	}
-	refStatus, err := client.HeadRef(ctx, ref.Owner, ref.Repo, ref.Ref)
+	var refStatus int
+	if isFullCommitSHA(ref.Ref) {
+		refStatus, err = client.HeadCommit(ctx, ref.Owner, ref.Repo, ref.Ref)
+	} else {
+		refStatus, err = client.HeadRef(ctx, ref.Owner, ref.Repo, ref.Ref)
+	}
 	if err != nil {
 		return ResolutionResult{Ref: ref, RepoExists: true, Error: err}, err
 	}
