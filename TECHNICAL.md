@@ -133,14 +133,20 @@ SHA-pinned workflows verifiable without downgrading them to mutable tags.
 
 Native GitHub Actions self-CI now runs the Go, OPA, shell, Trivy, and OSV jobs
 on every push to `main`. The retired `.gitea/workflows/self-ci.yaml` is removed,
-so publication verification has no Gitea workflow dependency.
+so publication verification has no Gitea workflow dependency. OPA v1.23.3 is
+installed natively with `go install`, avoiding any malformed image reference.
+
+Review remediation also removes the duplicated CostCard totalCost fallback and
+moves hello-m2 into `app-config.e2e.yaml`, loaded only when `BACKSTAGE_ENV=e2e`.
+The shared app config no longer registers the seed entity, while all four
+Playwright tests still pass with the isolated fixture.
 
 ## 5. Attribution and records
 
 Group 5 license and copyright fields for new and upgraded packages are read
 from the installed package metadata and LICENSE files under Node 24. Groups
 1-4 and 6-8 are not re-measured. Certificate
-`PRC-developer-portal-2026-12-25-r22` supersedes the local r20 candidate and
+`PRC-developer-portal-2026-12-25-r23` supersedes the local r20 candidate and
 binds the final `THIRD-PARTY-LICENSES.md` and `provenance/PROVENANCE.md` bytes
 with fresh SHA-256 digests.
 

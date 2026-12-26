@@ -51,10 +51,7 @@ export const CostCard = () => {
         );
         if (!cancelled) {
           if (nsData && nsData[predictedNs]) {
-            const total =
-              nsData[predictedNs].totalCost ??
-              nsData[predictedNs].totalCost ??
-              null;
+            const total = nsData[predictedNs].totalCost ?? null;
             setLiveCost(
               total !== null ? `$${Number(total).toFixed(4)}` : 'no cost data',
             );

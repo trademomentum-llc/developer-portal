@@ -26,7 +26,8 @@ remote mutation.
 | Go dependency remediation | PASS | `golang.org/x/net` 0.64.0 clears GO-2026-7051, GO-2026-6617, and GO-2026-6612; all ten Go module roots pass `govulncheck` |
 | Publication guard SHA resolution | PASS | Commit-SHA action pins resolve through forge commit APIs; positive and negative regression tests pass |
 | GitHub self-CI migration | PASS | Native GitHub Actions covers Go, OPA, shell, Trivy, and OSV jobs; the retired Gitea workflow is removed |
-| Provenance triple | LOCAL, UNCOMMITTED | Group 5 grows to 166 entries and 82 resolution rows; totals are 236 components, 124 resolution keys, and 91 package names; certificate r22 binds fresh digests |
+| Review-thread remediation | PASS | All six findings addressed: CostCard fallback simplified, native OPA replaces the invalid image, hello-m2 fixture isolated to E2E config |
+| Provenance triple | LOCAL, UNCOMMITTED | Group 5 grows to 166 entries and 82 resolution rows; totals are 237 components, 124 resolution keys, and 91 package names; certificate r23 binds fresh digests |
 | Remote disposition | OPEN | No commit, push, PR update, merge, alert mutation, or settings change; publication and Dependabot rescan require separate authorization |
 
 Residual gates: low `elliptic` GHSA-848j-6mx2-7j84 and unverified

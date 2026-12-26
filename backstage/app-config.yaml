@@ -143,8 +143,6 @@ catalog:
     - type: file
       target: ../../../catalog-info.yaml
     - type: file
-      target: ../../../seed-repos/hello-m2/catalog-info.yaml
-    - type: file
       target: ../../examples/template/template.yaml
       rules:
         - allow: [Template]

@@ -25,12 +25,15 @@ All notable changes to this repository are tracked here.
   Playwright tests pass on the host without Docker.
 - Upgraded `hello-m2` to `golang.org/x/net` 0.64.0, clearing GO-2026-7051,
   GO-2026-6617, and GO-2026-6612. All ten Go module roots pass `govulncheck`.
+- Addressed all six review findings: removed the duplicated CostCard fallback,
+  replaced the invalid OPA image with native OPA v1.23.3, and moved the hello-m2
+  fixture into E2E-only `app-config.e2e.yaml` selected by `BACKSTAGE_ENV=e2e`.
 - Fixed the publication guard to resolve 40-character action commit SHAs via
   each forge's commit API, with positive and negative regression coverage.
   Moved self-CI into native GitHub Actions and removed the retired Gitea
   workflow. GitHub is now the primary source and only publication target.
 - Re-issued the attribution package as certificate
-  `PRC-developer-portal-2026-12-25-r22`, covering 236 components, 166 group 5
+  `PRC-developer-portal-2026-12-25-r23`, covering 237 components, 166 group 5
   entries, 82 resolution rows, 124 resolution keys, and 91 package names.
 - Prepared a local, uncommitted PR #54 follow-up for Dependabot alert #309
   (GHSA-pvh8-4vwp-j58p): raised the existing descriptor-scoped

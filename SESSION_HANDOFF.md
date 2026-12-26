@@ -38,11 +38,11 @@ production Backstage boot occurred; host browser end-to-end tests ran and passed
 - PROVENANCE TRIPLE: mechanical validation -> 82 resolution rows, 124
   resolution keys, 91 package names, every resolution evidence reference PASS.
   Group 5 now has 166 entries and the total is 236. Certificate
-  `PRC-developer-portal-2026-12-25-r22` supersedes r17. Post-write SHA-256:
+  `PRC-developer-portal-2026-12-25-r23` supersedes r17. Post-write SHA-256:
   `THIRD-PARTY-LICENSES.md`
-  `37bad91d2a5c02a725a4cec27dfacb4d1b0d466a6e5dd97f2cf34213f7a5b2ae`;
+  `5ab25af5f55aacce9d6a1ad72c8cbb449d70626b7c1fcf115dff07615e8d95bf`;
   `provenance/PROVENANCE.md`
-  `0241e25e8af8a4fdd6b83a3cf4931d272446d12e1ae8bdb7193dfc4a1114db5e`.
+  `32e27c8c34a41c4b5e3c487e212e755adb40f1654b458e6a41e23a5b22d852d2`.
 - GO PUBLICATION GATE: the explicit push guard identified GO-2026-7051,
   GO-2026-6617, and GO-2026-6612 in `hello-m2`'s `golang.org/x/net` 0.59.0.
   Upgrading to 0.64.0 clears all three advisories. `go test` passes and all ten
@@ -58,6 +58,11 @@ production Backstage boot occurred; host browser end-to-end tests ran and passed
   OPA, shell, Trivy, and OSV jobs on every push to `main`. The retired
   `.gitea/workflows/self-ci.yaml` was removed, leaving no Gitea workflow for
   publication verification.
+- REVIEW REMEDIATION: all six review findings were addressed. CostCard has one
+  totalCost access; OPA v1.23.3 is installed natively instead of using the
+  invalid image reference; hello-m2 is registered only in
+  `app-config.e2e.yaml`, selected by `BACKSTAGE_ENV=e2e`. All four Playwright
+  tests pass after these changes.
 - FINAL CHECKS: `git diff --check` -> exit 0; Prettier check for
   `backstage/package.json` -> PASS; `scripts/check-handoff-fidelity.sh
   --offline` -> freshness PASS, remote-sync SKIP by explicit offline mode,
@@ -92,7 +97,7 @@ production Backstage boot occurred; host browser end-to-end tests ran and passed
 
 **Last updated:** 2026-12-25 (ET; see the addendum above)
 **Reason for handoff:** local-only, uncommitted Backstage dependency candidate
-(cert r22). Sixty-one of 62 measured GitHub Dependabot alert ranges are
+(cert r23). Sixty-one of 62 measured GitHub Dependabot alert ranges are
 remediated locally; only the unpatched low `elliptic` 6.6.1 advisory remains.
 Immutable install, full lint, both Jest suites with all six tests, all four
 Playwright tests, typecheck, full build, high-and-above audit, and cron smoke

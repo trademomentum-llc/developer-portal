@@ -872,6 +872,13 @@ their own licenses.
   iac/templates/ci.yaml:44); suppression file
   seed-repos/hello-m2/osv-scanner.toml.
 
+### Open Policy Agent (OPA)
+
+- **Source:** https://github.com/open-policy-agent/opa
+- **License:** Apache-2.0
+- **Copyright:** OPA authors
+- **Usage:** Rego policy tests, installed natively with `go install github.com/open-policy-agent/opa@v1.23.3` (.github/workflows/self-ci.yml:48-55).
+
 ### CodeQL action (github/codeql-action)
 
 - **Source:** https://github.com/github/codeql-action

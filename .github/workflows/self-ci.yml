@@ -45,11 +45,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Set up Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: "1.26"
       - name: OPA Rego tests (v0 syntax, Gatekeeper-compatible)
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE:/src" -w /src \
-            openpolicyagent/opa@sha256:60b6af32b58377718546ac7d4634eecbfe50ec36f7d3ca3f8ebf515b27e4a8f82c1fc3e5d07a6554bef722c2367a81ef4a1f7e9336564379a7dba3e798bf16b3 \
-            test --v0-compatible policies/*.rego
+          go install github.com/open-policy-agent/opa@v1.23.3
+          opa test --v0-compatible policies/*.rego
       - name: Shell syntax sweep
         run: |
           set -e
