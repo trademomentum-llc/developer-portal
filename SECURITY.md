@@ -73,20 +73,30 @@ as upgrade debt, not as security emergencies.
 
 Accepted residual risks, recorded with evidence and review dates:
 
-- **react-router / react-router-dom 6.30.4** (Backstage app dependencies and
-  exact Yarn resolution pins) -- three moderate advisories:
-  GHSA-wrjc-x8rr-h8h6 (>=6.0.0 <7.18.0), GHSA-337j-9hxr-rhxg
-  (>=6.4.0 <7.18.0), GHSA-jjmj-jmhj-qwj2 (>=6.30.2 <=6.30.4). No fixed 6.x
-  exists (max published 6.x = 6.30.4, verified via `npm view` 2026-08-18);
-  v7 is outside every installed `@backstage/*` peer range (`^6.30.2`), so
-  forcing v7 was rejected as an unsupported major against all Backstage peer
-  declarations. Remediation path: upstream Backstage shipping v7-compatible
-  peer ranges. Accepted 2026-08-18; re-verified 2026-08-26 against the live
-  dependabot set (same three GHSAs, still no fixed 6.x; 6.30.5/6.30.6 do not
-  cover them).
+- REMEDIATED 2026-12-25: 61 of the 62 open GitHub Dependabot alerts measured
+  in `backstage/yarn.lock` are outside their vulnerable ranges in the local
+  candidate. This includes all critical, high, and medium findings, the two
+  react-router 7.18.x highs, and the low koa finding. The final recursive Yarn
+  audit has only the elliptic low below; a separate check of all 62 GitHub
+  advisory ranges against the parsed lockfile also has only elliptic. The
+  candidate includes a Yarn patch for `node-schedule` 2.1.1 so cron-parser
+  5.10.1 uses its supported API. Immutable install, `yarn tsc`,
+  `yarn build:all`, the high-and-above audit, and a real cron scheduling /
+  cancellation smoke test pass. Full lint and both Jest suites with all six
+  tests also pass after the test-environment alignment and behavior-preserving
+  lint cleanup. All four Playwright tests pass after the i18next, material-table,
+  and catalog-root compatibility fixes. Remote alert closure is not claimed
+  until publication and Dependabot's rescan.
+- REMEDIATED: the former **react-router / react-router-dom 6.30.4** accepted
+  risk no longer applies. The candidate resolves both packages to 7.18.5.
+  Yarn still reports the pre-existing YN0060 warning because Backstage
+  declares `^6.30.2`; the successful build does not remove that peer-range
+  compatibility debt.
 - **elliptic <=6.6.1** -- GHSA-848j-6mx2-7j84, low (risky cryptographic
   primitive implementation), transitive dev-side dependency; no patched
-  release exists. Accepted 2026-08-26.
+  release exists. Accepted 2026-08-26; re-verified 2026-12-25 with
+  `npm view elliptic version` -> 6.6.1 and as the sole remaining row in the
+  candidate's low-and-above Yarn audit.
 - REMEDIATED 2026-08-26: **urllib <=4.9.0** -- GHSA-hq3h-g68c-hp78 (high,
   CVSS 7.5, credential-bearing headers preserved across cross-origin
   redirects), transitive via `@backstage/backend-defaults` -> infinispan

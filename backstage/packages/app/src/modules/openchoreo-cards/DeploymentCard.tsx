@@ -67,29 +67,35 @@ export const DeploymentCard = () => {
   const { fetch } = useApi(fetchApiRef);
 
   const annotations = entity.metadata.annotations ?? {};
-  const controlNs = annotations['openchoreo.dev/control-plane-namespace'] || 'default';
+  const controlNs =
+    annotations['openchoreo.dev/control-plane-namespace'] || 'default';
   const project = annotations['openchoreo.dev/project'] || 'unknown';
   const env = annotations['openchoreo.dev/environment'] || 'development';
-  const component = annotations['openchoreo.dev/component'] || entity.metadata.name;
-  const template = annotations['openchoreo.dev/runtime-namespace-template'] || '(computed)';
+  const component =
+    annotations['openchoreo.dev/component'] || entity.metadata.name;
+  const template =
+    annotations['openchoreo.dev/runtime-namespace-template'] || '(computed)';
 
   const predictedNs = predictRuntimeNamespace(controlNs, project, env);
 
-  const openchoreoBase = annotations['openchoreo.dev/api-base'] || 'http://localhost:9090';
+  const openchoreoBase =
+    annotations['openchoreo.dev/api-base'] || 'http://localhost:9090';
 
   // GitOps source of truth: the local Gitea platform-config repo (same idiom as CostCard).
   const giteaBase = 'http://localhost:3333';
 
   const [bindings, setBindings] = useState<ReleaseBinding[] | null>(null);
-  const [bindingsState, setBindingsState] = useState<'loading' | 'absent' | 'error'>(
-    'loading',
-  );
+  const [bindingsState, setBindingsState] = useState<
+    'loading' | 'absent' | 'error'
+  >('loading');
   const [bindingsError, setBindingsError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     fetch(
-      `/api/proxy/openchoreo/api/v1/namespaces/${controlNs}/releasebindings?component=${encodeURIComponent(component)}`,
+      `/api/proxy/openchoreo/api/v1/namespaces/${controlNs}/releasebindings?component=${encodeURIComponent(
+        component,
+      )}`,
     )
       .then(async res => {
         if (!res.ok) {
@@ -132,7 +138,10 @@ export const DeploymentCard = () => {
           <Typography variant="body2">
             <strong>Predicted Runtime Namespace:</strong>
           </Typography>
-          <Typography variant="body2" style={{ fontFamily: 'monospace', fontSize: '0.85em' }}>
+          <Typography
+            variant="body2"
+            style={{ fontFamily: 'monospace', fontSize: '0.85em' }}
+          >
             {predictedNs}
           </Typography>
         </Box>
@@ -145,23 +154,32 @@ export const DeploymentCard = () => {
           <Typography variant="body2">
             <strong>Observed ReleaseBindings (OpenChoreo API):</strong>
           </Typography>
-          {bindingsState === 'absent' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              No ReleaseBindings recorded for this component in namespace{' '}
-              {controlNs}
-            </Typography>
-          ) : bindingsState === 'error' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              <span style={{ color: 'orange' }}>
-                Observed state: not wired ({bindingsError})
-              </span>
-            </Typography>
-          ) : bindings === null ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              loading...
-            </Typography>
-          ) : (
-            bindings.map(rb => (
+          {(() => {
+            if (bindingsState === 'absent') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  No ReleaseBindings recorded for this component in namespace{' '}
+                  {controlNs}
+                </Typography>
+              );
+            }
+            if (bindingsState === 'error') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  <span style={{ color: 'orange' }}>
+                    Observed state: not wired ({bindingsError})
+                  </span>
+                </Typography>
+              );
+            }
+            if (bindings === null) {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  loading...
+                </Typography>
+              );
+            }
+            return bindings.map(rb => (
               <Box key={rb.metadata?.name ?? rb.spec?.releaseName} mt={1}>
                 <Typography variant="body2">
                   <strong>{rb.metadata?.name ?? 'unknown'}</strong> release{' '}
@@ -175,12 +193,14 @@ export const DeploymentCard = () => {
                     .join(' | ') || 'no conditions reported'}
                 </Typography>
               </Box>
-            ))
-          )}
+            ));
+          })()}
         </Box>
 
         <Box mt={2} display="flex" flexDirection="column" gridGap={4}>
-          <Link to={`${openchoreoBase}/projects/${project}/components/${component}/releases`}>
+          <Link
+            to={`${openchoreoBase}/projects/${project}/components/${component}/releases`}
+          >
             OpenChoreo ReleaseBindings
           </Link>
           <Link to={`${openchoreoBase}/namespaces/${predictedNs}`}>
@@ -188,18 +208,22 @@ export const DeploymentCard = () => {
           </Link>
           {/* Repo layout is environments/{dev,staging}; the env annotation ("development")
               does not map onto those dir names, so link the environments/ root. */}
-          <Link to={`${giteaBase}/openchoreo/platform-config/src/branch/main/environments`}>
+          <Link
+            to={`${giteaBase}/openchoreo/platform-config/src/branch/main/environments`}
+          >
             Flux Kustomization (platform-config)
           </Link>
           {/* Dev SigNoz via managed :3301 forward; ingress alternative: https://signoz.local */}
-          <Link to={`http://localhost:3301/dashboards?namespace=${predictedNs}`}>
+          <Link
+            to={`http://localhost:3301/dashboards?namespace=${predictedNs}`}
+          >
             Pods / Workloads in SigNoz (filtered)
           </Link>
         </Box>
 
         <Typography variant="caption" style={{ marginTop: 8, opacity: 0.7 }}>
-          The namespace above is produced by the deterministic predictor (Option C);
-          the observed block is live data from the OpenChoreo API
+          The namespace above is produced by the deterministic predictor (Option
+          C); the observed block is live data from the OpenChoreo API
           (namespaces/{controlNs}/releasebindings?component={component}) through
           the openchoreo proxy. A 401 there means the API is enforcing its
           Thunder-issued JWT and no token source is attached to the proxy yet --

@@ -2,7 +2,33 @@
 
 > Action list ordered by priority and dependency.
 
-**Snapshot date:** 2026-06-30 (2026-08-24 gap register prepended)
+**Snapshot date:** 2026-12-25 (local dependency-remediation candidate prepended)
+
+---
+
+## 2026-12-25 Backstage dependency remediation -- LOCAL CANDIDATE, UNPUBLISHED
+
+GitHub reports 62 open Dependabot alerts at baseline commit `eb9ce11`: two
+critical, 42 high, 13 medium, and five low, all in `backstage/yarn.lock`. The
+candidate is isolated from the owner's older dirty checkout and makes no
+remote mutation.
+
+| Item | Status | Evidence or next action |
+|---|---|---|
+| Patched dependency tree | LOCAL PASS | `backstage/package.json`, `backstage/yarn.lock`, and one cron-parser compatibility patch; direct evaluation of all 62 alert ranges leaves only low GHSA-848j-6mx2-7j84 in `elliptic` 6.6.1 |
+| Yarn audits | LOCAL PASS WITH ONE ACCEPTED LOW | High-and-above audit exits 0 with `No audit suggestions`; low-and-above audit has exactly one security row, `elliptic` 6.6.1, whose latest published version is still 6.6.1 |
+| Install and compatibility | LOCAL PASS | Node 24 / Yarn 4.18.0 immutable install, `yarn tsc`, and `yarn build:all` exit 0; a real cron scheduling/cancellation smoke passes after the `node-schedule` patch |
+| Full Jest invocation | PASS | Both suites and all six tests pass after `@jest/environment-jsdom-abstract` is aligned at 30.4.1 |
+| Full lint | PASS | `yarn lint:all` passes after exact Backstage API declarations and behavior-preserving cleanup of the 38 pre-existing errors |
+| Browser end-to-end | PASS | All four Playwright tests pass on host dev servers after the i18next, material-table, and catalog-root compatibility fixes; no Docker used |
+| Native policy and security checks | PASS | Native OPA 6/6, Semgrep zero findings, current-tree Gitleaks clean, all nine Go test modules and all nine govulncheck roots pass |
+| Root and security records | LOCAL, UNCOMMITTED | `REQUIREMENTS.md`, `DESIGN.md`, `TECHNICAL.md`, `SECURITY.md`, `CHANGELOG.md`, `PROJECT_SUMMARY.md`, this file, and `SESSION_HANDOFF.md` updated for the measured candidate |
+| Provenance triple | LOCAL, UNCOMMITTED | Group 5 grows to 166 entries and 82 resolution rows; totals are 236 components, 124 resolution keys, and 91 package names; certificate r20 binds fresh digests |
+| Remote disposition | OPEN | No commit, push, PR update, merge, alert mutation, or settings change; publication and Dependabot rescan require separate authorization |
+
+Residual gates: low `elliptic` GHSA-848j-6mx2-7j84 and unverified
+production-boot/cluster behavior. The local result does not close remote alerts
+until the authorized commit and push complete.
 
 ---
 

@@ -1,32 +1,13 @@
-// Lane D (FR-35/FR-36) verification spec -- temporary, not committed.
-// Runs against the isolated frontend on :3100. The shared backend's CORS
-// allowlist only permits :3001, so direct-to-backend calls (auth refresh)
-// are replayed server-side with an injected ACAO header.
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.route('http://localhost:7008/**', async route => {
-    const response = await route.fetch();
-    const headers = {
-      ...response.headers(),
-      'access-control-allow-origin': 'http://localhost:3100',
-      'access-control-allow-credentials': 'true',
-    };
-    await route.fulfill({ response, headers });
-  });
-
   await page.goto('/');
   const enter = page.getByRole('button', { name: 'Enter' });
-  if (await enter.isVisible().catch(() => false)) {
-    await enter.click();
-    // Wait for the sign-in to settle (sidebar appears on every page once
-    // authenticated). Note: /catalog currently crashes in material-table
-    // (uuid v4 interop, tree-wide issue unrelated to Lane D), so navigate
-    // directly to the entity page instead of via the catalog index.
-    await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible({
-      timeout: 30000,
-    });
-  }
+  await enter.waitFor({ state: 'visible' });
+  await enter.click();
+  await expect(page.getByRole('link', { name: 'Settings' })).toBeVisible({
+    timeout: 30000,
+  });
 });
 
 test('engagement tab renders dispatch control and test results card', async ({

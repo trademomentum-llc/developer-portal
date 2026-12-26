@@ -28,9 +28,21 @@ interface SecurityArtifact {
 // The Wave 0 constraint set (SEC-PLANE-WAVE0-TECH-001 section 5.4), same as
 // PolicyCard. `resource` is the CRD plural used in the API path.
 const CONSTRAINTS = [
-  { kind: 'C1PlatformAddonsMainProtected', resource: 'c1platformaddonsmainprotected', name: 'c1-enforce' },
-  { kind: 'C2ScoreSchemaValid', resource: 'c2scoreschemavalid', name: 'c2-enforce' },
-  { kind: 'C3InfracostDelta', resource: 'c3infracostdelta', name: 'c3-enforce' },
+  {
+    kind: 'C1PlatformAddonsMainProtected',
+    resource: 'c1platformaddonsmainprotected',
+    name: 'c1-enforce',
+  },
+  {
+    kind: 'C2ScoreSchemaValid',
+    resource: 'c2scoreschemavalid',
+    name: 'c2-enforce',
+  },
+  {
+    kind: 'C3InfracostDelta',
+    resource: 'c3infracostdelta',
+    name: 'c3-enforce',
+  },
 ];
 
 interface ConstraintState {
@@ -194,75 +206,92 @@ export const SecurityCard = () => {
           <Typography variant="body2">
             <strong>Latest security scan (CI gate artifact):</strong>
           </Typography>
-          {artifactState === 'absent' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              No scan artifact yet -- the security pipeline has not committed
-              one for this component
-            </Typography>
-          ) : artifactState === 'error' ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              <span style={{ color: 'orange' }}>{artifactError}</span>
-            </Typography>
-          ) : artifact === null ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              loading...
-            </Typography>
-          ) : (
-            <>
-              <Typography variant="body2" style={{ marginTop: 4 }}>
-                <strong>Gate:</strong> {artifact.gate?.status ?? 'unknown'}{' '}
-                (threshold:{' '}
-                {artifact.gate?.severity_threshold?.join('/') || 'unknown'})
-              </Typography>
-              <Typography variant="body2">
-                <strong>trivy fs:</strong>{' '}
-                {formatSeverityCounts(
-                  countTrivyBySeverity(artifact.results?.trivy_fs?.report),
-                )}
-              </Typography>
-              <Typography variant="body2">
-                <strong>trivy image:</strong>{' '}
-                {formatSeverityCounts(
-                  countTrivyBySeverity(artifact.results?.trivy_image?.report),
-                )}
-              </Typography>
-              <Typography variant="body2">
-                <strong>osv:</strong>{' '}
-                {formatSeverityCounts(
-                  countOsvBySeverity(artifact.results?.osv?.report),
-                )}
-              </Typography>
-              <Typography variant="body2">
-                <strong>git_sha:</strong>{' '}
-                <code>{artifact.git_sha ?? 'unknown'}</code>{' '}
-                <strong>generated_at:</strong>{' '}
-                <code>{artifact.generated_at ?? 'unknown'}</code>
-              </Typography>
-            </>
-          )}
+          {(() => {
+            if (artifactState === 'absent') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  No scan artifact yet -- the security pipeline has not
+                  committed one for this component
+                </Typography>
+              );
+            }
+            if (artifactState === 'error') {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  <span style={{ color: 'orange' }}>{artifactError}</span>
+                </Typography>
+              );
+            }
+            if (artifact === null) {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  loading...
+                </Typography>
+              );
+            }
+            return (
+              <>
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  <strong>Gate:</strong> {artifact.gate?.status ?? 'unknown'}{' '}
+                  (threshold:{' '}
+                  {artifact.gate?.severity_threshold?.join('/') || 'unknown'})
+                </Typography>
+                <Typography variant="body2">
+                  <strong>trivy fs:</strong>{' '}
+                  {formatSeverityCounts(
+                    countTrivyBySeverity(artifact.results?.trivy_fs?.report),
+                  )}
+                </Typography>
+                <Typography variant="body2">
+                  <strong>trivy image:</strong>{' '}
+                  {formatSeverityCounts(
+                    countTrivyBySeverity(artifact.results?.trivy_image?.report),
+                  )}
+                </Typography>
+                <Typography variant="body2">
+                  <strong>osv:</strong>{' '}
+                  {formatSeverityCounts(
+                    countOsvBySeverity(artifact.results?.osv?.report),
+                  )}
+                </Typography>
+                <Typography variant="body2">
+                  <strong>git_sha:</strong>{' '}
+                  <code>{artifact.git_sha ?? 'unknown'}</code>{' '}
+                  <strong>generated_at:</strong>{' '}
+                  <code>{artifact.generated_at ?? 'unknown'}</code>
+                </Typography>
+              </>
+            );
+          })()}
         </Box>
 
         <Box mt={2}>
           <Typography variant="body2">
             <strong>Gatekeeper constraint violations:</strong>
           </Typography>
-          {violationsError ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              Gatekeeper violations: not wired (kubernetes proxy unavailable:{' '}
-              {violationsError})
-            </Typography>
-          ) : constraints === null ? (
-            <Typography variant="body2" style={{ marginTop: 4 }}>
-              loading...
-            </Typography>
-          ) : (
-            constraints.map(c => (
+          {(() => {
+            if (violationsError) {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  Gatekeeper violations: not wired (kubernetes proxy
+                  unavailable: {violationsError})
+                </Typography>
+              );
+            }
+            if (constraints === null) {
+              return (
+                <Typography variant="body2" style={{ marginTop: 4 }}>
+                  loading...
+                </Typography>
+              );
+            }
+            return constraints.map(c => (
               <Typography variant="body2" key={c.name} style={{ marginTop: 4 }}>
-                <code>{c.name}</code> ({c.kind}): {c.totalViolations}{' '}
-                violation{c.totalViolations === 1 ? '' : 's'}
+                <code>{c.name}</code> ({c.kind}): {c.totalViolations} violation
+                {c.totalViolations === 1 ? '' : 's'}
               </Typography>
-            ))
-          )}
+            ));
+          })()}
         </Box>
 
         <Box mt={2} display="flex" flexDirection="column" gridGap={4}>

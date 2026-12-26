@@ -1,7 +1,7 @@
 # Developer Portal Design
 
 **Status:** Active root project record
-**Last updated:** 2026-11-30
+**Last updated:** 2026-12-25
 
 ## 1. Design role
 
@@ -24,96 +24,103 @@ The design follows these constraints:
 1. Keep each subsystem's source of truth explicit.
 2. Prefer deterministic transformations and descriptor-scoped dependency
    resolution over broad upgrades.
-3. Preserve existing peer-dependency and runtime boundaries.
+3. Preserve existing peer-dependency and runtime boundaries where possible.
 4. Require evidence for each security disposition and keep remote state
    distinct from local validation.
 5. Update handoff and third-party attribution records whenever dependencies
    change.
 
-## 3. Alert #309 remediation design
+## 3. Dependency-remediation design
 
-### 3.1 Dependency path
+### 3.1 Baseline and isolation
 
-Backstage scaffolder packages request `isomorphic-git` through the descriptor
-`npm:^1.23.0`. PR #54 already contains a descriptor-scoped Yarn resolution for
-that request. At the reviewed PR head it forces `1.38.7`, and the lockfile has
-one corresponding package entry.
+The owner's checkout contains unrelated work and is 29 commits behind the
+GitHub mirror. The candidate therefore uses a detached worktree at GitHub
+`main` commit `eb9ce1101bd81a5bb3e0b2cce74b30b1962a673b`. No file in the
+owner's dirty checkout is edited.
 
-The design changes that existing resolution to `1.38.8` and regenerates the
-lockfile. Yarn then maps the same descriptor to one
-`isomorphic-git@npm:1.38.8` entry. Dependency fields inside that package entry
-remain unchanged; its version, resolution, and integrity checksum change.
+The live baseline has 62 open Dependabot alerts, all in
+`backstage/yarn.lock`. A baseline Yarn audit independently reports 62
+advisories, but its package and advisory coverage differs from Dependabot.
+Verification therefore uses both scanners plus a direct advisory-range check.
 
-### 3.2 Scope boundaries
+### 3.2 Resolution strategy
 
-The complete incremental design scope is exactly 12 files.
+Patched versions are pinned in the existing `resolutions` block. Existing
+descriptor-scoped pins for minimatch, glob, postcss-selector-parser, parse5,
+and semver preserve the required release-line boundaries. Other packages use a
+single repository-wide pin because the previous remediation design already
+used that control point.
 
-Dependency implementation files:
+The largest upgrades include tar 8.0.2, websocket-driver 0.8.3, domutils
+4.1.0, css-what 8.1.0, glob 14.0.6, cron-parser 5.10.1, and koa 3.3.1. The
+react-router pins advance from 7.18.4 to 7.18.5; the pre-existing Backstage
+`^6.30.2` peer warning remains visible.
+
+`elliptic` remains at 6.6.1 because the latest published release is still the
+vulnerable version. It is the sole accepted residual advisory in this
+candidate.
+
+### 3.3 cron-parser compatibility
+
+`node-schedule` 2.1.1 requests cron-parser `^4.2.0` and imports two legacy
+APIs. Pinning cron-parser 5.10.1 without a compatibility change makes
+`yarn build:all` fail on `cron-parser/lib/date`.
+
+The candidate carries one Yarn patch,
+`backstage/.yarn/patches/node-schedule-npm-2.1.1-cron-parser-5.patch`, which:
+
+- imports `CronDate` from cron-parser's public export in `Job.js` and
+  `Invocation.js`;
+- replaces `parseExpression` with `CronExpressionParser.parse` in `Job.js`.
+
+The failed unpatched build is the inverse proof. The patched build and a real
+cron scheduling/cancellation smoke test provide the positive proof.
+
+### 3.4 Scope boundaries
+
+Dependency implementation is limited to:
 
 - `backstage/package.json`
 - `backstage/yarn.lock`
+- `backstage/.yarn/patches/node-schedule-npm-2.1.1-cron-parser-5.patch`
 
-Root project-record files:
-
-- `CHANGELOG.md`
-- `DESIGN.md`
-- `REQUIREMENTS.md`
-- `TECHNICAL.md`
-- `TODO.md`
-
-Repository visibility and mandatory governance files:
-
-- `.gitignore` (repository-only negation for the globally ignored root
-  `REQUIREMENTS.md`)
-- `SESSION_HANDOFF.md`
-- `THIRD-PARTY-LICENSES.md`
-- `provenance/PROVENANCE.md`
-- `provenance/PROVENANCE-RECOGNITION-CERTIFICATE.md`
-
-No direct dependency is added to either Backstage workspace. No application
-source, backend manifest, workflow, deployment, or repository setting changes
-are part of this design.
-
-### 3.3 Alternatives rejected
-
-| Alternative | Reason rejected |
-|---|---|
-| Leave `1.38.7` because earlier PR #54 checks passed | The advisory was published after those checks and explicitly covers `< 1.38.8`. |
-| Add a new direct application dependency | The package is transitive; the existing descriptor resolution is the smaller control point. |
-| Apply a broad Backstage or dependency upgrade | It would expand compatibility and review risk beyond alert #309. |
-| Edit only lockfile text without the manifest pin | Future resolution could reintroduce drift; the descriptor pin is the durable source of truth. |
-| Dismiss or ignore the alert | A patched release exists and the local fix is minimal. |
-| Modify the owner's global ignore file | A repository-local negation exposes the required record without changing external configuration. |
-| Treat the clone's installed 1.38.7 package as patched metadata | The validated 1.38.8 Yarn cache archive is the actual metadata and license source for this regeneration. |
+Publication-gate repairs add exact direct declarations for Backstage APIs
+already used by the app and backend, align the Jest DOM environment at 30.4.1,
+and make behavior-preserving lint fixes in the affected app sources. The
+remaining edits are the required security, root project, changelog, handoff,
+and attribution records. No workflow, deployment, cluster, or repository-setting
+change is included.
 
 ## 4. Verification design
 
 Verification is layered:
 
-1. Compare the applied files byte-for-byte with the previously validated
-   candidate.
-2. Confirm exactly one lock entry at `1.38.8` and no `1.38.7` target entry.
-3. Use the existing recursive-audit result showing no target advisory and no
-   high/critical security rows.
-4. Carry forward the coordinating agent's independent immutable-install and
-   `yarn tsc --noEmit` passes as supplied evidence.
-5. Regenerate only group 5 attribution for the new pin, validate all group
-   counts and resolution references, then issue certificate r17 from the final
-   file bytes.
-6. Run inexpensive final checks: `git diff --check`, exact 12-path incremental
-   scope, six-root-record presence/non-emptiness, git ignore checks, unchanged
-   HEAD, empty staging, and offline handoff fidelity.
-7. Keep broad build, test, lint, boot, and end-to-end claims limited to what was
-   actually run.
+1. Measure the failing baseline through both GitHub Dependabot and Yarn audit.
+2. Install with Node 24 and Yarn 4.18.0, then require a clean immutable install.
+3. Run the recursive low-and-above audit and require only the documented
+   `elliptic` low advisory; require the high-and-above audit to exit cleanly.
+4. Parse the final lockfile and evaluate every current GitHub advisory range,
+   including advisories absent from Yarn's audit database.
+5. Run `yarn tsc` and `yarn build:all` to exercise the upgraded dependency APIs.
+6. Exercise cron parsing, next-invocation generation, and cancellation through
+   the patched `node-schedule` package.
+7. Run full lint and the full Jest set explicitly in non-watch mode. Align the
+   Jest DOM environment and remediate all pre-existing lint errors before
+   publication.
+8. Run all four Playwright tests against the host development servers. Patch
+   Backstage's i18next initialization and material-table's UUID named-export
+   interop, add an explicit catalog root redirect, and use the local hello-m2
+   seed entity so the browser suite is self-contained.
+9. Regenerate group 5 attribution, validate counts and evidence references,
+   and issue certificate r20 from the final file bytes.
 
 ## 5. Governance and release gates
 
-The mandatory handoff and provenance-triple work is complete locally in the
-authorized 12-file scope. Certificate r17 supersedes r16 and records fresh
-SHA-256 digests; the dated `SESSION_HANDOFF.md` addendum records measured
-commands and results. Nothing is committed or published.
+Certificate r18 supersedes r17 and records fresh SHA-256 digests. The dated
+`SESSION_HANDOFF.md` addendum records measured commands and outcomes. All
+changes remain local and uncommitted in the isolated worktree.
 
-Remote alert closure still requires a separately authorized PR update, merge,
-and Dependabot rescan. Low alerts #294/#8, 25 deprecation-only rows, the Jest
-module-mocker mismatch, 38 lint errors, and new boot/end-to-end verification
-remain explicit residual gates rather than hidden completion claims.
+Remote alert closure requires separately authorized publication and a
+Dependabot rescan. Production boot and cluster readiness are not claimed by
+this candidate. Full lint, both Jest suites, and all four browser tests pass.

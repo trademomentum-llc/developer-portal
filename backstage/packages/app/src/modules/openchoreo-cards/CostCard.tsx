@@ -17,11 +17,13 @@ export const CostCard = () => {
   const { fetch } = useApi(fetchApiRef);
 
   const annotations = entity.metadata.annotations ?? {};
-  const controlNs = annotations['openchoreo.dev/control-plane-namespace'] || 'default';
+  const controlNs =
+    annotations['openchoreo.dev/control-plane-namespace'] || 'default';
   const project = annotations['openchoreo.dev/project'] || 'unknown';
   const env = annotations['openchoreo.dev/environment'] || 'development';
   const costCenter = annotations['openchoreo.dev/cost-center'] || project;
-  const component = annotations['openchoreo.dev/component'] || entity.metadata.name;
+  const component =
+    annotations['openchoreo.dev/component'] || entity.metadata.name;
 
   const predictedNs = predictRuntimeNamespace(controlNs, project, env);
 
@@ -35,18 +37,27 @@ export const CostCard = () => {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(`/api/proxy/opencost/model/allocation?window=today&aggregate=namespace`)
+    fetch(
+      `/api/proxy/opencost/model/allocation?window=today&aggregate=namespace`,
+    )
       .then(async res => {
         if (!res.ok) {
           throw new Error(`OpenCost proxy returned ${res.status}`);
         }
         const body = await res.json();
         const data = body.data ?? [];
-        const nsData = data.find((item: Record<string, any>) => item[predictedNs]);
+        const nsData = data.find(
+          (item: Record<string, any>) => item[predictedNs],
+        );
         if (!cancelled) {
           if (nsData && nsData[predictedNs]) {
-            const total = nsData[predictedNs].totalCost ?? nsData[predictedNs].totalCost ?? null;
-            setLiveCost(total !== null ? `$${Number(total).toFixed(4)}` : 'no cost data');
+            const total =
+              nsData[predictedNs].totalCost ??
+              nsData[predictedNs].totalCost ??
+              null;
+            setLiveCost(
+              total !== null ? `$${Number(total).toFixed(4)}` : 'no cost data',
+            );
           } else {
             setLiveCost('no data for namespace');
           }
@@ -72,27 +83,25 @@ export const CostCard = () => {
           <strong>Environment:</strong> {env}
         </Typography>
         <Typography variant="body2" style={{ marginTop: 8 }}>
-          <strong>Predicted Runtime NS (cost scope):</strong> <code>{predictedNs}</code>
+          <strong>Predicted Runtime NS (cost scope):</strong>{' '}
+          <code>{predictedNs}</code>
         </Typography>
 
         <Typography variant="body2" style={{ marginTop: 8 }}>
           <strong>Live OpenCost (today):</strong>{' '}
-          {costError ? (
-            <span style={{ color: 'orange' }}>{costError}</span>
-          ) : liveCost !== null ? (
-            liveCost
-          ) : (
-            'loading...'
-          )}
+          {(() => {
+            if (costError) {
+              return <span style={{ color: 'orange' }}>{costError}</span>;
+            }
+            return liveCost ?? 'loading...';
+          })()}
         </Typography>
 
         <Box mt={2} display="flex" flexDirection="column" gridGap={4}>
           <Link to={costArtifactUrl}>
             Post-deploy Infracost artifact (platform-config)
           </Link>
-          <Link to={openCostUrl}>
-            OpenCost UI for {predictedNs}
-          </Link>
+          <Link to={openCostUrl}>OpenCost UI for {predictedNs}</Link>
           <Link to={`${giteaBase}/openchoreo/hello-m2/actions`}>
             CI cost breakdown runs
           </Link>
@@ -102,10 +111,10 @@ export const CostCard = () => {
         </Box>
 
         <Typography variant="caption" style={{ marginTop: 8, opacity: 0.7 }}>
-          The Infracost artifact is generated on every push by the hello-m2 CI workflow
-          and committed to platform-config. OpenCost provides live runtime allocation
-          for the predicted namespace. Namespace is computed deterministically (see
-          Option C).
+          The Infracost artifact is generated on every push by the hello-m2 CI
+          workflow and committed to platform-config. OpenCost provides live
+          runtime allocation for the predicted namespace. Namespace is computed
+          deterministically (see Option C).
         </Typography>
       </Box>
     </InfoCard>

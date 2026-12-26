@@ -1,3 +1,61 @@
+# 2026-12-25: Backstage dependency-remediation candidate
+
+Local-only candidate in `.worktrees/dependency-remediation`, based on GitHub
+`main` commit `eb9ce1101bd81a5bb3e0b2cce74b30b1962a673b`. The owner's older
+checkout and its pre-existing tracked edits were not modified. No commit, push,
+PR update, merge, alert mutation, repository-setting change, cluster operation,
+production Backstage boot occurred; host browser end-to-end tests ran and passed.
+
+- BASELINE ALERTS: `gh api --paginate -X GET
+  repos/trademomentum-llc/developer-portal/dependabot/alerts -f state=open -f
+  per_page=100` -> 62 open alerts, all in `backstage/yarn.lock`: 2 critical,
+  42 high, 13 medium, and 5 low. The equivalent CodeQL open-alert query -> 0.
+  `git rev-list --count origin/main..github/main` -> 29; both Gitea remotes
+  remained at `9891df6386cb7f9565c73610d85c66ee143d17a9` when measured.
+- DEPENDENCY CANDIDATE: updated `backstage/package.json` and
+  `backstage/yarn.lock`; added one flattened Yarn patch for `node-schedule`
+  2.1.1 / cron-parser 5.10.1. The direct parsed-lockfile check of all 62 GitHub
+  advisory ranges -> 61 remediated locally, only `elliptic` 6.6.1 /
+  GHSA-848j-6mx2-7j84 still vulnerable, and `missing: []`. `npm view elliptic
+  version` -> 6.6.1; no patched release exists.
+- VERIFIED COMMANDS: Node v24.24.0 / Yarn 4.18.0 `install --immutable` -> exit
+  0 with the existing peer warnings; `yarn tsc` -> exit 0; `yarn build:all` ->
+  exit 0; recursive `yarn npm audit --severity high` -> `No audit suggestions`,
+  exit 0. The low-and-above recursive audit -> exactly one security row,
+  `elliptic` 6.6.1. A real `node-schedule` smoke scheduled `*/5 * * * * *`,
+  generated a valid next invocation, and cancelled successfully.
+- INVERSE / COMPATIBILITY PROOF: before the compatibility patch, `yarn
+  build:all` failed with `Cannot find module 'cron-parser/lib/date'`; after the
+  three-call-site patch, the same full build passed. The unpatched baseline
+  Yarn audit -> 62 advisories (2 critical, 39 high, 18 moderate, 3 low).
+- PUBLICATION QUALITY GATES: `@jest/environment-jsdom-abstract` is aligned at
+  30.4.1; exact direct declarations cover the three Backstage APIs already used
+  by the app and backend. `yarn lint:all` -> PASS for all 29 app and 4 backend
+  files. `CI=true ... yarn test --all --watch=false` -> 2 suites and all 6 tests
+  PASS. All four Playwright tests also PASS after the i18next initAsync,
+  material-table UUID named-export, and catalog-root compatibility fixes.
+  Production boot and cluster readiness are UNVERIFIED by this candidate.
+- PROVENANCE TRIPLE: mechanical validation -> 82 resolution rows, 124
+  resolution keys, 91 package names, every resolution evidence reference PASS.
+  Group 5 now has 166 entries and the total is 236. Certificate
+  `PRC-developer-portal-2026-12-25-r20` supersedes r17. Post-write SHA-256:
+  `THIRD-PARTY-LICENSES.md`
+  `6b96a092505880bf1f97c2fcf19a118234a454c2c5a9fd3efa3394e0b5b81e24`;
+  `provenance/PROVENANCE.md`
+  `6eccc3779ab59828d9fdde991ccabee7427fd9429d4a6ea26be248b395276084`.
+- FINAL CHECKS: `git diff --check` -> exit 0; Prettier check for
+  `backstage/package.json` -> PASS; `scripts/check-handoff-fidelity.sh
+  --offline` -> freshness PASS, remote-sync SKIP by explicit offline mode,
+  hygiene PASS with one intentional extra worktree. Canonical
+  `python3 Structure/documentation-immutability/scripts/check_specs.py --root
+  .` from the Sovereign root -> 119 OK / 3 FAIL; all three developer-portal
+  sealed requirements files are OK, and the three failures are unrelated
+  missing `arena/v2` triad files.
+- REMOTE DISPOSITION: local validation does not close the 62 remote alerts.
+  Authorized publication and a subsequent Dependabot rescan remain required.
+
+---
+
 # SESSION HANDOFF
 
 > Read this file FIRST in the next session. It tells you where we stopped,
@@ -17,13 +75,18 @@
 > to trust the snapshot without re-deriving it. Freshness of this file is
 > enforced by scripts/check-handoff-fidelity.sh.
 
-**Last updated:** 2026-11-30 (ET; see 0z)
-**Reason for handoff:** local-only, uncommitted PR #54 alert #309 publication
-candidate (cert r17). The existing descriptor-scoped isomorphic-git resolution
-is 1.38.8; the candidate audit has no target-advisory or moderate/high/critical
-security rows. The authorized handoff, root-record, visibility, and provenance
-work is complete locally. Remote alert closure is not claimed and no remote
-mutation occurred. Details and final command evidence are in 0z.
+**Last updated:** 2026-12-25 (ET; see the addendum above)
+**Reason for handoff:** local-only, uncommitted Backstage dependency candidate
+(cert r20). Sixty-one of 62 measured GitHub Dependabot alert ranges are
+remediated locally; only the unpatched low `elliptic` 6.6.1 advisory remains.
+Immutable install, full lint, both Jest suites with all six tests, all four
+Playwright tests, typecheck, full build, high-and-above audit, and cron smoke
+pass. Remote alert closure is
+not claimed and no remote mutation occurred.
+**Previous reason (2026-11-30, 0z):** local-only, uncommitted PR #54 alert #309
+publication candidate (cert r17). The existing descriptor-scoped isomorphic-git
+resolution is 1.38.8; the candidate audit has no target-advisory or
+moderate/high/critical security rows.
 **Previous reason (2026-11-30, 0y):** cert r16 completed all 22 live
 medium-alert paths and low alerts #250/#252 locally; low #200 also cleared
 naturally. Only unrelated lows #294/#8 and 25 deprecation-only rows remained.

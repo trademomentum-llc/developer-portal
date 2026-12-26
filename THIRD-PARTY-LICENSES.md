@@ -537,7 +537,7 @@ parentheses.
 | @backstage/cli | ^0.36.0 (0.36.0) | Apache-2.0 | The Backstage Authors |
 | @backstage/cli-defaults | ^0.1.0 (0.1.0) | Apache-2.0 | The Backstage Authors |
 | @backstage/e2e-test-utils | ^0.1.2 (0.1.2) | Apache-2.0 | The Backstage Authors |
-| @jest/environment-jsdom-abstract | ^30.0.0 (30.3.0) | MIT | Meta Platforms, Inc. and affiliates |
+| @jest/environment-jsdom-abstract | 30.4.1 (30.4.1) | MIT | Meta Platforms, Inc. and affiliates |
 | @playwright/test | ^1.32.3 (1.59.1) | Apache-2.0 | Microsoft Corporation |
 | @types/jest | ^30.0.0 (30.0.0) | MIT | DefinitelyTyped contributors |
 | jest | ^30.4.2 (30.4.2) | MIT | Meta Platforms, Inc. and affiliates |
@@ -552,6 +552,7 @@ Runtime dependencies of the frontend, plus its test tooling.
 
 | Package | Range (installed) | License | Copyright |
 |---|---|---|---|
+| @backstage/core-app-api | 1.19.6 (1.19.6) | Apache-2.0 | The Backstage Authors |
 | @backstage/core-components | ^0.18.8 (0.18.8) | Apache-2.0 | The Backstage Authors |
 | @backstage/core-plugin-api | ^1.12.4 (1.12.4) | Apache-2.0 | The Backstage Authors |
 | @backstage/frontend-defaults | ^0.5.0 (0.5.0) | Apache-2.0 | The Backstage Authors |
@@ -562,6 +563,7 @@ Runtime dependencies of the frontend, plus its test tooling.
 | @backstage/plugin-app-visualizer | ^0.2.1 (0.2.1) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-catalog | ^2.0.1 (2.0.1) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-catalog-graph | ^0.6.0 (0.6.0) | Apache-2.0 | The Backstage Authors |
+| @backstage/plugin-catalog-react | 2.1.1 (2.1.1) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-catalog-import | ^0.13.11 (0.13.11) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-kubernetes | ^0.12.17 (0.12.17) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-notifications | ^0.5.15 (0.5.15) | Apache-2.0 | The Backstage Authors |
@@ -577,8 +579,8 @@ Runtime dependencies of the frontend, plus its test tooling.
 | @material-ui/icons | ^4.9.1 (4.11.3) | MIT | Call-Em-All (Material-UI Team) |
 | react | ^18.0.2 (18.3.1) | MIT | Facebook, Inc. and its affiliates (Meta) |
 | react-dom | ^18.0.2 (18.3.1) | MIT | Facebook, Inc. and its affiliates (Meta) |
-| react-router | ^8.4.0, resolution pin 7.18.4 (7.18.4) | MIT | Remix Software |
-| react-router-dom | ^7.18.4, resolution pin 7.18.4 (7.18.4) | MIT | Remix Software |
+| react-router | ^8.4.0, resolution pin 7.18.5 (7.18.5) | MIT | React Training LLC, Remix Software Inc., Shopify Inc. |
+| react-router-dom | ^7.18.4, resolution pin 7.18.5 (7.18.5) | MIT | React Training LLC, Remix Software Inc., Shopify Inc. |
 | @backstage/frontend-test-utils (dev) | ^0.5.1 (0.5.1) | Apache-2.0 | The Backstage Authors |
 | @testing-library/dom (dev) | ^9.0.0 (9.3.4) | MIT | Kent C. Dodds and contributors |
 | @testing-library/jest-dom (dev) | ^7.0.1 (7.0.1) | MIT | Testing Library contributors |
@@ -594,6 +596,7 @@ Runtime dependencies of the Backstage backend.
 | Package | Range (installed) | License | Copyright |
 |---|---|---|---|
 | @backstage/backend-defaults | ^0.18.0 (0.18.1) | Apache-2.0 | The Backstage Authors |
+| @backstage/backend-plugin-api | 1.8.0 (1.8.0) | Apache-2.0 | The Backstage Authors |
 | @backstage/config | ^1.3.6 (1.3.6) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-app-backend | ^0.5.12 (0.5.12) | Apache-2.0 | The Backstage Authors |
 | @backstage/plugin-auth-backend | ^0.29.2 (0.29.2) | Apache-2.0 | The Backstage Authors |
@@ -652,17 +655,18 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | @grpc/grpc-js | 1.14.5 (1.14.5) | Apache-2.0 | Google Inc. |
 | @babel/core | ^7.29.1 (7.29.7) | MIT | The Babel Team |
 | @protobufjs/utf8 | ^1.1.1 (1.1.2) | BSD-3-Clause | Daniel Wirtz (protobufjs) |
-| ws | ^8.21.0 (8.21.0) | MIT | Einar Otto Stangvik |
-| axios | 1.20.0 (1.20.0) | MIT | Matt Zabriskie and collaborators |
+| ws | 8.23.0 (8.23.0) | MIT | Einar Otto Stangvik, Arnout Kazemier, Luigi Pinca and contributors |
+| axios | 1.22.0 (1.22.0) | MIT | Matt Zabriskie and collaborators |
 | undici | 7.30.2 (7.30.2) | MIT | Node.js contributors |
 | lodash | 4.18.1 | MIT | John-David Dalton / Lodash contributors |
-| protobufjs | 7.6.5 | BSD-3-Clause | Daniel Wirtz |
+| protobufjs | 7.6.6 | BSD-3-Clause | Daniel Wirtz |
 | shell-quote | 1.12.0 | MIT | James Halliday |
-| websocket-driver | 0.7.5 | Apache-2.0 | James Coglan |
+| cross-spawn | 7.1.1 (pin added 2026-12-25) | MIT | Made With MOXY Lda (2018) |
+| websocket-driver | 0.8.3 | Apache-2.0 | James Coglan (2010-2026) |
 | form-data | 4.0.6 | MIT | Felix Geisendoerfer and contributors |
-| minimatch | 3.1.5 for legacy 3.x descriptors; 5.1.9 for 5.x descriptors; 11.0.1 for ^9.0.4/^10.2.1/^10.2.2 (descriptor-scoped compatibility pins updated 2026-11-30) | ISC | Isaac Z. Schlueter |
+| minimatch | 3.1.5 for legacy 3.x descriptors; 5.1.9 for 5.x descriptors; 11.0.10 for ^9.0.4/^10.2.1/^10.2.2 (descriptor-scoped compatibility pins updated 2026-12-25) | ISC | Isaac Z. Schlueter and Contributors |
 | immutable | 4.3.9 | MIT | Lee Byron and contributors |
-| tar | 7.5.22 | BlueOak-1.0.0 | Isaac Z. Schlueter |
+| tar | 8.0.2 | BlueOak-1.0.0 | Isaac Z. Schlueter |
 | linkify-it | 5.0.2 (re-pinned from 6.1.0 on 2026-08-20; markdown-it 14.2.0 types require the ^5.0.1 line for yarn build:all) | MIT | Vitaly Puzrin (2015) |
 | fast-xml-builder | 1.3.0 | MIT | Natural Intelligence (2026); author Amit Gupta |
 | brace-expansion | 2.1.7 for ^1.1.7/^2.0.1; 5.0.12 for ^5.0.12 (descriptor-scoped) | MIT | Julian Gruber; TypeScript port Isaac Z. Schlueter |
@@ -671,19 +675,23 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | basic-ftp | 6.2.4 | MIT | Patrick Juchli |
 | js-cookie | 3.0.8 | MIT | Klaus Hartl |
 | multer | 2.5.0 | MIT | Hage Yaapa, Jaret Pfluger, et al. |
-| http-proxy-middleware | 2.0.10 | MIT | Steven Chim |
-| dompurify | 3.4.17 | (MPL-2.0 OR Apache-2.0) | Mario Heiderich, Cure53 |
+| http-cache-semantics | 4.3.0 (pin added 2026-12-25) | BSD-2-Clause | Kornel Lesiński (2016-2018) |
+| http-proxy-middleware | 2.0.12 | MIT | Steven Chim (2015) |
+| cron-parser | 5.10.1 (pin added 2026-12-25) | MIT | Harri Siirak (2014-2023) |
+| css-what | 8.1.0 (pin added 2026-12-25) | BSD-2-Clause | Felix Böhm |
+| dompurify | 3.5.0 | (MPL-2.0 OR Apache-2.0) | Mario Heiderich, Cure53 |
+| domutils | 4.1.0 (pin added 2026-12-25) | BSD-2-Clause | Felix Böhm |
 | follow-redirects | 1.16.3 | MIT | Ruben Verborgh and contributors |
 | qs | 6.16.1 | BSD-3-Clause | Jordan Harband |
 | uuid | 11.1.1 | MIT | Robert Kieffer and other contributors (2010-2020) |
 | svgo | 3.3.5 | MIT | Kir Belevich and contributors |
-| koa | 2.16.4 | MIT | Koa contributors ((c) 2019) |
+| koa | 3.3.1 | MIT | Koa contributors ((c) 2019) |
 | adm-zip | 0.6.1 | MIT | Nasca Iacob (cthackers) |
 | js-yaml | 4.3.2 | MIT | Vladimir Zapparov and contributors |
 | webpack-dev-server | 5.2.6 | MIT | Tobias Koppers (webpack contributors) |
 | prismjs | 1.30.0 | MIT | Lea Verou and contributors |
 | body-parser | 1.20.9 | MIT | Douglas Christopher Wilson, Jonathan Ong, et al. |
-| fast-xml-parser | 5.7.0 | MIT | Amit Gupta (NaturalIntelligence) |
+| fast-xml-parser | 5.12.1 | MIT | Amit Kumar Gupta (2017) |
 | markdown-it | 14.3.3 | MIT | Vitaly Puzrin, Alex Kocharin ((c) 2014) |
 | launch-editor | 2.14.2 | MIT | Evan You |
 | ip-address | 10.7.4 | MIT | Beau Gunderson |
@@ -697,7 +705,7 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | esbuild | 0.28.1 | MIT | Evan Wallace ((c) 2020) |
 | urllib | 4.9.1 (pin added 2026-08-26 for GHSA-hq3h-g68c-hp78; transitive via infinispan ^0.12.0) | MIT | fengmk2 and other contributors ((c) 2011-2014) |
 | proxy-addr | 2.0.8 (pin added 2026-11-18, PR #52; critical GHSA-jqcg-44mw-7w3h) | MIT | Douglas Christopher Wilson (LICENSE: (c) 2014-2016) |
-| node-forge | 1.4.3 (pin added 2026-11-18, PR #52; 8 high advisories <=1.4.0) | (BSD-3-Clause OR GPL-2.0) | Digital Bazaar, Inc. (LICENSE: (c) 2010) |
+| node-forge | 1.4.4 (updated 2026-12-25) | (BSD-3-Clause OR GPL-2.0) | Digital Bazaar, Inc. (LICENSE: (c) 2010) |
 | compression | 1.8.2 (pin added 2026-11-18, PR #52; GHSA-vc2v-76pw-4v95) | MIT | Jonathan Ong, Douglas Christopher Wilson (LICENSE: (c) 2014) |
 | source-map-js | 1.2.2 (pin added 2026-11-18, PR #52; GHSA-68fv-2mgg-jv7q) | BSD-3-Clause | Mozilla Foundation and contributors (LICENSE: (c) 2009-2011); fork by Valentin Semirulnik |
 | @azure/identity | 4.14.1 (pin added 2026-11-18, PR #52; pulls @azure/msal-node ^7.1.0, installed 7.2.1, MIT, Copyright (c) 2020 Microsoft -- a 5 -> 7 major for msal-node, GHSA-xcx6-jx8p-x3h5) | MIT | Microsoft Corporation |
@@ -710,15 +718,21 @@ listed on 2026-11-18, PR #52, were taken from the installed package.json
 | @graphql-tools/utils | 12.1.0 (pin added 2026-11-18, PR #52; GHSA-7mx3-vvmw-hjmv and GHSA-c4qx-w738-7hr3; forced 8 -> 12 major under mockttp 3.17.1) | MIT | The Guild / graphql-tools contributors (no LICENSE file in tarball; package.json license field MIT; author Dotan Simha) |
 | browserslist | 4.28.7 (pin present in backstage/package.json before 2026-11-18; first listed in this regeneration) | MIT | Andrey Sitnik and other contributors (LICENSE: 2014) |
 | baseline-browser-mapping | 2.11.0 (pin present before 2026-11-18; first listed in this regeneration) | Apache-2.0 | web-platform-dx contributors (Apache-2.0 LICENSE.txt; no author field) |
-| mysql2 | 3.23.1 (pin present before 2026-11-18; first listed in this regeneration) | MIT | Andrey Sidorov and contributors (License: 2016) |
-| postcss-selector-parser | 6.1.5 for ^6.0.4/^6.0.5/^6.0.9 and 7.1.6 for ^7.0.0 (descriptor-scoped pins updated 2026-11-30) | MIT | Ben Briggs and contributors (LICENSE-MIT) |
+| mysql2 | 3.25.0 (updated 2026-12-25) | MIT | Andrey Sidorov and contributors (License: 2016) |
+| postcss-selector-parser | 6.1.6 for ^6.0.4/^6.0.5/^6.0.9 and 7.1.8 for ^7.0.0 (descriptor-scoped pins updated 2026-12-25) | MIT | Ben Briggs and contributors (LICENSE-MIT) |
 | handlebars | 4.7.10 (pin added by #39, 93bf9da, 2026-11-07; first listed in this regeneration) | MIT | Yehuda Katz (LICENSE: 2011-2019) |
 | i18next | 26.3.4 (pin added 2026-11-30) | MIT | i18next (LICENSE: 2011-present) |
 | webpack-dev-middleware | 7.4.6 (pin added 2026-11-30) | MIT | JS Foundation and other contributors |
 | colord | 2.9.4 (pin added 2026-11-30) | MIT | Vlad Shilov (LICENSE: 2020) |
 | pbkdf2 | 3.1.7 (pin added 2026-11-30) | MIT | Daniel Cousens (LICENSE: 2014) |
-| glob | 13.0.7 for seven 10.x/13.x descriptors (pins added 2026-11-30; legacy 7.x/8.x descriptors unchanged) | BlueOak-1.0.0 | glob contributors; package author Isaac Z. Schlueter |
+| glob | 14.0.6 for seven 10.x/13.x descriptors (pins updated 2026-12-25; legacy 7.x/8.x descriptors unchanged) | BlueOak-1.0.0 | glob contributors; package author Isaac Z. Schlueter |
 | fast-copy | 3.1.0 for ^3.0.2 (descriptor-scoped pin added 2026-11-30) | MIT | Tony Quetano (LICENSE: 2018) |
+| @backstage/plugin-app | 0.4.2 with project patch for i18next 26 initAsync compatibility (pin added 2026-12-25) | Apache-2.0 | The Backstage Authors |
+| @material-table/core | 3.2.5 with project patch for uuid 11 named-export compatibility (pin added 2026-12-25) | MIT | Mehmet Baran (2018) |
+| node-schedule | 2.1.1 with project patch for cron-parser 5 (pin added 2026-12-25) | MIT | Matt Patenaude (2015) |
+| parse5 | 8.1.1 for ^7.0.0/^8.0.0 (descriptor-scoped pins added 2026-12-25; ^6.0.0 remains 6.0.1) | MIT | Ivan Nikulin (2013-2019) |
+| semver | 6.3.2 for ^6.3.1; 7.8.6 for exact 7.6.3 and seven 7.x ranges (descriptor-scoped pins added 2026-12-25) | ISC | Isaac Z. Schlueter and Contributors |
+| terser | 5.51.3 (pin added 2026-12-25) | BSD-2-Clause | Mihai Bazon (2012-2018) |
 
 Runtime-fetched third-party artifacts adjacent to this scope (not in yarn):
 Playwright downloads browser binaries at `yarn test:e2e` time (per the
@@ -952,17 +966,8 @@ act_runner 0.3.1 with dind docker.io/docker:29.4.0-dind.
 
 Documented accepted risks (not unverified items):
 
-- react-router / react-router-dom 6.30.4 (app dependencies and exact
-  resolution pins): three moderate advisories -- GHSA-wrjc-x8rr-h8h6
-  (>=6.0.0 <7.18.0), GHSA-337j-9hxr-rhxg (>=6.4.0 <7.18.0),
-  GHSA-jjmj-jmhj-qwj2 (>=6.30.2 <=6.30.4). No fixed 6.x exists (max
-  published 6.x = 6.30.4, verified via npm view 2026-08-18); v7 is
-  outside every installed @backstage/* peer range (^6.30.2), so forcing
-  v7 was rejected as an unsupported major against all Backstage peer
-  declarations. Remediation path: upstream Backstage shipping
-  v7-compatible peer ranges. Accepted as a residual risk 2026-08-18.
-  SUPERSEDED STATE (measured 2026-11-18): an earlier change (#34,
-  250d7c0) moved the app to react-router ^8.4.0 / react-router-dom
-  ^7.18.4, and the resolution pins are now 7.18.4 (installed 7.18.4).
-  `yarn install` reports YN0060 against the ^6.30.2 peer range of
-  @backstage/core-components. Runtime impact: UNVERIFIED.
+- elliptic 6.6.1: GHSA-848j-6mx2-7j84, low (risky cryptographic primitive
+  implementation), transitive dev-side dependency. No patched release exists;
+  `npm view elliptic version` returned 6.6.1 on 2026-12-25. Accepted
+  2026-08-26 and re-verified as the sole remaining Yarn audit security row on
+  2026-12-25.

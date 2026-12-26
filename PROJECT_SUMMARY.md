@@ -4,7 +4,7 @@
 > state. For "what to do next" see TODO.md. For "where we stopped and what
 > changed mid-session" see SESSION_HANDOFF.md.
 
-**Snapshot date:** 2026-08-20 (Wave-0 security plane accepted on the resized 6c/12GiB Colima cluster: smoke-all reports ALL SMOKE SUITES PASSED (AUTH, M2, M3, M4, SECURITY, BACKSTAGE-PRODUCTION); hello-m2 CI run #46 green through the digest-pinned Trivy/OSV gates with security artifacts committed to platform-config and the pod rolled to :59b8c8d; Engagement-plane slice landed -- CiRunsCard + entity tab; record-immutability chain live with signed commits and checkpoint tag checkpoint-2026-08. Earlier milestone state: M1 substrate, M2 IaC+CD loop, M3 observability, M4 cost visibility and networking all deployed and smoke-validated; see SESSION_HANDOFF.md section 0a for the 2026-08-20 slice and TODO.md for debt.)
+**Snapshot date:** 2026-12-25 (the Backstage dependency candidate clears 61 of 62 measured GitHub Dependabot alert ranges; only the unpatched low `elliptic` 6.6.1 advisory remains. Immutable install, full lint, both Jest suites with all six tests, all four Playwright tests, typecheck, full build, high-and-above audit, and cron scheduling smoke pass. No cluster state was measured or changed. Publication is authorized; see `SESSION_HANDOFF.md` and `TODO.md` for current evidence and remote status.)
 
 ---
 

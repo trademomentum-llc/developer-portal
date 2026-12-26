@@ -1,0 +1,13 @@
+diff --git a/dist/packages/core-app-api/src/apis/implementations/TranslationApi/I18nextTranslationApi.esm.js b/dist/packages/core-app-api/src/apis/implementations/TranslationApi/I18nextTranslationApi.esm.js
+index 522abc72ce83c9478980f73778ea231509ce4627..b58fceb37b4eed75e91a4957598cb5f85804e103 100644
+--- a/dist/packages/core-app-api/src/apis/implementations/TranslationApi/I18nextTranslationApi.esm.js
++++ b/dist/packages/core-app-api/src/apis/implementations/TranslationApi/I18nextTranslationApi.esm.js
+@@ -144,7 +144,7 @@ class I18nextTranslationApi {
+       defaultNS: false,
+       fallbackNS: false,
+       // Disable resource loading on init, meaning i18n will be ready to use immediately
+-      initImmediate: false
++      initAsync: false
+     });
+     i18n.init();
+     if (!i18n.isInitialized) {

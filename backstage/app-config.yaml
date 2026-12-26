@@ -10,10 +10,10 @@ app:
   packages: all
 
   extensions:
-    # Configure the catalog index page to be the root page, this is normally mounted on /catalog
+    # Configure the catalog index page at its default route.
     - page:catalog:
         config:
-          path: /
+          path: /catalog
     # FR-19: the kubernetes plugin's workload view is mounted as a section on
     # the OpenChoreo Deployment tab (openchoreo-entity-page module); disable
     # the plugin's auto-discovered standalone entity tab so the workload view
@@ -143,6 +143,8 @@ catalog:
     - type: file
       target: ../../../catalog-info.yaml
     - type: file
+      target: ../../../seed-repos/hello-m2/catalog-info.yaml
+    - type: file
       target: ../../examples/template/template.yaml
       rules:
         - allow: [Template]
@@ -175,4 +177,4 @@ permission:
     # resolves to user:default/<login> as issued by the Gitea sign-in resolver.
     # Quoted flow list so the ${...:-default} substitution always yields a
     # string array for getOptionalStringArray; env override takes one login.
-    adminUsers: ["${BACKSTAGE_ADMIN_USERS:-gitea_admin}"]
+    adminUsers: ['${BACKSTAGE_ADMIN_USERS:-gitea_admin}']

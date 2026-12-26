@@ -2,7 +2,7 @@ import { InfoCard, Link } from '@backstage/core-components';
 import { useApi, fetchApiRef } from '@backstage/core-plugin-api';
 import { useEntity } from '@backstage/plugin-catalog-react';
 import { Box, Typography } from '@material-ui/core';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { predictRuntimeNamespace } from './namespace-predictor';
 
 // FR-09: raw span row returned by the SigNoz v5 query_range API (requestType raw).
@@ -35,7 +35,9 @@ function parseTraceRows(resp: any): TraceRow[] {
     let when = '';
     if (ts) {
       const parsed = new Date(ts);
-      when = Number.isNaN(parsed.getTime()) ? String(ts).slice(0, 19).replace('T', ' ') : parsed.toLocaleString();
+      when = Number.isNaN(parsed.getTime())
+        ? String(ts).slice(0, 19).replace('T', ' ')
+        : parsed.toLocaleString();
     }
     return {
       traceId: String(d.trace_id ?? ''),
@@ -54,15 +56,21 @@ export const ObservabilityLinksCard = () => {
   const { entity } = useEntity();
   const { fetch } = useApi(fetchApiRef);
 
-  const annotations = entity.metadata.annotations ?? {};
+  const annotations = useMemo(
+    () => entity.metadata.annotations ?? {},
+    [entity.metadata.annotations],
+  );
   const serviceName = entity.metadata.name;
   const env = annotations['openchoreo.dev/environment'] || 'development';
 
   // Single source of truth: the pure deterministic predictor (identical to Go reference).
   // The template annotation is retained only as a hint; the computed value is authoritative.
   const projectForNs = annotations['openchoreo.dev/project'] || 'unknown';
-  const controlNs = annotations['openchoreo.dev/control-plane-namespace'] || 'default';
-  const runtimeNs = annotations['openchoreo.dev/runtime-namespace-template'] || predictRuntimeNamespace(controlNs, projectForNs, env);
+  const controlNs =
+    annotations['openchoreo.dev/control-plane-namespace'] || 'default';
+  const runtimeNs =
+    annotations['openchoreo.dev/runtime-namespace-template'] ||
+    predictRuntimeNamespace(controlNs, projectForNs, env);
 
   // Dev-host SigNoz via the managed port-forward (start-backstage.sh, 3301 -> svc/signoz:8080);
   // team/ingress alternative: https://signoz.local via the Envoy gateway.
@@ -102,7 +110,10 @@ export const ObservabilityLinksCard = () => {
                 { name: 'has_error', fieldContext: 'span' },
               ],
               order: [
-                { key: { name: 'timestamp', fieldContext: 'span' }, direction: 'desc' },
+                {
+                  key: { name: 'timestamp', fieldContext: 'span' },
+                  direction: 'desc',
+                },
               ],
               limit: 10,
             },
@@ -148,35 +159,48 @@ export const ObservabilityLinksCard = () => {
         <Typography variant="subtitle2" style={{ marginTop: 8 }}>
           Recent traces (last 24h, max 10)
         </Typography>
-        {traceError ? (
-          <Typography variant="body2" style={{ color: 'orange' }}>
-            SigNoz not wired through the portal proxy ({traceError}). Deep links
-            below still work when the 3301 port-forward is up.
-          </Typography>
-        ) : traces === null ? (
-          <Typography variant="body2">loading...</Typography>
-        ) : traces.length === 0 ? (
-          <Typography variant="body2" style={{ opacity: 0.8 }}>
-            No spans for service.name={serviceName} in the last 24h.
-          </Typography>
-        ) : (
-          <Box component="ul" style={{ margin: 0, paddingLeft: 18 }}>
-            {traces.map((t, i) => (
-              <li key={`${t.traceId}-${i}`}>
-                <Typography variant="caption">
-                  {t.traceId ? (
-                    <Link to={`${signozBase}/trace/${t.traceId}`}>{t.spanName}</Link>
-                  ) : (
-                    t.spanName
-                  )}
-                  {t.durationMs !== null ? ` — ${t.durationMs.toFixed(1)} ms` : ''}
-                  {t.hasError ? ' — ERROR' : ''}
-                  {t.timestamp ? ` — ${t.timestamp}` : ''}
-                </Typography>
-              </li>
-            ))}
-          </Box>
-        )}
+        {(() => {
+          if (traceError) {
+            return (
+              <Typography variant="body2" style={{ color: 'orange' }}>
+                SigNoz not wired through the portal proxy ({traceError}). Deep
+                links below still work when the 3301 port-forward is up.
+              </Typography>
+            );
+          }
+          if (traces === null) {
+            return <Typography variant="body2">loading...</Typography>;
+          }
+          if (traces.length === 0) {
+            return (
+              <Typography variant="body2" style={{ opacity: 0.8 }}>
+                No spans for service.name={serviceName} in the last 24h.
+              </Typography>
+            );
+          }
+          return (
+            <Box component="ul" style={{ margin: 0, paddingLeft: 18 }}>
+              {traces.map((t, i) => (
+                <li key={`${t.traceId}-${i}`}>
+                  <Typography variant="caption">
+                    {t.traceId ? (
+                      <Link to={`${signozBase}/trace/${t.traceId}`}>
+                        {t.spanName}
+                      </Link>
+                    ) : (
+                      t.spanName
+                    )}
+                    {t.durationMs !== null
+                      ? ` — ${t.durationMs.toFixed(1)} ms`
+                      : ''}
+                    {t.hasError ? ' — ERROR' : ''}
+                    {t.timestamp ? ` — ${t.timestamp}` : ''}
+                  </Typography>
+                </li>
+              ))}
+            </Box>
+          );
+        })()}
 
         <Box display="flex" flexDirection="column" gridGap={4} mt={1}>
           <Link to={`${signozBase}/traces?service=${serviceName}&env=${env}`}>
@@ -189,7 +213,8 @@ export const ObservabilityLinksCard = () => {
             Logs in SigNoz
           </Link>
           <Typography variant="caption" style={{ marginTop: 8, opacity: 0.7 }}>
-            (Links will be enriched with exact runtime namespace once M3 collector + predictor integration lands)
+            (Links will be enriched with exact runtime namespace once M3
+            collector + predictor integration lands)
           </Typography>
         </Box>
       </Box>

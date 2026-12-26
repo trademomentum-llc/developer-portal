@@ -74,6 +74,31 @@ and usage.
   the total at 222, and the resolution inventory at 71 rows, 104 keys and 80
   package names; every resolution-row evidence reference was revalidated.
   Groups 1-4 and 6-8 were not re-measured.
+- Regeneration of 2026-12-25 (certificate r18, local uncommitted dependency
+  remediation): group 5 only. Existing pins advance to patched releases and
+  rows 153-161 add cron-parser, cross-spawn, css-what, domutils,
+  http-cache-semantics, node-schedule, parse5, semver, and terser. Every
+  resolution evidence reference was re-derived from the final manifest.
+  License and holder fields were read from the installed patched packages.
+  Group 5 has 161 entries and the total is 231; the resolution inventory has
+  80 rows, 122 keys, and 89 package names. Groups 1-4 and 6-8 were not
+  re-measured.
+- Regeneration of 2026-12-25 (certificate r19, publication-gate follow-up):
+  group 5 only. Row 7 aligns @jest/environment-jsdom-abstract at 30.4.1.
+  Rows 162-164 add exact direct declarations for @backstage/core-app-api
+  1.19.6, @backstage/plugin-catalog-react 2.1.1, and
+  @backstage/backend-plugin-api 1.8.0. All direct app/backend evidence
+  references were re-derived after the manifest changes. Group 5 has 164
+  entries and the total is 234; the resolution inventory is unchanged at 80
+  rows, 122 keys, and 89 package names. Groups 1-4 and 6-8 were not
+  re-measured.
+- Regeneration of 2026-12-25 (certificate r20, runtime compatibility follow-up):
+  group 5 only. Rows 165-166 add @backstage/plugin-app 0.4.2 and
+  @material-table/core 3.2.5 with focused project patches for i18next 26 and
+  uuid 11. Group 5 has 166 entries and the total is 236; the resolution
+  inventory has 82 rows, 124 keys, and 91 package names. Every resolution
+  evidence reference was re-derived from the final manifest. Groups 1-4 and
+  6-8 were not re-measured.
 
 ## Authoritative dependency closure
 
@@ -240,7 +265,7 @@ version in parentheses):
 | 4 | @backstage/cli | ^0.36.0 (0.36.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency | backstage/package.json:39; packages/app/package.json:27; packages/backend/package.json:54 |
 | 5 | @backstage/cli-defaults | ^0.1.0 (0.1.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency | backstage/package.json:40 |
 | 6 | @backstage/e2e-test-utils | ^0.1.2 (0.1.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency (e2e) | backstage/package.json:41 |
-| 7 | @jest/environment-jsdom-abstract | ^30.0.0 (30.3.0) | https://github.com/jestjs/jest | MIT | Meta Platforms, Inc. and affiliates | build dependency (test) | backstage/package.json:42 |
+| 7 | @jest/environment-jsdom-abstract | 30.4.1 (30.4.1) | https://github.com/jestjs/jest | MIT | Meta Platforms, Inc. and affiliates | build dependency (test) | backstage/package.json:42 |
 | 8 | @playwright/test | ^1.32.3 (1.59.1) | https://github.com/microsoft/playwright | Apache-2.0 | Microsoft Corporation | build dependency (e2e) | backstage/package.json:43; packages/app/package.json:58 |
 | 9 | @types/jest | ^30.0.0 (30.0.0) | https://github.com/DefinitelyTyped/DefinitelyTyped | MIT | DefinitelyTyped contributors | build dependency (types) | backstage/package.json:44 |
 | 10 | jest | ^30.4.2 (30.4.2) | https://github.com/jestjs/jest | MIT | Meta Platforms, Inc. and affiliates | build dependency (test) | backstage/package.json:45 |
@@ -263,33 +288,33 @@ tooling):
 
 | # | Component | Version/pin | Upstream URL | License (SPDX) | Copyright holder | Usage mode | Evidence |
 |---|---|---|---|---|---|---|---|
-| 15 | @backstage/core-components | ^0.18.8 (0.18.8) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:28 |
-| 16 | @backstage/core-plugin-api | ^1.12.4 (1.12.4) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:29 |
-| 17 | @backstage/frontend-defaults | ^0.5.0 (0.5.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:30 |
-| 18 | @backstage/frontend-plugin-api | ^0.15.1 (0.15.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:31 |
-| 19 | @backstage/integration-react | ^1.2.20 (1.2.20) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:32 |
-| 20 | @backstage/plugin-api-docs | ^0.13.5 (0.13.5) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:33 |
-| 21 | @backstage/plugin-app-react | ^0.2.1 (0.2.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:34 |
-| 22 | @backstage/plugin-app-visualizer | ^0.2.1 (0.2.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:35 |
-| 23 | @backstage/plugin-catalog | ^2.0.1 (2.0.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:36 |
-| 24 | @backstage/plugin-catalog-graph | ^0.6.0 (0.6.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:37 |
-| 25 | @backstage/plugin-catalog-import | ^0.13.11 (0.13.11) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:38 |
-| 26 | @backstage/plugin-kubernetes | ^0.12.17 (0.12.17) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:39 |
-| 27 | @backstage/plugin-notifications | ^0.5.15 (0.5.15) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:40 |
-| 28 | @backstage/plugin-org | 0.7.6 (0.7.6) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:41 |
-| 29 | @backstage/plugin-scaffolder | ^1.36.1 (1.36.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:42 |
-| 30 | @backstage/plugin-search | ^1.7.0 (1.7.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:43 |
-| 31 | @backstage/plugin-signals | ^0.0.29 (0.0.29) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:44 |
-| 32 | @backstage/plugin-techdocs | ^1.17.2 (1.17.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:45 |
-| 33 | @backstage/plugin-techdocs-module-addons-contrib | ^1.1.34 (1.1.34) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:46 |
-| 34 | @backstage/plugin-user-settings | ^0.9.1 (0.9.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:47 |
-| 35 | @backstage/ui | ^0.13.1 (0.13.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:48 |
-| 36 | @material-ui/core | ^4.12.2 (4.12.4) | https://github.com/mui/material-ui | MIT | Call-Em-All (Material-UI Team) | runtime dependency | packages/app/package.json:49 |
-| 37 | @material-ui/icons | ^4.9.1 (4.11.3) | https://github.com/mui/material-ui | MIT | Call-Em-All (Material-UI Team) | runtime dependency | packages/app/package.json:50 |
-| 38 | react | ^18.0.2 (18.3.1) | https://github.com/facebook/react | MIT | Facebook, Inc. and its affiliates (Meta) | runtime dependency | packages/app/package.json:51 |
-| 39 | react-dom | ^18.0.2 (18.3.1) | https://github.com/facebook/react | MIT | Facebook, Inc. and its affiliates (Meta) | runtime dependency | packages/app/package.json:52 |
-| 40 | react-router | ^8.4.0; resolution pin 7.18.4 (7.18.4) | https://github.com/remix-run/react-router | MIT | Remix Software | runtime dependency | packages/app/package.json:53; backstage/package.json:60 |
-| 41 | react-router-dom | ^7.18.4; resolution pin 7.18.4 (7.18.4) | https://github.com/remix-run/react-router | MIT | Remix Software | runtime dependency | packages/app/package.json:54; backstage/package.json:61 |
+| 15 | @backstage/core-components | ^0.18.8 (0.18.8) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:29 |
+| 16 | @backstage/core-plugin-api | ^1.12.4 (1.12.4) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:30 |
+| 17 | @backstage/frontend-defaults | ^0.5.0 (0.5.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:31 |
+| 18 | @backstage/frontend-plugin-api | ^0.15.1 (0.15.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:32 |
+| 19 | @backstage/integration-react | ^1.2.20 (1.2.20) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:33 |
+| 20 | @backstage/plugin-api-docs | ^0.13.5 (0.13.5) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:34 |
+| 21 | @backstage/plugin-app-react | ^0.2.1 (0.2.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:35 |
+| 22 | @backstage/plugin-app-visualizer | ^0.2.1 (0.2.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:36 |
+| 23 | @backstage/plugin-catalog | ^2.0.1 (2.0.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:37 |
+| 24 | @backstage/plugin-catalog-graph | ^0.6.0 (0.6.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:38 |
+| 25 | @backstage/plugin-catalog-import | ^0.13.11 (0.13.11) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:39 |
+| 26 | @backstage/plugin-kubernetes | ^0.12.17 (0.12.17) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:41 |
+| 27 | @backstage/plugin-notifications | ^0.5.15 (0.5.15) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:42 |
+| 28 | @backstage/plugin-org | 0.7.6 (0.7.6) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:43 |
+| 29 | @backstage/plugin-scaffolder | ^1.36.1 (1.36.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:44 |
+| 30 | @backstage/plugin-search | ^1.7.0 (1.7.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:45 |
+| 31 | @backstage/plugin-signals | ^0.0.29 (0.0.29) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:46 |
+| 32 | @backstage/plugin-techdocs | ^1.17.2 (1.17.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:47 |
+| 33 | @backstage/plugin-techdocs-module-addons-contrib | ^1.1.34 (1.1.34) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:48 |
+| 34 | @backstage/plugin-user-settings | ^0.9.1 (0.9.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:49 |
+| 35 | @backstage/ui | ^0.13.1 (0.13.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/app/package.json:50 |
+| 36 | @material-ui/core | ^4.12.2 (4.12.4) | https://github.com/mui/material-ui | MIT | Call-Em-All (Material-UI Team) | runtime dependency | packages/app/package.json:51 |
+| 37 | @material-ui/icons | ^4.9.1 (4.11.3) | https://github.com/mui/material-ui | MIT | Call-Em-All (Material-UI Team) | runtime dependency | packages/app/package.json:52 |
+| 38 | react | ^18.0.2 (18.3.1) | https://github.com/facebook/react | MIT | Facebook, Inc. and its affiliates (Meta) | runtime dependency | packages/app/package.json:53 |
+| 39 | react-dom | ^18.0.2 (18.3.1) | https://github.com/facebook/react | MIT | Facebook, Inc. and its affiliates (Meta) | runtime dependency | packages/app/package.json:54 |
+| 40 | react-router | ^8.4.0; resolution pin 7.18.5 (7.18.5) | https://github.com/remix-run/react-router | MIT | React Training LLC, Remix Software Inc., Shopify Inc. | runtime dependency | packages/app/package.json:55; backstage/package.json:60 |
+| 41 | react-router-dom | ^7.18.4; resolution pin 7.18.5 (7.18.5) | https://github.com/remix-run/react-router | MIT | React Training LLC, Remix Software Inc., Shopify Inc. | runtime dependency | packages/app/package.json:56; backstage/package.json:61 |
 | 42 | @backstage/frontend-test-utils (dev) | ^0.5.1 (0.5.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency (test) | packages/app/package.json:57 |
 | 43 | @testing-library/dom (dev) | ^9.0.0 (9.3.4) | https://github.com/testing-library/dom-testing-library | MIT | Kent C. Dodds and contributors | build dependency (test) | packages/app/package.json:59 |
 | 44 | @testing-library/jest-dom (dev) | ^7.0.1 (7.0.1) | https://github.com/testing-library/jest-dom | MIT | Testing Library contributors | build dependency (test) | packages/app/package.json:60 |
@@ -303,42 +328,42 @@ Backend workspace dependencies (30 entries; backend runtime):
 | # | Component | Version/pin | Upstream URL | License (SPDX) | Copyright holder | Usage mode | Evidence |
 |---|---|---|---|---|---|---|---|
 | 49 | @backstage/backend-defaults | ^0.18.0 (0.18.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:19 |
-| 50 | @backstage/config | ^1.3.6 (1.3.6) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:20 |
-| 51 | @backstage/plugin-app-backend | ^0.5.12 (0.5.12) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:21 |
-| 52 | @backstage/plugin-auth-backend | ^0.29.2 (0.29.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:22 |
-| 53 | @backstage/plugin-auth-backend-module-github-provider | ^0.5.1 (0.5.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (declared, not wired in index.ts) | packages/backend/package.json:23 |
-| 54 | @backstage/plugin-auth-backend-module-guest-provider | ^0.2.17 (0.2.17) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:24 |
-| 55 | @backstage/plugin-auth-node | direct ^0.6.15 (0.6.15); descriptor-scoped resolutions ^0.6.14/^0.6.15 -> 0.6.15 and ^0.7.3 -> 0.7.5; other descriptors resolve to 0.7.7 and 0.7.8 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (basis of custom giteaAuth module; descriptor-scoped remediation for the vulnerable 0.6.x and transitive 0.7.x lines) | packages/backend/package.json:25; backstage/package.json:140; backstage/package.json:141; backstage/package.json:146 |
-| 56 | @backstage/plugin-catalog-backend | ^3.9.2 (3.9.2; was ^3.5.0 (3.5.0) until 2026-11-18, PR #52; plus descriptor-scoped resolution pin @npm:^3.5.0 -> 3.9.2 for plugin-catalog-backend-module-logs) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:26; backstage/package.json:148 |
-| 57 | @backstage/plugin-catalog-backend-module-gitea | ^0.1.10 (0.1.10) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (Gitea catalog integration) | packages/backend/package.json:27 |
-| 58 | @backstage/plugin-catalog-backend-module-logs | ^0.1.20 (0.1.20) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:28 |
-| 59 | @backstage/plugin-catalog-backend-module-scaffolder-entity-model | ^0.2.18 (0.2.18) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:29 |
-| 60 | @backstage/plugin-kubernetes-backend | direct ^0.21.10 (0.21.10); descriptor-scoped resolution ^0.21.10 -> 0.21.10 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30; also naturally clears low alert #200) | packages/backend/package.json:31; backstage/package.json:142 |
-| 61 | @backstage/plugin-notifications-backend | ^0.6.3 (0.6.3) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:33 |
-| 62 | @backstage/plugin-permission-backend | ^0.7.10 (0.7.10) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:34 |
+| 50 | @backstage/config | ^1.3.6 (1.3.6) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:21 |
+| 51 | @backstage/plugin-app-backend | ^0.5.12 (0.5.12) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:22 |
+| 52 | @backstage/plugin-auth-backend | ^0.29.2 (0.29.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:23 |
+| 53 | @backstage/plugin-auth-backend-module-github-provider | ^0.5.1 (0.5.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (declared, not wired in index.ts) | packages/backend/package.json:24 |
+| 54 | @backstage/plugin-auth-backend-module-guest-provider | ^0.2.17 (0.2.17) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:25 |
+| 55 | @backstage/plugin-auth-node | direct ^0.6.15 (0.6.15); descriptor-scoped resolutions ^0.6.14/^0.6.15 -> 0.6.15 and ^0.7.3 -> 0.7.5; other descriptors resolve to 0.7.7 and 0.7.8 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (basis of custom giteaAuth module; descriptor-scoped remediation for the vulnerable 0.6.x and transitive 0.7.x lines) | packages/backend/package.json:26; backstage/package.json:157; backstage/package.json:158; backstage/package.json:163 |
+| 56 | @backstage/plugin-catalog-backend | ^3.9.2 (3.9.2; was ^3.5.0 (3.5.0) until 2026-11-18, PR #52; plus descriptor-scoped resolution pin @npm:^3.5.0 -> 3.9.2 for plugin-catalog-backend-module-logs) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:27; backstage/package.json:172 |
+| 57 | @backstage/plugin-catalog-backend-module-gitea | ^0.1.10 (0.1.10) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (Gitea catalog integration) | packages/backend/package.json:28 |
+| 58 | @backstage/plugin-catalog-backend-module-logs | ^0.1.20 (0.1.20) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:29 |
+| 59 | @backstage/plugin-catalog-backend-module-scaffolder-entity-model | ^0.2.18 (0.2.18) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:30 |
+| 60 | @backstage/plugin-kubernetes-backend | direct ^0.21.10 (0.21.10); descriptor-scoped resolution ^0.21.10 -> 0.21.10 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30; also naturally clears low alert #200) | packages/backend/package.json:32; backstage/package.json:159 |
+| 61 | @backstage/plugin-notifications-backend | ^0.6.3 (0.6.3) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:34 |
+| 62 | @backstage/plugin-permission-backend | ^0.7.10 (0.7.10) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:35 |
 | 63 | @backstage/plugin-permission-backend-module-allow-all-policy (REMOVED 2026-08-18) | was ^0.2.17 (0.2.17) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | REMOVED: dropped from packages/backend/package.json by de1ac07 (2026-08-18, Wave-0 RBAC policy module); absent from yarn.lock (grep count 0, measured 2026-11-18) | formerly packages/backend/package.json:33 |
-| 64 | @backstage/plugin-permission-common | ^0.9.7 (0.9.7) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:35 |
-| 65 | @backstage/plugin-permission-node | ^0.10.11 (0.10.11) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:36 |
-| 66 | @backstage/plugin-proxy-backend | direct ^0.6.18 (0.6.18); descriptor-scoped resolution ^0.6.18 -> 0.6.18 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30 for live alerts #228 and #203) | packages/backend/package.json:37; backstage/package.json:143 |
-| 67 | @backstage/plugin-scaffolder-backend | ^4.2.0 (4.2.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:38 |
+| 64 | @backstage/plugin-permission-common | ^0.9.7 (0.9.7) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:36 |
+| 65 | @backstage/plugin-permission-node | ^0.10.11 (0.10.11) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:37 |
+| 66 | @backstage/plugin-proxy-backend | direct ^0.6.18 (0.6.18); descriptor-scoped resolution ^0.6.18 -> 0.6.18 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30 for live alerts #228 and #203) | packages/backend/package.json:38; backstage/package.json:160 |
+| 67 | @backstage/plugin-scaffolder-backend | ^4.2.0 (4.2.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:39 |
 | 68 | @backstage/plugin-scaffolder-backend-module-github (REMOVED 2026-08-19) | was ^0.9.7 (0.9.7) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | REMOVED: dead dependency -- declared but never registered since June; the Gitea module (entry #81) replaces it; gone from both package.json and yarn.lock (verified 2026-08-19) | formerly packages/backend/package.json:38 |
-| 69 | @backstage/plugin-scaffolder-backend-module-notifications | ^0.1.20 (0.1.20) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:40 |
-| 70 | @backstage/plugin-search-backend | direct ^2.1.6 (2.1.6); descriptor-scoped resolution ^2.1.6 -> 2.1.6 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30 for live alert #218) | packages/backend/package.json:41; backstage/package.json:144 |
-| 71 | @backstage/plugin-search-backend-module-catalog | ^0.3.13 (0.3.13) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:42 |
-| 72 | @backstage/plugin-search-backend-module-pg | ^0.5.53 (0.5.53) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:43 |
-| 73 | @backstage/plugin-search-backend-module-techdocs | ^0.4.12 (0.4.12) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:44 |
-| 74 | @backstage/plugin-search-backend-node | ^1.4.2 (1.4.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:45 |
-| 75 | @backstage/plugin-signals-backend | ^0.3.13 (0.3.13) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:46 |
-| 76 | @backstage/plugin-techdocs-backend | direct ^2.2.4 (2.2.4); descriptor-scoped resolution ^2.2.4 -> 2.2.4 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30 for live alerts #205 and #204) | packages/backend/package.json:47; backstage/package.json:145 |
-| 77 | better-sqlite3 | ^12.0.0 (12.8.0) | https://github.com/WiseLibs/better-sqlite3 | MIT (bundles SQLite, public domain) | Joshua Wise | runtime dependency (dev database, app-config.yaml:43-45) | packages/backend/package.json:49 |
-| 78 | pg (node-postgres) | ^8.11.3 (8.20.0) | https://github.com/brianc/node-postgres | MIT | Brian Carlson | runtime dependency (production database, app-config.production.yaml:19-26) | packages/backend/package.json:51 |
-| 79 | @backstage/plugin-catalog-common | ^1.1.8 (1.1.8) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (direct backend dependency since 2026-08-18; previously transitive/app-side) | packages/backend/package.json:30 |
-| 80 | @backstage/plugin-kubernetes-common | ^0.9.10 (0.9.10) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (direct backend dependency since 2026-08-18; previously transitive/app-side) | packages/backend/package.json:32 |
-| 81 | @backstage/plugin-scaffolder-backend-module-gitea | ^0.2.19 (0.2.23) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (direct since 2026-08-19; provides the publish:gitea scaffolder action, registered at packages/backend/src/index.ts:17-19) | packages/backend/package.json:39; backstage/examples/template/template.yaml |
+| 69 | @backstage/plugin-scaffolder-backend-module-notifications | ^0.1.20 (0.1.20) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:41 |
+| 70 | @backstage/plugin-search-backend | direct ^2.1.6 (2.1.6); descriptor-scoped resolution ^2.1.6 -> 2.1.6 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30 for live alert #218) | packages/backend/package.json:42; backstage/package.json:161 |
+| 71 | @backstage/plugin-search-backend-module-catalog | ^0.3.13 (0.3.13) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:43 |
+| 72 | @backstage/plugin-search-backend-module-pg | ^0.5.53 (0.5.53) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:44 |
+| 73 | @backstage/plugin-search-backend-module-techdocs | ^0.4.12 (0.4.12) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:45 |
+| 74 | @backstage/plugin-search-backend-node | ^1.4.2 (1.4.2) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:46 |
+| 75 | @backstage/plugin-signals-backend | ^0.3.13 (0.3.13) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency | packages/backend/package.json:47 |
+| 76 | @backstage/plugin-techdocs-backend | direct ^2.2.4 (2.2.4); descriptor-scoped resolution ^2.2.4 -> 2.2.4 | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (updated 2026-11-30 for live alerts #205 and #204) | packages/backend/package.json:48; backstage/package.json:162 |
+| 77 | better-sqlite3 | ^12.0.0 (12.8.0) | https://github.com/WiseLibs/better-sqlite3 | MIT (bundles SQLite, public domain) | Joshua Wise | runtime dependency (dev database, app-config.yaml:43-45) | packages/backend/package.json:50 |
+| 78 | pg (node-postgres) | ^8.11.3 (8.20.0) | https://github.com/brianc/node-postgres | MIT | Brian Carlson | runtime dependency (production database, app-config.production.yaml:19-26) | packages/backend/package.json:52 |
+| 79 | @backstage/plugin-catalog-common | ^1.1.8 (1.1.8) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (direct backend dependency since 2026-08-18; previously transitive/app-side) | packages/backend/package.json:31 |
+| 80 | @backstage/plugin-kubernetes-common | ^0.9.10 (0.9.10) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (direct backend dependency since 2026-08-18; previously transitive/app-side) | packages/backend/package.json:33 |
+| 81 | @backstage/plugin-scaffolder-backend-module-gitea | ^0.2.19 (0.2.23) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (direct since 2026-08-19; provides the publish:gitea scaffolder action, registered at packages/backend/src/index.ts:17-19) | packages/backend/package.json:40; backstage/examples/template/template.yaml |
 
-Resolution override pins (71 entries; security-override layer in
-backstage/package.json:51-155 applying repo-wide to all workspaces;
-104 resolution keys covering 80 packages as of 2026-11-30, of which
+Resolution override pins (82 entries; security-override layer in
+backstage/package.json:51-176 applying repo-wide to all workspaces;
+124 resolution keys covering 91 packages as of 2026-12-25, of which
 react-router, react-router-dom, @types/react-dom,
 @backstage/plugin-catalog-backend, @backstage/plugin-auth-node,
 @backstage/plugin-kubernetes-backend, @backstage/plugin-proxy-backend,
@@ -362,73 +387,91 @@ Gitea integration):
 | 83 | @grpc/grpc-js | 1.14.5 (1.14.5) | https://github.com/grpc/grpc-node | Apache-2.0 | Google Inc. | runtime dependency (resolution override) | backstage/package.json:54 |
 | 84 | @babel/core | ^7.29.1 (7.29.7) | https://github.com/babel/babel | MIT | The Babel Team | build dependency (resolution override) | backstage/package.json:55 |
 | 85 | @protobufjs/utf8 | ^1.1.1 (1.1.2) | https://github.com/protobufjs/protobuf.js | BSD-3-Clause | Daniel Wirtz (protobufjs) | runtime dependency (resolution override) | backstage/package.json:56 |
-| 86 | ws | ^8.21.0 (8.21.0) | https://github.com/websockets/ws | MIT | Einar Otto Stangvik | runtime dependency (resolution override) | backstage/package.json:57 |
-| 87 | axios | 1.20.0 (1.20.0) | https://github.com/axios/axios | MIT | Matt Zabriskie and collaborators | runtime dependency (resolution override) | backstage/package.json:58 |
+| 86 | ws | 8.23.0 (8.23.0) | https://github.com/websockets/ws | MIT | Einar Otto Stangvik | runtime dependency (resolution override) | backstage/package.json:57 |
+| 87 | axios | 1.22.0 (1.22.0) | https://github.com/axios/axios | MIT | Matt Zabriskie and collaborators | runtime dependency (resolution override) | backstage/package.json:58 |
 | 88 | undici | 7.30.2 (7.30.2) | https://github.com/nodejs/undici | MIT | Node.js contributors | runtime dependency (resolution override) | backstage/package.json:59 |
 | 89 | lodash | 4.18.1 | https://github.com/lodash/lodash | MIT | John-David Dalton / Lodash contributors | runtime dependency (resolution override) | backstage/package.json:62 |
-| 90 | protobufjs | 7.6.5 | https://github.com/protobufjs/protobuf.js | BSD-3-Clause | Daniel Wirtz | runtime dependency (resolution override) | backstage/package.json:63 |
+| 90 | protobufjs | 7.6.6 | https://github.com/protobufjs/protobuf.js | BSD-3-Clause | Daniel Wirtz | runtime dependency (resolution override) | backstage/package.json:63 |
 | 91 | shell-quote | 1.12.0 | https://github.com/ljharb/shell-quote | MIT | James Halliday | build dependency (resolution override) | backstage/package.json:64 |
-| 92 | websocket-driver | 0.7.5 | https://github.com/faye/websocket-driver-node | Apache-2.0 | James Coglan | runtime dependency (resolution override) | backstage/package.json:65 |
-| 93 | form-data | 4.0.6 | https://github.com/form-data/form-data | MIT | Felix Geisendoerfer and contributors | runtime dependency (resolution override) | backstage/package.json:66 |
-| 94 | minimatch | 3.1.5 for exact 3.1.2 and ^3.0.4/^3.0.5/^3.1.1/^3.1.2; 5.1.9 for ^5.0.1/^5.1.0; 11.0.1 for ^9.0.4/^10.2.1/^10.2.2 (descriptor-scoped compatibility pins, updated 2026-11-30 for GHSA-g3hv-75wg-m249) | https://github.com/isaacs/minimatch | ISC | Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:94; backstage/package.json:95; backstage/package.json:96; backstage/package.json:97; backstage/package.json:98; backstage/package.json:99; backstage/package.json:100; backstage/package.json:101; backstage/package.json:102; backstage/package.json:103 |
-| 95 | immutable | 4.3.9 | https://github.com/immutable-js/immutable-js | MIT | Lee Byron and contributors | runtime dependency (resolution override) | backstage/package.json:67 |
-| 96 | tar | 7.5.22 | https://github.com/isaacs/node-tar | BlueOak-1.0.0 | Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:69 |
-| 97 | linkify-it | 5.0.2 | https://github.com/markdown-it/linkify-it | MIT | Vitaly Puzrin (2015) | runtime dependency (resolution override; re-pinned from 6.1.0 on 2026-08-20 -- markdown-it 14.2.0 type declarations break yarn build:all against v6; 5.0.2 satisfies its ^5.0.1 range, audit clean) | backstage/package.json:70 |
-| 98 | fast-xml-builder | 1.3.0 | https://github.com/NaturalIntelligence/fast-xml-builder | MIT | Natural Intelligence (2026); author Amit Gupta | runtime dependency (resolution override) | backstage/package.json:71 |
-| 99 | brace-expansion | 2.1.7 for ^1.1.7/^2.0.1; 5.0.12 for ^5.0.12 (descriptor-scoped compatibility pins, re-measured 2026-11-30) | https://github.com/juliangruber/brace-expansion | MIT | Julian Gruber; TypeScript port Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:72; backstage/package.json:73; backstage/package.json:74 |
-| 100 | fast-uri | 4.2.3 (updated 2026-11-30 for four fast-uri advisories) | https://github.com/fastify/fast-uri | BSD-3-Clause | Vincent Le Goff | runtime dependency (resolution override) | backstage/package.json:75 |
-| 101 | postcss | 8.5.25 | https://github.com/postcss/postcss | MIT | Andrey Sitnik | build dependency (resolution override) | backstage/package.json:77 |
-| 102 | basic-ftp | 6.2.4 (updated 2026-11-30 for GHSA-r4jh-29pc-gfqr and GHSA-5pm8-86m8-9m6r) | https://github.com/patrickjuchli/basic-ftp | MIT | Patrick Juchli | runtime dependency (resolution override) | backstage/package.json:78 |
-| 103 | js-cookie | 3.0.8 | https://github.com/js-cookie/js-cookie | MIT | Klaus Hartl | runtime dependency (resolution override) | backstage/package.json:79 |
-| 104 | multer | 2.5.0 | https://github.com/expressjs/multer | MIT | Hage Yaapa, Jaret Pfluger, et al. | runtime dependency (resolution override) | backstage/package.json:80 |
-| 105 | http-proxy-middleware | 2.0.10 | https://github.com/chimurai/http-proxy-middleware | MIT | Steven Chim | build dependency (resolution override) | backstage/package.json:81 |
-| 106 | dompurify | 3.4.17 | https://github.com/cure53/DOMPurify | (MPL-2.0 OR Apache-2.0) | Mario Heiderich, Cure53 | runtime dependency (resolution override) | backstage/package.json:82 |
-| 107 | follow-redirects | 1.16.3 | https://github.com/follow-redirects/follow-redirects | MIT | Ruben Verborgh and contributors | runtime dependency (resolution override) | backstage/package.json:83 |
-| 108 | qs | 6.16.1 (updated 2026-11-30 for GHSA-6pq8-jhm2-2vcw) | https://github.com/ljharb/qs | BSD-3-Clause | Jordan Harband | runtime dependency (resolution override) | backstage/package.json:84 |
-| 109 | uuid | 11.1.1 | https://github.com/uuidjs/uuid | MIT | Robert Kieffer and other contributors (2010-2020) | runtime dependency (resolution override) | backstage/package.json:85 |
-| 110 | svgo | 3.3.5 | https://github.com/svg/svgo | MIT | Kir Belevich and contributors | build dependency (resolution override) | backstage/package.json:86 |
-| 111 | koa | 2.16.4 | https://github.com/koajs/koa | MIT | Koa contributors (LICENSE: (c) 2019 Koa contributors) | runtime dependency (resolution override) | backstage/package.json:87 |
-| 112 | adm-zip | 0.6.1 | https://github.com/cthackers/adm-zip | MIT | Nasca Iacob (cthackers) | build dependency (resolution override) | backstage/package.json:88 |
-| 113 | js-yaml | 4.3.2 | https://github.com/nodeca/js-yaml | MIT | Vladimir Zapparov and contributors | runtime dependency (resolution override) | backstage/package.json:89 |
-| 114 | webpack-dev-server | 5.2.6 | https://github.com/webpack/webpack-dev-server | MIT | Tobias Koppers (webpack contributors) | build dependency (resolution override) | backstage/package.json:90 |
-| 115 | prismjs | 1.30.0 | https://github.com/PrismJS/prism | MIT | Lea Verou and contributors | runtime dependency (resolution override) | backstage/package.json:92 |
-| 116 | body-parser | 1.20.9 | https://github.com/expressjs/body-parser | MIT | Douglas Christopher Wilson, Jonathan Ong, et al. | runtime dependency (resolution override) | backstage/package.json:93 |
-| 117 | fast-xml-parser | 5.7.0 | https://github.com/NaturalIntelligence/fast-xml-parser | MIT | Amit Gupta (NaturalIntelligence) | runtime dependency (resolution override) | backstage/package.json:104 |
-| 118 | markdown-it | 14.3.3 | https://github.com/markdown-it/markdown-it | MIT | Vitaly Puzrin, Alex Kocharin (LICENSE: (c) 2014) | runtime dependency (resolution override) | backstage/package.json:105 |
-| 119 | launch-editor | 2.14.2 | https://github.com/yyx990803/launch-editor | MIT | Evan You | build dependency (resolution override) | backstage/package.json:106 |
-| 120 | ip-address | 10.7.4 (updated 2026-11-30 for three ip-address advisories) | https://github.com/beaugunderson/ip-address | MIT | Beau Gunderson | runtime dependency (resolution override) | backstage/package.json:107 |
-| 121 | nanoid | 3.3.18 (pin added 2026-08-18) | https://github.com/ai/nanoid | MIT | Andrey Sitnik | runtime dependency (resolution override) | backstage/package.json:108 |
-| 122 | file-type | 21.3.2 (pin added 2026-08-18; ESM-only, and the only dependent never imports it) | https://github.com/sindresorhus/file-type | MIT | Sindre Sorhus | build dependency (resolution override) | backstage/package.json:109 |
-| 123 | typescript-json-schema | 0.68.0 (pin added 2026-08-18; this pin drops vm2, so vm2 is eliminated from the tree -- it was never a listed entry) | https://github.com/YousefED/typescript-json-schema | BSD-3-Clause | Yousef El-Dardiry and Dominik Moritz | build dependency (resolution override) | backstage/package.json:110 |
-| 124 | @octokit/request | 8.4.1 | https://github.com/octokit/request.js | MIT | Gregor Martynus (Octokit) | runtime dependency (resolution override) | backstage/package.json:111 |
-| 125 | @octokit/request-error | 5.1.1 | https://github.com/octokit/request-error.js | MIT | Octokit contributors (LICENSE-verified: Copyright (c) 2019 Octokit contributors; installed author field Gregor Martynus) | runtime dependency (resolution override) | backstage/package.json:112 |
-| 126 | @octokit/plugin-paginate-rest | 11.4.1 | https://github.com/octokit/plugin-paginate-rest.js | MIT | Octokit contributors (LICENSE-verified: Copyright (c) 2019 Octokit contributors) | runtime dependency (resolution override) | backstage/package.json:113 |
-| 127 | @tootallnate/once | 2.0.1 | https://github.com/TooTallNate/once | MIT | Nathan Rajlich | build dependency (resolution override) | backstage/package.json:114 |
-| 128 | esbuild | 0.28.1 | https://github.com/evanw/esbuild | MIT | Evan Wallace (LICENSE: (c) 2020 Evan Wallace) | build dependency (resolution override) | backstage/package.json:115 |
-| 129 | urllib | 4.9.1 | https://github.com/node-modules/urllib | MIT | fengmk2 and other contributors (LICENSE: Copyright (c) 2011-2014) | runtime dependency (resolution override; pinned 2026-08-26 for GHSA-hq3h-g68c-hp78, transitive via infinispan ^0.12.0) | backstage/package.json:116 |
-| 130 | proxy-addr | 2.0.8 (pin added 2026-11-18, PR #52; critical GHSA-jqcg-44mw-7w3h) | https://github.com/pillarjs/proxy-addr | MIT | Douglas Christopher Wilson (LICENSE: (c) 2014-2016) | runtime dependency (resolution override; transitive via express 4) | backstage/package.json:134 |
-| 131 | node-forge | 1.4.3 (pin added 2026-11-18, PR #52; 8 high advisories <=1.4.0) | https://github.com/digitalbazaar/forge | (BSD-3-Clause OR GPL-2.0) | Digital Bazaar, Inc. (LICENSE: (c) 2010) | runtime dependency (resolution override; transitive via @backstage/backend-defaults) | backstage/package.json:135 |
-| 132 | compression | 1.8.2 (pin added 2026-11-18, PR #52; GHSA-vc2v-76pw-4v95) | https://github.com/expressjs/compression | MIT | Jonathan Ong, Douglas Christopher Wilson (LICENSE: (c) 2014) | runtime dependency (resolution override; transitive via @backstage/backend-defaults) | backstage/package.json:136 |
-| 133 | source-map-js | 1.2.2 (pin added 2026-11-18, PR #52; GHSA-68fv-2mgg-jv7q) | https://github.com/7rulnik/source-map-js | BSD-3-Clause | Mozilla Foundation and contributors (LICENSE: (c) 2009-2011); fork by Valentin Semirulnik | build dependency (resolution override; transitive via postcss) | backstage/package.json:137 |
-| 134 | @azure/identity | 4.14.1 (pin added 2026-11-18, PR #52; pulls @azure/msal-node ^7.1.0, installed 7.2.1, MIT, Copyright (c) 2020 Microsoft -- a 5 -> 7 major for msal-node, GHSA-xcx6-jx8p-x3h5) | https://github.com/Azure/azure-sdk-for-js | MIT | Microsoft Corporation | runtime dependency (resolution override; transitive via @backstage/integration, backend-defaults, kubernetes-backend, techdocs-node) | backstage/package.json:138 |
-| 135 | isomorphic-git | 1.38.8 (descriptor-scoped pin isomorphic-git@npm:^1.23.0, added 2026-11-18, PR #52; updated 2026-11-30 for live alert #309 / GHSA-pvh8-4vwp-j58p; earlier GHSA-9qw7-j9xw-fv9c history retained) | https://github.com/isomorphic-git/isomorphic-git | MIT | the isomorphic-git authors (LICENSE.md: 2017-2023) | runtime dependency (resolution override; transitive via @backstage/plugin-scaffolder-node) | backstage/package.json:139 |
-| 136 | @backstage/plugin-techdocs-node | 1.15.6 (descriptor-scoped pins for ^1.14.4 and ^1.15.2, added 2026-11-18, PR #52; seven high advisories; stays on the 1.x major) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (resolution override; transitive via plugin-techdocs-backend and plugin-search-backend-module-techdocs) | backstage/package.json:147; backstage/package.json:148 |
-| 137 | zod | 4.6.7 (descriptor-scoped pins for ^4.0.0 and ^3.25.76 OR ^4.0.0 (the yarn descriptor joins the two ranges with a double pipe, written as OR here so the table renders), added 2026-11-18, PR #52; GHSA-mrhx-c7xc-m3w5; zod 3.25.76 no longer in yarn.lock) | https://github.com/colinhacks/zod | MIT | Colin McDonnell (LICENSE: (c) 2025) | runtime dependency (resolution override; transitive via @backstage/*) | backstage/package.json:149; backstage/package.json:150 |
-| 138 | @backstage/catalog-model (descriptor-scoped) | 1.10.2 for ^1.9.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (resolution override) | backstage/package.json:151 |
-| 139 | @backstage/cli-module-auth | 0.1.5 for ^0.1.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency (resolution override; via @backstage/cli-defaults) | backstage/package.json:152 |
-| 140 | @backstage/cli-module-new | 0.1.8 for ^0.1.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency (resolution override; via @backstage/cli-defaults) | backstage/package.json:153 |
-| 141 | @graphql-tools/utils | 12.1.0 (pin added 2026-11-18, PR #52; GHSA-7mx3-vvmw-hjmv and GHSA-c4qx-w738-7hr3; forced 8 -> 12 major under mockttp 3.17.1) | https://github.com/ardatan/graphql-tools | MIT | The Guild / graphql-tools contributors (no LICENSE file in tarball; package.json license field MIT; author Dotan Simha) | runtime dependency (resolution override; transitive via mockttp <- @backstage/backend-openapi-utils) | backstage/package.json:154 |
-| 142 | browserslist | 4.28.7 (pin present in backstage/package.json before 2026-11-18; first listed in this regeneration) | https://github.com/browserslist/browserslist | MIT | Andrey Sitnik and other contributors (LICENSE: 2014) | build dependency (resolution override) | backstage/package.json:117 |
-| 143 | baseline-browser-mapping | 2.11.0 (pin present before 2026-11-18; first listed in this regeneration) | https://github.com/web-platform-dx/baseline-browser-mapping | Apache-2.0 | web-platform-dx contributors (Apache-2.0 LICENSE.txt; no author field) | build dependency (resolution override) | backstage/package.json:118 |
-| 144 | mysql2 | 3.23.1 (pin present before 2026-11-18; first listed in this regeneration) | https://github.com/sidorares/node-mysql2 | MIT | Andrey Sidorov and contributors (License: 2016) | runtime dependency (resolution override) | backstage/package.json:119 |
-| 145 | postcss-selector-parser | 6.1.5 for ^6.0.4/^6.0.5/^6.0.9 and 7.1.6 for ^7.0.0 (descriptor-scoped pins updated 2026-11-30 for GHSA-rj75-hqrm-r3gf) | https://github.com/postcss/postcss-selector-parser | MIT | Ben Briggs and contributors (LICENSE-MIT) | build dependency (resolution override) | backstage/package.json:129; backstage/package.json:130; backstage/package.json:131; backstage/package.json:132 |
-| 146 | handlebars | 4.7.10 (pin added by #39, 93bf9da, 2026-11-07; first listed in this regeneration) | https://github.com/handlebars-lang/handlebars.js | MIT | Yehuda Katz (LICENSE: 2011-2019) | runtime dependency (resolution override) | backstage/package.json:133 |
-| 147 | i18next | 26.3.4 (pin added 2026-11-30; GHSA-6jcc-5g8w-32mx) | https://github.com/i18next/i18next | MIT | i18next (LICENSE: 2011-present) | runtime dependency (resolution override) | backstage/package.json:68 |
-| 148 | webpack-dev-middleware | 7.4.6 (pin added 2026-11-30; high GHSA-g84c-rxfj-3j2c) | https://github.com/webpack/webpack-dev-middleware | MIT | JS Foundation and other contributors | build dependency (resolution override) | backstage/package.json:91 |
-| 149 | colord | 2.9.4 (pin added 2026-11-30; GHSA-2wm5-q62r-hmrv) | https://github.com/omgovich/colord | MIT | Vlad Shilov (LICENSE: 2020) | build dependency (resolution override) | backstage/package.json:120 |
-| 150 | pbkdf2 | 3.1.7 (pin added 2026-11-30; GHSA-477h-4r7f-fvrx) | https://github.com/browserify/pbkdf2 | MIT | Daniel Cousens (LICENSE: 2014) | runtime dependency (resolution override) | backstage/package.json:121 |
-| 151 | glob | 13.0.7 for ^10.0.0/^10.2.2/^10.3.10/^10.4.1/^10.5.0/^13.0.0/^13.0.6 (descriptor-scoped pins added 2026-11-30; GHSA-3g3m-2fjr-6pw4); legacy 7.2.3 and 8.1.0 descriptors remain unchanged | https://github.com/isaacs/node-glob | BlueOak-1.0.0 | glob contributors; package author Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:122; backstage/package.json:123; backstage/package.json:124; backstage/package.json:125; backstage/package.json:126; backstage/package.json:127; backstage/package.json:128 |
-| 152 | fast-copy | 3.1.0 for ^3.0.2 (descriptor-scoped pin added 2026-11-30; live alert #269) | https://github.com/planttheidea/fast-copy | MIT | Tony Quetano (LICENSE: 2018) | runtime dependency (resolution override) | backstage/package.json:76 |
+| 92 | websocket-driver | 0.8.3 | https://github.com/faye/websocket-driver-node | Apache-2.0 | James Coglan | runtime dependency (resolution override) | backstage/package.json:66 |
+| 93 | form-data | 4.0.6 | https://github.com/form-data/form-data | MIT | Felix Geisendoerfer and contributors | runtime dependency (resolution override) | backstage/package.json:67 |
+| 94 | minimatch | 3.1.5 for exact 3.1.2 and ^3.0.4/^3.0.5/^3.1.1/^3.1.2; 5.1.9 for ^5.0.1/^5.1.0; 11.0.10 for ^9.0.4/^10.2.1/^10.2.2 (descriptor-scoped compatibility pins, updated 2026-12-25) | https://github.com/isaacs/minimatch | ISC | Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:99; backstage/package.json:100; backstage/package.json:101; backstage/package.json:102; backstage/package.json:103; backstage/package.json:104; backstage/package.json:105; backstage/package.json:106; backstage/package.json:107; backstage/package.json:108 |
+| 95 | immutable | 4.3.9 | https://github.com/immutable-js/immutable-js | MIT | Lee Byron and contributors | runtime dependency (resolution override) | backstage/package.json:68 |
+| 96 | tar | 8.0.2 | https://github.com/isaacs/node-tar | BlueOak-1.0.0 | Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:70 |
+| 97 | linkify-it | 5.0.2 | https://github.com/markdown-it/linkify-it | MIT | Vitaly Puzrin (2015) | runtime dependency (resolution override; re-pinned from 6.1.0 on 2026-08-20 -- markdown-it 14.2.0 type declarations break yarn build:all against v6; 5.0.2 satisfies its ^5.0.1 range, audit clean) | backstage/package.json:71 |
+| 98 | fast-xml-builder | 1.3.0 | https://github.com/NaturalIntelligence/fast-xml-builder | MIT | Natural Intelligence (2026); author Amit Gupta | runtime dependency (resolution override) | backstage/package.json:72 |
+| 99 | brace-expansion | 2.1.7 for ^1.1.7/^2.0.1; 5.0.12 for ^5.0.12 (descriptor-scoped compatibility pins, re-measured 2026-11-30) | https://github.com/juliangruber/brace-expansion | MIT | Julian Gruber; TypeScript port Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:73; backstage/package.json:74; backstage/package.json:75 |
+| 100 | fast-uri | 4.2.3 (updated 2026-11-30 for four fast-uri advisories) | https://github.com/fastify/fast-uri | BSD-3-Clause | Vincent Le Goff | runtime dependency (resolution override) | backstage/package.json:76 |
+| 101 | postcss | 8.5.25 | https://github.com/postcss/postcss | MIT | Andrey Sitnik | build dependency (resolution override) | backstage/package.json:78 |
+| 102 | basic-ftp | 6.2.4 (updated 2026-11-30 for GHSA-r4jh-29pc-gfqr and GHSA-5pm8-86m8-9m6r) | https://github.com/patrickjuchli/basic-ftp | MIT | Patrick Juchli | runtime dependency (resolution override) | backstage/package.json:79 |
+| 103 | js-cookie | 3.0.8 | https://github.com/js-cookie/js-cookie | MIT | Klaus Hartl | runtime dependency (resolution override) | backstage/package.json:80 |
+| 104 | multer | 2.5.0 | https://github.com/expressjs/multer | MIT | Hage Yaapa, Jaret Pfluger, et al. | runtime dependency (resolution override) | backstage/package.json:81 |
+| 105 | http-proxy-middleware | 2.0.12 | https://github.com/chimurai/http-proxy-middleware | MIT | Steven Chim | build dependency (resolution override) | backstage/package.json:83 |
+| 106 | dompurify | 3.5.0 | https://github.com/cure53/DOMPurify | (MPL-2.0 OR Apache-2.0) | Mario Heiderich, Cure53 | runtime dependency (resolution override) | backstage/package.json:86 |
+| 107 | follow-redirects | 1.16.3 | https://github.com/follow-redirects/follow-redirects | MIT | Ruben Verborgh and contributors | runtime dependency (resolution override) | backstage/package.json:88 |
+| 108 | qs | 6.16.1 (updated 2026-11-30 for GHSA-6pq8-jhm2-2vcw) | https://github.com/ljharb/qs | BSD-3-Clause | Jordan Harband | runtime dependency (resolution override) | backstage/package.json:89 |
+| 109 | uuid | 11.1.1 | https://github.com/uuidjs/uuid | MIT | Robert Kieffer and other contributors (2010-2020) | runtime dependency (resolution override) | backstage/package.json:90 |
+| 110 | svgo | 3.3.5 | https://github.com/svg/svgo | MIT | Kir Belevich and contributors | build dependency (resolution override) | backstage/package.json:91 |
+| 111 | koa | 3.3.1 | https://github.com/koajs/koa | MIT | Koa contributors (LICENSE: (c) 2019 Koa contributors) | runtime dependency (resolution override) | backstage/package.json:92 |
+| 112 | adm-zip | 0.6.1 | https://github.com/cthackers/adm-zip | MIT | Nasca Iacob (cthackers) | build dependency (resolution override) | backstage/package.json:93 |
+| 113 | js-yaml | 4.3.2 | https://github.com/nodeca/js-yaml | MIT | Vladimir Zapparov and contributors | runtime dependency (resolution override) | backstage/package.json:94 |
+| 114 | webpack-dev-server | 5.2.6 | https://github.com/webpack/webpack-dev-server | MIT | Tobias Koppers (webpack contributors) | build dependency (resolution override) | backstage/package.json:95 |
+| 115 | prismjs | 1.30.0 | https://github.com/PrismJS/prism | MIT | Lea Verou and contributors | runtime dependency (resolution override) | backstage/package.json:97 |
+| 116 | body-parser | 1.20.9 | https://github.com/expressjs/body-parser | MIT | Douglas Christopher Wilson, Jonathan Ong, et al. | runtime dependency (resolution override) | backstage/package.json:98 |
+| 117 | fast-xml-parser | 5.12.1 | https://github.com/NaturalIntelligence/fast-xml-parser | MIT | Amit Gupta (NaturalIntelligence) | runtime dependency (resolution override) | backstage/package.json:109 |
+| 118 | markdown-it | 14.3.3 | https://github.com/markdown-it/markdown-it | MIT | Vitaly Puzrin, Alex Kocharin (LICENSE: (c) 2014) | runtime dependency (resolution override) | backstage/package.json:110 |
+| 119 | launch-editor | 2.14.2 | https://github.com/yyx990803/launch-editor | MIT | Evan You | build dependency (resolution override) | backstage/package.json:111 |
+| 120 | ip-address | 10.7.4 (updated 2026-11-30 for three ip-address advisories) | https://github.com/beaugunderson/ip-address | MIT | Beau Gunderson | runtime dependency (resolution override) | backstage/package.json:112 |
+| 121 | nanoid | 3.3.18 (pin added 2026-08-18) | https://github.com/ai/nanoid | MIT | Andrey Sitnik | runtime dependency (resolution override) | backstage/package.json:113 |
+| 122 | file-type | 21.3.2 (pin added 2026-08-18; ESM-only, and the only dependent never imports it) | https://github.com/sindresorhus/file-type | MIT | Sindre Sorhus | build dependency (resolution override) | backstage/package.json:114 |
+| 123 | typescript-json-schema | 0.68.0 (pin added 2026-08-18; this pin drops vm2, so vm2 is eliminated from the tree -- it was never a listed entry) | https://github.com/YousefED/typescript-json-schema | BSD-3-Clause | Yousef El-Dardiry and Dominik Moritz | build dependency (resolution override) | backstage/package.json:115 |
+| 124 | @octokit/request | 8.4.1 | https://github.com/octokit/request.js | MIT | Gregor Martynus (Octokit) | runtime dependency (resolution override) | backstage/package.json:116 |
+| 125 | @octokit/request-error | 5.1.1 | https://github.com/octokit/request-error.js | MIT | Octokit contributors (LICENSE-verified: Copyright (c) 2019 Octokit contributors; installed author field Gregor Martynus) | runtime dependency (resolution override) | backstage/package.json:117 |
+| 126 | @octokit/plugin-paginate-rest | 11.4.1 | https://github.com/octokit/plugin-paginate-rest.js | MIT | Octokit contributors (LICENSE-verified: Copyright (c) 2019 Octokit contributors) | runtime dependency (resolution override) | backstage/package.json:118 |
+| 127 | @tootallnate/once | 2.0.1 | https://github.com/TooTallNate/once | MIT | Nathan Rajlich | build dependency (resolution override) | backstage/package.json:119 |
+| 128 | esbuild | 0.28.1 | https://github.com/evanw/esbuild | MIT | Evan Wallace (LICENSE: (c) 2020 Evan Wallace) | build dependency (resolution override) | backstage/package.json:120 |
+| 129 | urllib | 4.9.1 | https://github.com/node-modules/urllib | MIT | fengmk2 and other contributors (LICENSE: Copyright (c) 2011-2014) | runtime dependency (resolution override; pinned 2026-08-26 for GHSA-hq3h-g68c-hp78, transitive via infinispan ^0.12.0) | backstage/package.json:121 |
+| 130 | proxy-addr | 2.0.8 (pin added 2026-11-18, PR #52; critical GHSA-jqcg-44mw-7w3h) | https://github.com/pillarjs/proxy-addr | MIT | Douglas Christopher Wilson (LICENSE: (c) 2014-2016) | runtime dependency (resolution override; transitive via express 4) | backstage/package.json:139 |
+| 131 | node-forge | 1.4.4 (updated 2026-12-25) | https://github.com/digitalbazaar/forge | (BSD-3-Clause OR GPL-2.0) | Digital Bazaar, Inc. (LICENSE: (c) 2010) | runtime dependency (resolution override; transitive via @backstage/backend-defaults) | backstage/package.json:140 |
+| 132 | compression | 1.8.2 (pin added 2026-11-18, PR #52; GHSA-vc2v-76pw-4v95) | https://github.com/expressjs/compression | MIT | Jonathan Ong, Douglas Christopher Wilson (LICENSE: (c) 2014) | runtime dependency (resolution override; transitive via @backstage/backend-defaults) | backstage/package.json:141 |
+| 133 | source-map-js | 1.2.2 (pin added 2026-11-18, PR #52; GHSA-68fv-2mgg-jv7q) | https://github.com/7rulnik/source-map-js | BSD-3-Clause | Mozilla Foundation and contributors (LICENSE: (c) 2009-2011); fork by Valentin Semirulnik | build dependency (resolution override; transitive via postcss) | backstage/package.json:142 |
+| 134 | @azure/identity | 4.14.1 (pin added 2026-11-18, PR #52; pulls @azure/msal-node ^7.1.0, installed 7.2.1, MIT, Copyright (c) 2020 Microsoft -- a 5 -> 7 major for msal-node, GHSA-xcx6-jx8p-x3h5) | https://github.com/Azure/azure-sdk-for-js | MIT | Microsoft Corporation | runtime dependency (resolution override; transitive via @backstage/integration, backend-defaults, kubernetes-backend, techdocs-node) | backstage/package.json:155 |
+| 135 | isomorphic-git | 1.38.8 (descriptor-scoped pin isomorphic-git@npm:^1.23.0, added 2026-11-18, PR #52; updated 2026-11-30 for live alert #309 / GHSA-pvh8-4vwp-j58p; earlier GHSA-9qw7-j9xw-fv9c history retained) | https://github.com/isomorphic-git/isomorphic-git | MIT | the isomorphic-git authors (LICENSE.md: 2017-2023) | runtime dependency (resolution override; transitive via @backstage/plugin-scaffolder-node) | backstage/package.json:156 |
+| 136 | @backstage/plugin-techdocs-node | 1.15.6 (descriptor-scoped pins for ^1.14.4 and ^1.15.2, added 2026-11-18, PR #52; seven high advisories; stays on the 1.x major) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (resolution override; transitive via plugin-techdocs-backend and plugin-search-backend-module-techdocs) | backstage/package.json:164; backstage/package.json:165 |
+| 137 | zod | 4.6.7 (descriptor-scoped pins for ^4.0.0 and ^3.25.76 OR ^4.0.0 (the yarn descriptor joins the two ranges with a double pipe, written as OR here so the table renders), added 2026-11-18, PR #52; GHSA-mrhx-c7xc-m3w5; zod 3.25.76 no longer in yarn.lock) | https://github.com/colinhacks/zod | MIT | Colin McDonnell (LICENSE: (c) 2025) | runtime dependency (resolution override; transitive via @backstage/*) | backstage/package.json:166; backstage/package.json:167 |
+| 138 | @backstage/catalog-model (descriptor-scoped) | 1.10.2 for ^1.9.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (resolution override) | backstage/package.json:168 |
+| 139 | @backstage/cli-module-auth | 0.1.5 for ^0.1.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency (resolution override; via @backstage/cli-defaults) | backstage/package.json:169 |
+| 140 | @backstage/cli-module-new | 0.1.8 for ^0.1.0 (pin added 2026-11-18, PR #52; drops a zod ^3.25.76 consumer) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | build dependency (resolution override; via @backstage/cli-defaults) | backstage/package.json:170 |
+| 141 | @graphql-tools/utils | 12.1.0 (pin added 2026-11-18, PR #52; GHSA-7mx3-vvmw-hjmv and GHSA-c4qx-w738-7hr3; forced 8 -> 12 major under mockttp 3.17.1) | https://github.com/ardatan/graphql-tools | MIT | The Guild / graphql-tools contributors (no LICENSE file in tarball; package.json license field MIT; author Dotan Simha) | runtime dependency (resolution override; transitive via mockttp <- @backstage/backend-openapi-utils) | backstage/package.json:171 |
+| 142 | browserslist | 4.28.7 (pin present in backstage/package.json before 2026-11-18; first listed in this regeneration) | https://github.com/browserslist/browserslist | MIT | Andrey Sitnik and other contributors (LICENSE: 2014) | build dependency (resolution override) | backstage/package.json:122 |
+| 143 | baseline-browser-mapping | 2.11.0 (pin present before 2026-11-18; first listed in this regeneration) | https://github.com/web-platform-dx/baseline-browser-mapping | Apache-2.0 | web-platform-dx contributors (Apache-2.0 LICENSE.txt; no author field) | build dependency (resolution override) | backstage/package.json:123 |
+| 144 | mysql2 | 3.25.0 (updated 2026-12-25) | https://github.com/sidorares/node-mysql2 | MIT | Andrey Sidorov and contributors (License: 2016) | runtime dependency (resolution override) | backstage/package.json:124 |
+| 145 | postcss-selector-parser | 6.1.6 for ^6.0.4/^6.0.5/^6.0.9 and 7.1.8 for ^7.0.0 (descriptor-scoped pins updated 2026-12-25) | https://github.com/postcss/postcss-selector-parser | MIT | Ben Briggs and contributors (LICENSE-MIT) | build dependency (resolution override) | backstage/package.json:134; backstage/package.json:135; backstage/package.json:136; backstage/package.json:137 |
+| 146 | handlebars | 4.7.10 (pin added by #39, 93bf9da, 2026-11-07; first listed in this regeneration) | https://github.com/handlebars-lang/handlebars.js | MIT | Yehuda Katz (LICENSE: 2011-2019) | runtime dependency (resolution override) | backstage/package.json:138 |
+| 147 | i18next | 26.3.4 (pin added 2026-11-30; GHSA-6jcc-5g8w-32mx) | https://github.com/i18next/i18next | MIT | i18next (LICENSE: 2011-present) | runtime dependency (resolution override) | backstage/package.json:69 |
+| 148 | webpack-dev-middleware | 7.4.6 (pin added 2026-11-30; high GHSA-g84c-rxfj-3j2c) | https://github.com/webpack/webpack-dev-middleware | MIT | JS Foundation and other contributors | build dependency (resolution override) | backstage/package.json:96 |
+| 149 | colord | 2.9.4 (pin added 2026-11-30; GHSA-2wm5-q62r-hmrv) | https://github.com/omgovich/colord | MIT | Vlad Shilov (LICENSE: 2020) | build dependency (resolution override) | backstage/package.json:125 |
+| 150 | pbkdf2 | 3.1.7 (pin added 2026-11-30; GHSA-477h-4r7f-fvrx) | https://github.com/browserify/pbkdf2 | MIT | Daniel Cousens (LICENSE: 2014) | runtime dependency (resolution override) | backstage/package.json:126 |
+| 151 | glob | 14.0.6 for ^10.0.0/^10.2.2/^10.3.10/^10.4.1/^10.5.0/^13.0.0/^13.0.6 (descriptor-scoped pins updated 2026-12-25); legacy 7.2.3 and 8.1.0 descriptors remain unchanged | https://github.com/isaacs/node-glob | BlueOak-1.0.0 | glob contributors; package author Isaac Z. Schlueter | build dependency (resolution override) | backstage/package.json:127; backstage/package.json:128; backstage/package.json:129; backstage/package.json:130; backstage/package.json:131; backstage/package.json:132; backstage/package.json:133 |
+| 152 | fast-copy | 3.1.0 for ^3.0.2 (descriptor-scoped pin added 2026-11-30; live alert #269) | https://github.com/planttheidea/fast-copy | MIT | Tony Quetano (LICENSE: 2018) | runtime dependency (resolution override) | backstage/package.json:77 |
+| 153 | cron-parser | 5.10.1 (pin added 2026-12-25) | https://github.com/harrisiirak/cron-parser | MIT | Harri Siirak (2014-2023) | build dependency (resolution override) | backstage/package.json:84 |
+| 154 | cross-spawn | 7.1.1 (pin added 2026-12-25) | https://github.com/moxystudio/node-cross-spawn | MIT | Made With MOXY Lda (2018) | build dependency (resolution override) | backstage/package.json:65 |
+| 155 | css-what | 8.1.0 (pin added 2026-12-25) | https://github.com/fb55/css-what | BSD-2-Clause | Felix Böhm | build dependency (resolution override) | backstage/package.json:85 |
+| 156 | domutils | 4.1.0 (pin added 2026-12-25) | https://github.com/fb55/domutils | BSD-2-Clause | Felix Böhm | build dependency (resolution override) | backstage/package.json:87 |
+| 157 | http-cache-semantics | 4.3.0 (pin added 2026-12-25) | https://github.com/kornelski/http-cache-semantics | BSD-2-Clause | Kornel Lesiński (2016-2018) | build dependency (resolution override) | backstage/package.json:82 |
+| 158 | node-schedule | 2.1.1 with project patch for cron-parser 5 (pin added 2026-12-25) | https://github.com/node-schedule/node-schedule | MIT | Matt Patenaude (2015) | build dependency (resolution override and Yarn patch) | backstage/package.json:173; backstage/.yarn/patches/node-schedule-npm-2.1.1-cron-parser-5.patch |
+| 159 | parse5 | 8.1.1 for ^7.0.0/^8.0.0 (descriptor-scoped pins added 2026-12-25; ^6.0.0 remains 6.0.1) | https://github.com/inikulin/parse5 | MIT | Ivan Nikulin (2013-2019) | build dependency (resolution override) | backstage/package.json:143; backstage/package.json:144 |
+| 160 | semver | 6.3.2 for ^6.3.1; 7.8.6 for exact 7.6.3 and seven 7.x ranges (descriptor-scoped pins added 2026-12-25) | https://github.com/npm/node-semver | ISC | Isaac Z. Schlueter and Contributors | build dependency (resolution override) | backstage/package.json:145; backstage/package.json:146; backstage/package.json:147; backstage/package.json:148; backstage/package.json:149; backstage/package.json:150; backstage/package.json:151; backstage/package.json:152; backstage/package.json:153 |
+| 161 | terser | 5.51.3 (pin added 2026-12-25) | https://github.com/terser/terser | BSD-2-Clause | Mihai Bazon (2012-2018) | build dependency (resolution override) | backstage/package.json:154 |
+Publication-gate direct dependencies (3 entries):
+
+| # | Component | Version/pin | Upstream URL | License (SPDX) | Copyright holder | Usage mode | Evidence |
+|---|---|---|---|---|---|---|---|
+| 162 | @backstage/core-app-api | 1.19.6 (1.19.6) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (exact direct declaration for existing giteaSignIn import) | packages/app/package.json:28 |
+| 163 | @backstage/plugin-catalog-react | 2.1.1 (2.1.1) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (exact direct declaration for existing entity-card imports) | packages/app/package.json:40 |
+| 164 | @backstage/backend-plugin-api | 1.8.0 (1.8.0) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (exact direct declaration for existing backend-module imports) | packages/backend/package.json:20 |
+| 165 | @backstage/plugin-app | 0.4.2 with project patch for i18next 26 initAsync compatibility (pin added 2026-12-25) | https://github.com/backstage/backstage | Apache-2.0 | The Backstage Authors | runtime dependency (resolution override and Yarn patch) | backstage/package.json:174; backstage/.yarn/patches/@backstage-plugin-app-npm-0.4.2-33390d16e5.patch |
+| 166 | @material-table/core | 3.2.5 with project patch for uuid 11 named-export compatibility (pin added 2026-12-25) | https://github.com/material-table/material-table | MIT | Mehmet Baran (2018) | runtime dependency (resolution override and Yarn patch) | backstage/package.json:175; backstage/.yarn/patches/@material-table-core-npm-3.2.5-5a76f950c0.patch |
 
 ## 6. CI/CD Actions and Images (9 entries)
 
@@ -554,25 +597,11 @@ while a CI job is in flight (zero matches in a full-cluster scan
 
 ## Accepted residual risks (documented, not unverified)
 
-- react-router / react-router-dom 6.30.4 (listed entries, group 5 #40-41;
-  also exact resolution pins at backstage/package.json:60-61): three
-  moderate advisories -- GHSA-wrjc-x8rr-h8h6 (>=6.0.0 <7.18.0),
-  GHSA-337j-9hxr-rhxg (>=6.4.0 <7.18.0), GHSA-jjmj-jmhj-qwj2
-  (>=6.30.2 <=6.30.4). No fixed 6.x exists (max published 6.x = 6.30.4,
-  verified via npm view 2026-08-18); v7 is outside every installed
-  @backstage/* peer range (^6.30.2), so forcing v7 was rejected as an
-  unsupported major against all Backstage peer declarations. Remediation
-  path: upstream Backstage shipping v7-compatible peer ranges. Recorded
-  as an accepted residual risk 2026-08-18.
-  SUPERSEDED STATE (measured 2026-11-18): an earlier change (#34,
-  250d7c0) moved the app to react-router ^8.4.0 / react-router-dom
-  ^7.18.4, and the resolution pins at backstage/package.json:60-61 are now
-  7.18.4. The installed version is 7.18.4, and `yarn install` reports
-  YN0060 that react-router-dom 7.18.4 does not satisfy the ^6.30.2 peer
-  range of @backstage/core-components. The 6.30.4 advisories therefore
-  no longer apply to the installed tree; the v7 peer-range risk above is
-  now live. Runtime impact: UNVERIFIED (no Backstage boot was run for
-  this regeneration).
+- elliptic 6.6.1 -- GHSA-848j-6mx2-7j84, low (risky cryptographic primitive
+  implementation), transitive dev-side dependency. No patched release exists:
+  `npm view elliptic version` returned 6.6.1 on 2026-12-25. Accepted
+  2026-08-26 and re-verified as the sole remaining Yarn audit security row on
+  2026-12-25.
 
 ## First-party works (for completeness, not third-party)
 
